@@ -48,13 +48,20 @@
     <p class="eyebrow">Workshop · 2 days</p>
     <h1>Power BI Beginner Workshop</h1>
     <p class="subtitle">Build automated reports from scratch</p>
-    <div class="hero-chips"><a class="chip" href="#card1">Day 1 · Basics</a><a class="chip" href="#card2">Day 2 · Automation</a></div>
+    <div class="hero-chips">
+      <a class="chip" href="#ch1">Getting Started</a>
+      <a class="chip" href="#ch3">Power Query</a>
+      <a class="chip" href="#ch5">Columns vs Measures</a>
+      <a class="chip" href="#ch9">Mini Project</a>
+      <a class="chip" href="#ch13">Star Schema</a>
+      <a class="chip" href="#ch15">Capstone</a>
+    </div>
   </div>
 </header>
 
 <main id="main" class="container">
   <p class="tagline">Whatever the source, whatever the mess—automate your reporting with Power BI.</p>
-  
+
   <div class="highlight">
     <h3>Why This Workshop Works</h3>
     <ul>
@@ -65,38 +72,163 @@
     </ul>
   </div>
 
-  <div class="workshop-card" id="card1">
-    <h2><span class="day-tag">Day 1</span><span>Power BI Basics — Connect, Transform, Visualize</span></h2>
-    <p><strong>Goal:</strong> Build your first automated report—from messy file to polished chart.</p>
+  <p class="prereq"><strong>Prerequisites:</strong> Windows PC, Power BI Desktop installed. Excel/CSV sample files provided.</p>
+
+  <div class="workshop-card" id="ch1">
+    <h2><span class="chapter-tag">Chapter 1</span><span>Getting Started</span></h2>
+    <p><strong>Goal:</strong> Install Power BI Desktop and find your way around the three views.</p>
     <ul>
-      <li class="check">Install & Navigate Power BI Desktop</li>
-      <li class="check">Import Data from Excel, CSV, and Folders</li>
-      <li class="check">Power Query Editor Tour – Your data-cleaning cockpit</li>
-      <li class="check">Automate Cleaning: Remove blanks, fix headers, split columns</li>
-      <li class="check">Change Data Types Reliably (Dates, Numbers, Text)</li>
-      <li class="check">Create Calculated Columns with Simple Logic</li>
-      <li class="check">Build Core Visuals: Tables, Bar Charts, Line Trends</li>
-      <li class="check">Format Like a Pro: Titles, Colors, Tooltips</li>
-      <li class="check">Publish to Power BI Service (Cloud)</li>
-      <li class="check">Mini Project: Sales Dashboard from One File</li>
+      <li class="check">Install &amp; launch Power BI Desktop</li>
+      <li class="check">The three views: <strong>Report</strong>, <strong>Data</strong>, <strong>Model</strong></li>
+      <li class="check">Panes: Fields, Visualizations, Filters</li>
     </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> saving a <code>.pbix</code> is not the same as publishing.</p>
   </div>
 
-  <div class="workshop-card" id="card2">
-    <h2><span class="day-tag">Day 2</span><span>Power Query Automation & Relationships</span></h2>
-    <p><strong>Goal:</strong> Automate multi-file workflows and build scalable data models.</p>
-    <p><em>Datasets:</em> <code>sales_2025.xlsx</code>, <code>region_mapping.csv</code>, and monthly folders</p>
+  <div class="workshop-card" id="ch2">
+    <h2><span class="chapter-tag">Chapter 2</span><span>Importing Data</span></h2>
+    <p><strong>Goal:</strong> Bring in Excel, CSV, and folder-based sources.</p>
     <ul>
-      <li class="check">Combine Files Automatically – Folder-based refresh</li>
-      <li class="check">Parameterize Queries – Swap years or regions with one click</li>
-      <li class="check">Merge & Append Tables – Like VLOOKUP, but better</li>
-      <li class="check">Build Star Schema: Link fact & dimension tables</li>
-      <li class="check">Use Relationships Instead of Formulas</li>
-      <li class="check">Simple DAX Measures: <code>TOTALYTD</code>, <code>DIVIDE</code>, <code>CALCULATE</code></li>
-      <li class="check">Slicers & Drill-Downs – Make reports interactive</li>
-      <li class="check">Schedule Refresh in Power BI Service</li>
-      <li class="check">Final Activity: Automated Monthly Report That Updates Itself!</li>
+      <li class="check">Get Data from Excel, CSV, and folders</li>
+      <li class="check">Preview before loading</li>
+      <li class="check">Load vs. Transform Data</li>
     </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> loading a huge table when you only need a subset — use Transform first.</p>
+  </div>
+
+  <div class="workshop-card" id="ch3">
+    <h2><span class="chapter-tag">Chapter 3</span><span>Power Query Editor Tour</span></h2>
+    <p><strong>Goal:</strong> Meet your data-cleaning cockpit.</p>
+    <ul>
+      <li class="check">Ribbon, query pane, Applied Steps</li>
+      <li class="check">Rename and reorder steps</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> editing an early step deletes later steps.</p>
+  </div>
+
+  <div class="workshop-card" id="ch4">
+    <h2><span class="chapter-tag">Chapter 4</span><span>Automated Cleaning</span></h2>
+    <p><strong>Goal:</strong> Clean data with repeatable steps, not manual edits.</p>
+    <ul>
+      <li class="check">Remove blanks, fix headers, split columns</li>
+      <li class="check">Change data types reliably (Dates, Numbers, Text)</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> manual edits in the Data view don't refresh.</p>
+  </div>
+
+  <div class="workshop-card" id="ch5">
+    <h2><span class="chapter-tag">Chapter 5</span><span>Calculated Columns vs. Measures</span></h2>
+    <p><strong>Goal:</strong> Know which to use and why.</p>
+    <ul>
+      <li class="check">Calculated column: row-level, stored, computed once</li>
+      <li class="check">Measure: aggregated, computed on the fly</li>
+      <li class="check">When to use each (rule of thumb)</li>
+      <li class="check">Build a simple calculated column</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> using a calculated column where a measure belongs bloats the model.</p>
+  </div>
+
+  <div class="workshop-card" id="ch6">
+    <h2><span class="chapter-tag">Chapter 6</span><span>Core Visuals</span></h2>
+    <p><strong>Goal:</strong> Turn data into clear visuals.</p>
+    <ul>
+      <li class="check">Tables, bar charts, line trends</li>
+      <li class="check">Drag-and-drop fields into visuals</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> too many visuals on one page — start with one question per visual.</p>
+  </div>
+
+  <div class="workshop-card" id="ch7">
+    <h2><span class="chapter-tag">Chapter 7</span><span>Formatting Like a Pro</span></h2>
+    <p><strong>Goal:</strong> Make reports look polished and readable.</p>
+    <ul>
+      <li class="check">Titles, colors, tooltips</li>
+      <li class="check">Conditional formatting</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> default colors clash — use a consistent palette.</p>
+  </div>
+
+  <div class="workshop-card" id="ch8">
+    <h2><span class="chapter-tag">Chapter 8</span><span>Publishing to Power BI Service</span></h2>
+    <p><strong>Goal:</strong> Get your report into the cloud.</p>
+    <ul>
+      <li class="check">Publish from Desktop to the Service</li>
+      <li class="check">Workspaces and apps</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> publishing overwrites the same report name — use versioned names.</p>
+  </div>
+
+  <div class="workshop-card" id="ch9">
+    <h2><span class="chapter-tag">Chapter 9</span><span>Mini Project: Sales Dashboard from One File</span></h2>
+    <p><strong>Goal:</strong> Combine Chapters 1–8 into one polished report.</p>
+    <ul>
+      <li class="check">Import, clean, model, visualize, format, publish</li>
+    </ul>
+    <p class="pitfall"><strong>Deliverable:</strong> one-page sales dashboard.</p>
+  </div>
+
+  <div class="workshop-card" id="ch10">
+    <h2><span class="chapter-tag">Chapter 10</span><span>Combining Files Automatically</span></h2>
+    <p><strong>Goal:</strong> Refresh a whole folder of files with one click.</p>
+    <ul>
+      <li class="check">Folder-based refresh</li>
+      <li class="check">Combine Files dialog</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> inconsistent column names across files break the combine.</p>
+  </div>
+
+  <div class="workshop-card" id="ch11">
+    <h2><span class="chapter-tag">Chapter 11</span><span>Parameterized Queries</span></h2>
+    <p><strong>Goal:</strong> Swap years or regions without rebuilding anything.</p>
+    <ul>
+      <li class="check">Create a parameter</li>
+      <li class="check">Use it in a filter or path</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> parameters must be typed correctly (Text vs. Number).</p>
+  </div>
+
+  <div class="workshop-card" id="ch12">
+    <h2><span class="chapter-tag">Chapter 12</span><span>Merge &amp; Append Tables</span></h2>
+    <p><strong>Goal:</strong> Join and stack tables like a database user.</p>
+    <p><em>Datasets:</em> <code>sales_2025.xlsx</code>, <code>region_mapping.csv</code>, monthly folders</p>
+    <ul>
+      <li class="check">Merge (like VLOOKUP, but better)</li>
+      <li class="check">Append (stack tables)</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> duplicate keys multiply rows.</p>
+  </div>
+
+  <div class="workshop-card" id="ch13">
+    <h2><span class="chapter-tag">Chapter 13</span><span>Relationships &amp; Star Schema</span></h2>
+    <p><strong>Goal:</strong> Model fact and dimension tables for scalable reporting.</p>
+    <ul>
+      <li class="check">Relationship basics — one-to-many, cardinality</li>
+      <li class="check">Build a star schema: fact table + dimension tables</li>
+      <li class="check">Use relationships instead of formulas</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> circular relationships — keep the model a star, not a web.</p>
+  </div>
+
+  <div class="workshop-card" id="ch14">
+    <h2><span class="chapter-tag">Chapter 14</span><span>DAX Measures</span></h2>
+    <p><strong>Goal:</strong> Write just enough DAX to unlock insights.</p>
+    <ul>
+      <li class="check"><strong>Basic measures:</strong> <code>SUM</code>, <code>COUNT</code>, <code>AVERAGE</code></li>
+      <li class="check"><strong>Intermediate:</strong> <code>CALCULATE</code>, <code>DIVIDE</code>, <code>TOTALYTD</code></li>
+      <li class="check">Filter context — one-line explanation</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> <code>CALCULATE</code> changes filter context — test with a slicer.</p>
+  </div>
+
+  <div class="workshop-card" id="ch15">
+    <h2><span class="chapter-tag">Chapter 15</span><span>Interactivity, Refresh &amp; Capstone</span></h2>
+    <p><strong>Goal:</strong> Let users explore, keep reports current, and build the monthly report end to end.</p>
+    <ul>
+      <li class="check">Slicers &amp; drill-downs</li>
+      <li class="check">Schedule Refresh in Power BI Service</li>
+      <li class="check"><strong>Final Activity:</strong> Automated Monthly Report That Updates Itself</li>
+    </ul>
+    <p class="pitfall"><strong>Deliverable:</strong> a report that refreshes on schedule with no manual steps.</p>
   </div>
 
   <p class="footer-quote">

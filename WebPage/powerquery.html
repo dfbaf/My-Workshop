@@ -48,7 +48,15 @@
     <p class="eyebrow">Workshop · 2 days</p>
     <h1>Power Query Beginner Workshop</h1>
     <p class="subtitle">Clean, transform, and combine data in minutes</p>
-    <div class="hero-chips"><a class="chip" href="#card1">Day 1 · Foundations</a><a class="chip" href="#card2">Day 2 · Advanced</a></div>
+    <div class="hero-chips">
+      <a class="chip" href="#ch1">Connect</a>
+      <a class="chip" href="#ch2">Editor</a>
+      <a class="chip" href="#ch3">Shape</a>
+      <a class="chip" href="#ch7">Group By</a>
+      <a class="chip" href="#ch8">Merge</a>
+      <a class="chip" href="#ch9">Pivot</a>
+      <a class="chip" href="#ch13">Capstone</a>
+    </div>
   </div>
 </header>
 
@@ -65,37 +73,145 @@
     </ul>
   </div>
 
-  <div class="workshop-card" id="card1">
-    <h2><span class="day-tag">Day 1</span><span>Power Query Foundations – Get Data & Clean It Fast</span></h2>
-    <p><strong>Goal:</strong> Import, inspect, and clean real-world datasets using Power Query’s interface.</p>
+  <p class="prereq"><strong>Prerequisites:</strong> Excel 2016+ (or Power BI Desktop). No coding experience needed.</p>
+
+  <div class="workshop-card" id="ch1">
+    <h2><span class="chapter-tag">Chapter 1</span><span>Where Power Query Lives &amp; Connecting to Data</span></h2>
+    <p><strong>Goal:</strong> Find Power Query and bring data in from anywhere.</p>
     <ul>
-      <li class="check">Connect to Data – Excel, CSV, folders, web sources</li>
-      <li class="check">The Power Query Editor – Navigate the ribbon & query pane</li>
-      <li class="check">Remove & Keep Rows – Headers, errors, blanks, top/bottom N</li>
-      <li class="check">Rename, Reorder & Remove Columns</li>
-      <li class="check">Split & Merge Columns – by delimiter, position, or format</li>
-      <li class="check">Change Data Types – Text, Number, Date, Boolean</li>
-      <li class="check">Replace Values – Fix typos, standardize categories</li>
-      <li class="check">Handle Missing Data – Fill down, remove, or flag</li>
-      <li class="check">Add Custom Columns – Simple calculations & conditional logic</li>
-      <li class="check">Practice Dataset: Sales Transactions (messy .csv)</li>
+      <li class="check">Entry points: Excel (<code>Data → Get Data</code>) and Power BI (<code>Transform Data</code>)</li>
+      <li class="check">Connect to Excel, CSV, folders, web sources</li>
+      <li class="check">Understand "Load" vs. "Transform Data"</li>
     </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> importing the same file twice creates duplicate queries.</p>
   </div>
 
-  <div class="workshop-card" id="card2">
-    <h2><span class="day-tag">Day 2</span><span>Advanced Transformations & Combining Data</span></h2>
-    <p><strong>Goal:</strong> Build robust, reusable data models by merging, shaping, and automating workflows.</p>
-    <p><em>Datasets:</em> <code>customers.csv</code>, <code>orders.csv</code>, and <code>regions.xlsx</code></p>
+  <div class="workshop-card" id="ch2">
+    <h2><span class="chapter-tag">Chapter 2</span><span>The Power Query Editor</span></h2>
+    <p><strong>Goal:</strong> Navigate the editor and understand how queries are built.</p>
     <ul>
-      <li class="check">Pivot & Unpivot – Reshape wide vs. long data</li>
-      <li class="check">Group By – Summarize sales, counts, averages</li>
-      <li class="check">Merge Queries – Join tables like SQL (inner, left, full)</li>
-      <li class="check">Append Queries – Stack monthly files or similar tables</li>
-      <li class="check">Parameters & Dynamic Paths – Make queries flexible</li>
-      <li class="check">Introduction to M Language – View & tweak auto-generated code</li>
-      <li class="check">Error Handling – Identify and resolve transformation errors</li>
-      <li class="check">Final Project: End-to-end pipeline from raw files to clean output</li>
+      <li class="check">Ribbon, query pane, formula bar, preview pane</li>
+      <li class="check"><strong>Applied Steps pane</strong> — every click is recorded</li>
+      <li class="check">Rename, delete, and reorder steps</li>
     </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> editing a step deletes all steps after it.</p>
+  </div>
+
+  <div class="workshop-card" id="ch3">
+    <h2><span class="chapter-tag">Chapter 3</span><span>Shaping Rows &amp; Columns</span></h2>
+    <p><strong>Goal:</strong> Keep the rows and columns that matter.</p>
+    <ul>
+      <li class="check">Remove &amp; keep rows: headers, errors, blanks, top/bottom N</li>
+      <li class="check">Rename, reorder, remove columns</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> "Use First Row as Headers" changes column names — do it before referencing them.</p>
+  </div>
+
+  <div class="workshop-card" id="ch4">
+    <h2><span class="chapter-tag">Chapter 4</span><span>Splitting, Merging &amp; Data Types</span></h2>
+    <p><strong>Goal:</strong> Get each column into the right shape and type.</p>
+    <ul>
+      <li class="check">Split columns: by delimiter, position, or format</li>
+      <li class="check">Merge columns</li>
+      <li class="check">Change data types: Text, Number, Date, Boolean</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> dates imported as text won't sort or filter correctly.</p>
+  </div>
+
+  <div class="workshop-card" id="ch5">
+    <h2><span class="chapter-tag">Chapter 5</span><span>Handling Missing Data &amp; Replacing Values</span></h2>
+    <p><strong>Goal:</strong> Decide what to do with gaps and typos without breaking refresh.</p>
+    <ul>
+      <li class="check">Replace values — fix typos, standardize categories</li>
+      <li class="check">Fill down</li>
+      <li class="check">Remove or flag missing rows</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> "Fill down" only works if the data is sorted correctly.</p>
+  </div>
+
+  <div class="workshop-card" id="ch6">
+    <h2><span class="chapter-tag">Chapter 6</span><span>Custom Columns</span></h2>
+    <p><strong>Goal:</strong> Create new fields with simple calculations and logic.</p>
+    <ul>
+      <li class="check">Add custom column — arithmetic, text concatenation</li>
+      <li class="check">Conditional logic (<code>if … then … else</code>)</li>
+      <li class="check">Practice Dataset: Sales Transactions (messy <code>.csv</code>)</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> column names in formulas are case-sensitive and must be quoted.</p>
+  </div>
+
+  <div class="workshop-card" id="ch7">
+    <h2><span class="chapter-tag">Chapter 7</span><span>Group By</span></h2>
+    <p><strong>Goal:</strong> Summarize sales, counts, and averages.</p>
+    <ul>
+      <li class="check">Group By — one or more grouping columns</li>
+      <li class="check">Aggregations: Sum, Average, Count, Min, Max</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> Group By replaces the current step — duplicate the query first if you need detail.</p>
+  </div>
+
+  <div class="workshop-card" id="ch8">
+    <h2><span class="chapter-tag">Chapter 8</span><span>Merging &amp; Appending Queries</span></h2>
+    <p><strong>Goal:</strong> Join and stack tables like a database user.</p>
+    <p><em>Datasets:</em> <code>customers.csv</code>, <code>orders.csv</code>, <code>regions.xlsx</code></p>
+    <ul>
+      <li class="check">Merge Queries — inner, left, full joins</li>
+      <li class="check">Append Queries — stack monthly files or similar tables</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> duplicate keys in a merge multiply rows — check row count.</p>
+  </div>
+
+  <div class="workshop-card" id="ch9">
+    <h2><span class="chapter-tag">Chapter 9</span><span>Pivot &amp; Unpivot</span></h2>
+    <p><strong>Goal:</strong> Reshape wide vs. long data with confidence.</p>
+    <ul>
+      <li class="check">Unpivot — turn wide columns into rows (the most common reshaping)</li>
+      <li class="check">Pivot — turn rows into columns</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> Unpivot is usually the right tool for reporting; Pivot is for summaries.</p>
+  </div>
+
+  <div class="workshop-card" id="ch10">
+    <h2><span class="chapter-tag">Chapter 10</span><span>Parameters &amp; Dynamic Paths</span></h2>
+    <p><strong>Goal:</strong> Make queries flexible enough to reuse.</p>
+    <ul>
+      <li class="check">Create a parameter (year, region, folder path)</li>
+      <li class="check">Use it in a filter or file path</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> parameter names must match exactly in the formula.</p>
+  </div>
+
+  <div class="workshop-card" id="ch11">
+    <h2><span class="chapter-tag">Chapter 11</span><span>Introduction to M Language</span></h2>
+    <p><strong>Goal:</strong> Peek under the hood and tweak what the UI generates.</p>
+    <ul>
+      <li class="check">View the M code behind Applied Steps</li>
+      <li class="check">Read the <code>let … in</code> structure</li>
+      <li class="check">Safely tweak a generated step</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> M is case-sensitive — don't rename steps without updating references.</p>
+  </div>
+
+  <div class="workshop-card" id="ch12">
+    <h2><span class="chapter-tag">Chapter 12</span><span>Error Handling</span></h2>
+    <p><strong>Goal:</strong> Identify and resolve transformation errors before they break refresh.</p>
+    <ul>
+      <li class="check">Common errors: type mismatch, missing column, broken path</li>
+      <li class="check">Use "Remove Errors" vs. "Replace Errors"</li>
+      <li class="check">Debug with the formula bar</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> errors often appear only on refresh — test with a small dataset first.</p>
+  </div>
+
+  <div class="workshop-card" id="ch13">
+    <h2><span class="chapter-tag">Chapter 13</span><span>Final Project: End-to-End Pipeline</span></h2>
+    <p><strong>Goal:</strong> Take raw files to clean output in one repeatable query.</p>
+    <ul>
+      <li class="check">Load <code>customers.csv</code>, <code>orders.csv</code>, <code>regions.xlsx</code></li>
+      <li class="check">Clean, merge, group, pivot as needed</li>
+      <li class="check">Load to a clean output table</li>
+    </ul>
+    <p class="pitfall"><strong>Deliverable:</strong> one query that refreshes with a single click.</p>
   </div>
 
   <p class="footer-quote">

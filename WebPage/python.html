@@ -48,54 +48,164 @@
     <p class="eyebrow">Workshop · 2 days</p>
     <h1>Python Beginner Workshop</h1>
     <p class="subtitle">Learn Python for coding and data analysis—from scratch!</p>
-    <div class="hero-chips"><a class="chip" href="#card1">Day 1 · Python Basics</a><a class="chip" href="#card2">Day 2 · Pandas</a></div>
+    <div class="hero-chips">
+      <a class="chip" href="#ch1">Setup</a>
+      <a class="chip" href="#ch2">Basics</a>
+      <a class="chip" href="#ch3">Data Structures</a>
+      <a class="chip" href="#ch4">Control Flow</a>
+      <a class="chip" href="#ch5">Functions</a>
+      <a class="chip" href="#ch6">Pandas</a>
+      <a class="chip" href="#ch11">Capstone</a>
+    </div>
   </div>
 </header>
 
 <main id="main" class="container">
   <p class="tagline">Whatever the data, whatever the task—automate it effortlessly with Python.</p>
+
   <div class="highlight">
     <h3>Why This Workshop Works</h3>
     <ul>
       <li><strong>Beginner-first:</strong> No prior coding experience needed</li>
       <li><strong>Project-based:</strong> Learn by building, not just watching</li>
       <li><strong>Instant feedback:</strong> See results in Jupyter immediately</li>
-      <li><strong>Real-world relevant:</strong> Day 2 mirrors actual data tasks used in jobs today</li>
+      <li><strong>Real-world relevant:</strong> The Pandas chapters mirror actual data tasks used in jobs today</li>
     </ul>
   </div>
 
-  <div class="workshop-card" id="card1">
-    <h2><span class="day-tag">Day 1</span><span>Python Basics — Speak the Language</span></h2>
-    <p><strong>Goal:</strong> Write, run, and understand real Python code with confidence.</p>
+  <p class="prereq"><strong>Prerequisites:</strong> Windows/Mac PC, Anaconda installed (or Python 3.11+). No coding experience needed.</p>
+
+  <div class="workshop-card" id="ch1">
+    <h2><span class="chapter-tag">Chapter 1</span><span>Setup &amp; Your First Notebook</span></h2>
+    <p><strong>Goal:</strong> Launch Jupyter, run your first cell, and know where your files live.</p>
     <ul>
-      <li class="check">Jupyter Tips & Shortcuts – Navigate and run notebooks like a pro</li>
-      <li class="check">Hello, World! – Your very first line of code</li>
-      <li class="check">Variables & Data Types – <code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code></li>
-      <li class="check">Math & Logic – Arithmetic and comparisons</li>
-      <li class="check">User Input & Strings – Make programs interactive</li>
-      <li class="check">Data Structures – Lists, tuples, dictionaries</li>
-      <li class="check">Conditionals – <code>if</code> / <code>elif</code> / <code>else</code></li>
-      <li class="check">Loops – <code>for</code> and <code>while</code></li>
-      <li class="check">Functions – Write reusable code with <code>def</code> and <code>return</code></li>
+      <li class="check">Install Anaconda (or Python + Jupyter) and launch Jupyter Notebook</li>
+      <li class="check">Navigate the Jupyter interface: cells, toolbar, kernel menu</li>
+      <li class="check">Run vs. edit a cell; restart &amp; run all</li>
+      <li class="check">Know where notebooks save and how to open a folder</li>
+      <li class="check"><strong>Hello, World!</strong> — your first line of code</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> running a cell before importing a library — order matters.</p>
+  </div>
+
+  <div class="workshop-card" id="ch2">
+    <h2><span class="chapter-tag">Chapter 2</span><span>Variables &amp; Data Types</span></h2>
+    <p><strong>Goal:</strong> Store, label, convert, and compute with real values.</p>
+    <ul>
+      <li class="check">Variables &amp; assignment</li>
+      <li class="check">Data types: <code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code></li>
+      <li class="check"><strong>Type conversion:</strong> <code>int()</code>, <code>float()</code>, <code>str()</code></li>
+      <li class="check">Math &amp; logic: arithmetic, comparisons, <code>and</code>/<code>or</code>/<code>not</code></li>
+      <li class="check">User input &amp; f-strings — make programs interactive</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> <code>"5" + 5</code> raises <code>TypeError</code> — convert first.</p>
+  </div>
+
+  <div class="workshop-card" id="ch3">
+    <h2><span class="chapter-tag">Chapter 3</span><span>Data Structures</span></h2>
+    <p><strong>Goal:</strong> Organize multiple values and access them confidently.</p>
+    <ul>
+      <li class="check">Lists — create, index, slice, <code>.append()</code>, <code>len()</code></li>
+      <li class="check">Tuples — immutability and when to use them</li>
+      <li class="check">Dictionaries — keys, values, <code>.get()</code>, <code>.keys()</code>/<code>.values()</code></li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> off-by-one — index <code>0</code> is the first item; slicing excludes the end.</p>
+  </div>
+
+  <div class="workshop-card" id="ch4">
+    <h2><span class="chapter-tag">Chapter 4</span><span>Control Flow</span></h2>
+    <p><strong>Goal:</strong> Make programs decide and repeat.</p>
+    <ul>
+      <li class="check">Conditionals: <code>if</code> / <code>elif</code> / <code>else</code></li>
+      <li class="check">Loops: <code>for</code> and <code>while</code></li>
+      <li class="check">Loop control: <code>break</code>, <code>continue</code></li>
+      <li class="check">Practice Challenge — print all even numbers from 1 to 20</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> infinite <code>while</code> loops — always update the condition variable.</p>
+  </div>
+
+  <div class="workshop-card" id="ch5">
+    <h2><span class="chapter-tag">Chapter 5</span><span>Functions</span></h2>
+    <p><strong>Goal:</strong> Write reusable, readable code.</p>
+    <ul>
+      <li class="check"><code>def</code> and <code>return</code></li>
+      <li class="check">Parameters, default arguments, keyword arguments</li>
+      <li class="check">Scope — local vs. global (one-line rule)</li>
       <li class="check">Mini Project: Simple Calculator</li>
-      <li class="check">Final Challenge – Print all even numbers from 1 to 20</li>
     </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> forgetting <code>return</code> gives <code>None</code>.</p>
   </div>
 
-  <div class="workshop-card" id="card2">
-    <h2><span class="day-tag">Day 2</span><span>Pandas Fundamentals — Clean, Explore, Analyze</span></h2>
-    <p><strong>Goal:</strong> Transform messy real-world data into clean, actionable insights.</p>
-    <p><em>Datasets:</em> <code>employees.csv</code> & <code>performance.csv</code></p>
+  <div class="workshop-card" id="ch6">
+    <h2><span class="chapter-tag">Chapter 6</span><span>Pandas: Loading &amp; Inspecting</span></h2>
+    <p><strong>Goal:</strong> Get real data into a DataFrame and look around.</p>
+    <p><em>Datasets:</em> <code>employees.csv</code> &amp; <code>performance.csv</code></p>
     <ul>
-      <li class="check">Handle Missing Data – <code>.isnull()</code>, <code>.fillna()</code></li>
-      <li class="check">Remove Duplicates – <code>.drop_duplicates()</code></li>
-      <li class="check">Fix Data Types – <code>pd.to_datetime()</code>, <code>pd.to_numeric()</code></li>
-      <li class="check">Clean Text Data – <code>.str.strip()</code>, <code>.str.title()</code></li>
-      <li class="check">Filter Smartly – <code>.query("salary > 50000")</code></li>
-      <li class="check">Group & Summarize – <code>.groupby().mean()</code></li>
-      <li class="check">Merge Datasets – <code>pd.merge()</code> on <code>employee_id</code></li>
-      <li class="check">Final Activity: End-to-end data cleaning + analysis!</li>
+      <li class="check"><code>pd.read_csv()</code> — load <code>employees.csv</code></li>
+      <li class="check">Inspect: <code>.head()</code>, <code>.info()</code>, <code>.shape</code>, <code>.describe()</code></li>
+      <li class="check">Select columns and rows: <code>df["col"]</code>, <code>.loc</code>, <code>.iloc</code></li>
+      <li class="check">Spot missing values with <code>.isnull().sum()</code></li>
     </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> wrong delimiter or encoding — check with <code>head()</code> first.</p>
+  </div>
+
+  <div class="workshop-card" id="ch7">
+    <h2><span class="chapter-tag">Chapter 7</span><span>Cleaning Data</span></h2>
+    <p><strong>Goal:</strong> Turn messy data into tidy data.</p>
+    <ul>
+      <li class="check">Handle missing data: <code>.isnull()</code>, <code>.fillna()</code>, <code>.dropna()</code></li>
+      <li class="check">Remove duplicates: <code>.drop_duplicates()</code></li>
+      <li class="check">Fix data types: <code>pd.to_datetime()</code>, <code>pd.to_numeric()</code></li>
+      <li class="check">Clean text: <code>.str.strip()</code>, <code>.str.title()</code>, <code>.str.replace()</code></li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> cleaning a copy vs. in place — use <code>df = df.copy()</code>.</p>
+  </div>
+
+  <div class="workshop-card" id="ch8">
+    <h2><span class="chapter-tag">Chapter 8</span><span>Filtering &amp; Querying</span></h2>
+    <p><strong>Goal:</strong> Ask precise questions of your data.</p>
+    <ul>
+      <li class="check">Boolean masks: <code>df[df["salary"] &gt; 50000]</code></li>
+      <li class="check">Multiple conditions: <code>&amp;</code>, <code>|</code>, parentheses</li>
+      <li class="check"><code>.query("salary &gt; 50000")</code> as shorthand</li>
+      <li class="check"><code>isin()</code> for category matching</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> <code>and</code>/<code>or</code> don't work on Series — use <code>&amp;</code>/<code>|</code>.</p>
+  </div>
+
+  <div class="workshop-card" id="ch9">
+    <h2><span class="chapter-tag">Chapter 9</span><span>Grouping &amp; Summarizing</span></h2>
+    <p><strong>Goal:</strong> Collapse detail into insight.</p>
+    <ul>
+      <li class="check"><code>.groupby()</code> with <code>.mean()</code>, <code>.sum()</code>, <code>.count()</code></li>
+      <li class="check"><code>.agg()</code> — multiple aggregations at once</li>
+      <li class="check"><code>reset_index()</code> to get a clean summary table</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> groupby returns a MultiIndex — reset it before merging.</p>
+  </div>
+
+  <div class="workshop-card" id="ch10">
+    <h2><span class="chapter-tag">Chapter 10</span><span>Merging Datasets</span></h2>
+    <p><strong>Goal:</strong> Combine tables the way analysts do every day.</p>
+    <ul>
+      <li class="check"><code>pd.merge()</code> on <code>employee_id</code> — inner, left, right, outer</li>
+      <li class="check">Contrast: <code>merge</code> vs. <code>concat</code> vs. <code>join</code></li>
+      <li class="check">Validate merge keys (<code>.is_unique</code>) before merging</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> duplicate keys silently multiply rows — check row count after merge.</p>
+  </div>
+
+  <div class="workshop-card" id="ch11">
+    <h2><span class="chapter-tag">Chapter 11</span><span>Capstone: End-to-End Cleaning &amp; Analysis</span></h2>
+    <p><strong>Goal:</strong> Apply Chapters 6–10 to <code>employees.csv</code> + <code>performance.csv</code>.</p>
+    <ul>
+      <li class="check">Load both files</li>
+      <li class="check">Clean both</li>
+      <li class="check">Merge on <code>employee_id</code></li>
+      <li class="check">Group by department, summarize salary &amp; performance</li>
+      <li class="check">Export clean result to CSV</li>
+    </ul>
+    <p class="pitfall"><strong>Deliverable:</strong> one notebook that runs top-to-bottom.</p>
   </div>
 
   <p class="footer-quote">

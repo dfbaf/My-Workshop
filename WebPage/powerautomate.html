@@ -48,7 +48,14 @@
     <p class="eyebrow">Workshop · 2 days</p>
     <h1>Power Automate Beginner Workshop</h1>
     <p class="subtitle">Stop doing the same boring clicks every day—let your computer do it!</p>
-    <div class="hero-chips"><a class="chip" href="#card1">Day 1 · Building Blocks</a><a class="chip" href="#card2">Day 2 · Office Tasks</a></div>
+    <div class="hero-chips">
+      <a class="chip" href="#ch1">Getting Started</a>
+      <a class="chip" href="#ch2">Variables</a>
+      <a class="chip" href="#ch3">Logic &amp; Loops</a>
+      <a class="chip" href="#ch5">File Automation</a>
+      <a class="chip" href="#ch6">Excel Automation</a>
+      <a class="chip" href="#ch10">Capstone</a>
+    </div>
   </div>
 </header>
 
@@ -65,36 +72,117 @@
     </ul>
   </div>
 
-  <div class="workshop-card" id="card1">
-    <h2><span class="day-tag">Day 1</span><span>Learn the Building Blocks</span></h2>
-    <p><strong>Goal:</strong> Speak the language of automation—variables, logic, and actions.</p>
+  <p class="prereq"><strong>Prerequisites:</strong> Windows 10/11 PC, Power Automate Desktop installed (free), Excel installed locally. No coding experience needed.</p>
+
+  <div class="workshop-card" id="ch1">
+    <h2><span class="chapter-tag">Chapter 1</span><span>Getting Started</span></h2>
+    <p><strong>Goal:</strong> Install Power Automate Desktop and understand its canvas.</p>
     <ul>
       <li class="check">Install Power Automate Desktop (free from Microsoft)</li>
-      <li class="check">Understand the interface: canvas, actions, variables</li>
-      <li class="check">Create and use variables: Text, Number, Boolean</li>
-      <li class="check">Display messages and ask for user input</li>
-      <li class="check">Make decisions with <strong>If / Else</strong></li>
-      <li class="check">Repeat tasks with <strong>Loops</strong></li>
-      <li class="check">Mini Project: Build a “Daily Greeting” flow that says “Good morning, [Your Name]!”</li>
-      <li class="check">Final Challenge: Show only even numbers from 1 to 10</li>
+      <li class="check">Interface: canvas, actions pane, variables pane, flow designer</li>
+      <li class="check">Run, pause, and debug a flow</li>
     </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> flows run on your PC — keep the machine awake.</p>
   </div>
 
-  <div class="workshop-card" id="card2">
-    <h2><span class="day-tag">Day 2</span><span>Automate Annoying Daily Office Tasks</span></h2>
-    <p><strong>Goal:</strong> Replace boring, repetitive BAU work with one-click automations.</p>
+  <div class="workshop-card" id="ch2">
+    <h2><span class="chapter-tag">Chapter 2</span><span>Variables &amp; Input</span></h2>
+    <p><strong>Goal:</strong> Store values and talk to the user.</p>
     <ul>
-      <li class="check">Rename files in bulk: e.g., “Report.xlsx” → “Sales_Report_17Jan2026.xlsx”</li>
-      <li class="check">Move files older than 7 days from “Inbox” to “Archive”</li>
-      <li class="check">Open an Excel file, update today’s date in cell A1, and save it</li>
-      <li class="check">Copy data from a daily report into a master tracker (e.g., totals to a summary sheet)</li>
-      <li class="check">Auto-save a copy of your work with a timestamp: “Budget_v2_17Jan2026.xlsx”</li>
-      <li class="check">Clear old log files or temporary downloads weekly</li>
-      <li class="check">Show a friendly desktop notification when your task is done (“✅ Done!”)</li>
-      <li class="check">Log every run: add a line to a simple text file like “Processed on 17-Jan-2026”</li>
-      <li class="check">Final Challenge: Your Daily Routine Automation —  
-        <em>“Every morning, I get a sales file. I open it, add today’s date, copy totals to my master sheet, rename it, and move it to ‘Done’.”</em></li>
+      <li class="check">Create and use variables: Text, Number, Boolean</li>
+      <li class="check">Display messages</li>
+      <li class="check">Ask for user input (Input dialog)</li>
     </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> variable types must match — a Text variable can't hold a Number.</p>
+  </div>
+
+  <div class="workshop-card" id="ch3">
+    <h2><span class="chapter-tag">Chapter 3</span><span>Logic &amp; Loops</span></h2>
+    <p><strong>Goal:</strong> Make decisions and repeat tasks.</p>
+    <ul>
+      <li class="check">If / Else</li>
+      <li class="check">Loops: For each, While, Loop</li>
+      <li class="check">Loop control: Exit loop, Continue loop</li>
+      <li class="check">Practice Challenge: Show only even numbers from 1 to 10</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> infinite While loops — always update the condition.</p>
+  </div>
+
+  <div class="workshop-card" id="ch4">
+    <h2><span class="chapter-tag">Chapter 4</span><span>Mini Project: Daily Greeting Flow</span></h2>
+    <p><strong>Goal:</strong> Combine variables, input, and logic into a working flow.</p>
+    <ul>
+      <li class="check">Ask for name → display "Good morning, [Name]!"</li>
+    </ul>
+    <p class="pitfall"><strong>Deliverable:</strong> a flow that runs end to end.</p>
+  </div>
+
+  <div class="workshop-card" id="ch5">
+    <h2><span class="chapter-tag">Chapter 5</span><span>File Automation</span></h2>
+    <p><strong>Goal:</strong> Rename, move, and clean up files in bulk.</p>
+    <ul>
+      <li class="check"><strong>Get files in folder</strong> — the essential first action</li>
+      <li class="check">File path handling: <code>%UserProfile%\Documents</code>, variables in paths</li>
+      <li class="check">Rename files in bulk: <code>Report.xlsx</code> → <code>Sales_Report_17Jan2026.xlsx</code></li>
+      <li class="check">Move files older than 7 days from Inbox to Archive</li>
+      <li class="check">Clear old log files or temporary downloads weekly</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> paths with spaces need quotes; test on a copy folder first.</p>
+  </div>
+
+  <div class="workshop-card" id="ch6">
+    <h2><span class="chapter-tag">Chapter 6</span><span>Excel Automation</span></h2>
+    <p><strong>Goal:</strong> Open, read, write, and save Excel files automatically.</p>
+    <ul>
+      <li class="check"><strong>Launch Excel</strong> — open a workbook</li>
+      <li class="check"><strong>Read from Excel</strong> — get a cell or range</li>
+      <li class="check"><strong>Write to Excel</strong> — update today's date in cell A1</li>
+      <li class="check"><strong>Close Excel</strong> — save or discard</li>
+      <li class="check">Copy totals from a daily report into a master tracker</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> the <strong>Excel instance</strong> gotcha — always close what you launch, or files stay locked.</p>
+  </div>
+
+  <div class="workshop-card" id="ch7">
+    <h2><span class="chapter-tag">Chapter 7</span><span>Timestamps &amp; Archiving</span></h2>
+    <p><strong>Goal:</strong> Keep versioned copies without thinking about it.</p>
+    <ul>
+      <li class="check">Get current date/time as a variable</li>
+      <li class="check">Format a timestamp: <code>Budget_v2_17Jan2026.xlsx</code></li>
+      <li class="check">Auto-save a copy with the timestamp</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> date format varies by locale — test on the target machine.</p>
+  </div>
+
+  <div class="workshop-card" id="ch8">
+    <h2><span class="chapter-tag">Chapter 8</span><span>Notifications &amp; Logging</span></h2>
+    <p><strong>Goal:</strong> Know when a flow finishes and keep a record of what ran.</p>
+    <ul>
+      <li class="check">Desktop notification when done ("✅ Done!")</li>
+      <li class="check">Append a line to a text log: "Processed on 17-Jan-2026"</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> notification actions can fail silently — check the flow run history.</p>
+  </div>
+
+  <div class="workshop-card" id="ch9">
+    <h2><span class="chapter-tag">Chapter 9</span><span>Error Handling &amp; Debugging</span></h2>
+    <p><strong>Goal:</strong> Make flows robust enough to run unattended.</p>
+    <ul>
+      <li class="check">Try / Catch blocks (On block error)</li>
+      <li class="check">Log errors to the same text file</li>
+      <li class="check">Use the flow run history to debug</li>
+    </ul>
+    <p class="pitfall"><strong>Pitfall:</strong> an unhandled error stops the whole flow — wrap risky steps.</p>
+  </div>
+
+  <div class="workshop-card" id="ch10">
+    <h2><span class="chapter-tag">Chapter 10</span><span>Final Challenge: Daily Routine Automation</span></h2>
+    <p><strong>Goal:</strong> Automate a complete morning workflow end to end.</p>
+    <ul>
+      <li class="check"><em>Scenario:</em> "Every morning, I get a sales file. I open it, add today's date, copy totals to my master sheet, rename it, and move it to 'Done'."</li>
+      <li class="check">Combine: file automation → Excel automation → timestamp → notification → log</li>
+    </ul>
+    <p class="pitfall"><strong>Deliverable:</strong> one flow that runs with a single click every morning.</p>
   </div>
 
   <p class="footer-quote">
