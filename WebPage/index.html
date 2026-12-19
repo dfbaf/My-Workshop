@@ -4,70 +4,158 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>The Hands-On Hub</title>
+  <meta name="description" content="Hands-on learning for real-world tools — Python, Power Query, Power BI, Power Automate and career support.">
+  <meta name="theme-color" content="#06070d">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="The Hands-On Hub">
+  <meta property="og:description" content="Hands-on learning for real-world tools — Python, Power Query, Power BI, Power Automate and career support.">
   <link rel="icon" type="image/png" sizes="32x32" href="image/rocket_1f680.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('hub-theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');var m=document.querySelector('meta[name="theme-color"]');if(m&&t==='light')m.content='#f4f6fc'})()</script>
 </head>
-<body class="home-page">
-  <header>
-    <div class="container header-row">
-      <img src="image/rocket_1f680.png" alt="Hub logo" class="logo">
-      <div class="header-text">
-        <h1>The Hands-On Hub</h1>
-        <p class="subtitle">Hands-on learning for real-world tools</p>
-      </div>
+<body class="theme-home home-page">
+<div class="bg" aria-hidden="true">
+  <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+  <div class="grid-lines"></div>
+  <canvas id="fx"></canvas>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-current="page"><img src="image/rocket_1f680.png" alt="" width="26" height="26"><span>Hands-On Hub</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-list"><span></span><span></span><span></span></button>
+    <ul class="nav-list" id="nav-list">
+      <li><a href="about-us.html" class="nav-about"><img src="image/about-us.svg" alt="" width="18" height="18"> About Us</a></li>
+      <li><a href="python.html" class="nav-python"><img src="image/Python-logo-notext.svg" alt="" width="18" height="18"> Python</a></li>
+      <li><a href="powerquery.html" class="nav-powerquery"><img src="image/Microsoft_Office_Excel_Logo.svg" alt="" width="18" height="18"> Power Query</a></li>
+      <li><a href="powerbi.html" class="nav-powerbi"><img src="image/power-bi-icon.svg" alt="" width="18" height="18"> Power BI</a></li>
+      <li><a href="powerautomate.html" class="nav-automate"><img src="image/PowerAutomate_scalable.svg" alt="" width="18" height="18"> Power Automate</a></li>
+      <li><a href="recruitment.html" class="nav-recruitment"><img src="image/LinkedIn_icon.svg.png" alt="" width="18" height="18"> Career Support</a></li>
+    </ul>
+  </div>
+</nav>
+<header class="hero home-hero">
+  <div class="container wide">
+    <div class="hero-orb"><img src="image/rocket_1f680.png" alt="Hub logo" class="logo"></div>
+    <p class="eyebrow">Workshops + Career Support</p>
+    <h1>The Hands-On Hub</h1>
+    <p class="subtitle">Hands-on learning for real-world tools</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#workshops">Explore workshops <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="recruitment.html">Career support <span class="arr">→</span></a>
     </div>
-  </header>
-
-  <div class="container">
-    <div class="split-layout">
-      <!-- Left: Tech Workshops (2x2) -->
-      <div class="split-column">
-        <p class="tagline" style="text-align: center; margin-bottom: 1.5rem;">
-          Choose a workshop below and start building your skills today!
-        </p>
-        <div class="tech-grid">
-          <a href="python.html" class="workshop-tile python-tile">
-            <img src="image/Python-logo-notext.svg" class="tile-icon" alt="Python Logo">
-            <h3>Python</h3>
-            <p>Learn Python for coding and data analysis—from scratch!</p>
-          </a>
-          <a href="powerquery.html" class="workshop-tile powerquery-tile">
-            <img src="image/Microsoft_Office_Excel_Logo.svg" class="tile-icon" alt="Power Query Logo">
-            <h3>Power Query</h3>
-            <p>Clean and transform messy data with ease</p>
-          </a>
-          <a href="powerbi.html" class="workshop-tile powerbi-tile">
-            <img src="image/power-bi-icon.svg" class="tile-icon" alt="Power BI Logo">
-            <h3>Power BI</h3>
-            <p>Create stunning data visualizations like a pro</p>
-          </a>
-          <a href="powerautomate.html" class="workshop-tile powerautomate-tile">
-            <img src="image/PowerAutomate_scalable.svg" class="tile-icon" alt="Power Automate Logo">
-            <h3>Power Automate</h3>
-            <p>Automate repetitive tasks—effortlessly</p>
-          </a>
-        </div>
-      </div>
-
-      <!-- Vertical Divider -->
-      <div class="split-divider"></div>
-
-      <!-- Right: Career Support (now supports multiple cards) -->
-      <div class="split-column">
-        <p class="tagline" style="text-align: center; margin-bottom: 1.5rem;">
-          Get expert help to land your next role with confidence!
-        </p>
-        <div class="career-grid">
-          <a href="recruitment.html" class="workshop-tile recruitment-tile">
-            <img src="image/LinkedIn_icon.svg.png" class="tile-icon" alt="Career Support">
-            <h3>Career Support</h3>
-            <p>Resume review, LinkedIn help & job search coaching</p>
-          </a>
-        </div>
-      </div>
+    <div class="stats">
+      <div class="stat"><b data-count="4">4</b><span>Tech workshops</span></div>
+      <div class="stat"><b data-count="2">2</b><span>Days each</span></div>
+      <div class="stat"><b data-count="1">1</b><span>Career track</span></div>
     </div>
   </div>
+</header>
 
-  <script src="script.js"></script>
+<main id="main" class="container wide">
+  <section id="workshops" aria-labelledby="t-workshops">
+    <div class="section-head">
+      <p class="kicker">01 — Tech workshops</p>
+      <h2 class="section-title" id="t-workshops">Pick a tool. Start building.</h2>
+      <p class="tagline">Choose a workshop below and start building your skills today!</p>
+    </div>
+    <div class="bento">
+      <a href="python.html" class="tile t-python w7">
+        <img src="image/Python-logo-notext.svg" alt="" aria-hidden="true" class="tile-ghost">
+        <div class="tile-top">
+          <div class="tile-icon-wrap"><img src="image/Python-logo-notext.svg" class="tile-icon" alt="Python logo"></div>
+          <span class="tile-tag">2 days</span>
+        </div>
+        <div>
+          <h3>Python</h3>
+          <p>Learn Python for coding and data analysis—from scratch!</p>
+          <span class="tile-cta">Explore workshop <span class="arr">→</span></span>
+        </div>
+      </a>
+      <a href="powerquery.html" class="tile t-powerquery w5">
+        <img src="image/Microsoft_Office_Excel_Logo.svg" alt="" aria-hidden="true" class="tile-ghost">
+        <div class="tile-top">
+          <div class="tile-icon-wrap"><img src="image/Microsoft_Office_Excel_Logo.svg" class="tile-icon" alt="Power Query logo"></div>
+          <span class="tile-tag">2 days</span>
+        </div>
+        <div>
+          <h3>Power Query</h3>
+          <p>Clean and transform messy data with ease</p>
+          <span class="tile-cta">Explore workshop <span class="arr">→</span></span>
+        </div>
+      </a>
+      <a href="powerbi.html" class="tile t-powerbi w5">
+        <img src="image/power-bi-icon.svg" alt="" aria-hidden="true" class="tile-ghost">
+        <div class="tile-top">
+          <div class="tile-icon-wrap"><img src="image/power-bi-icon.svg" class="tile-icon" alt="Power BI logo"></div>
+          <span class="tile-tag">2 days</span>
+        </div>
+        <div>
+          <h3>Power BI</h3>
+          <p>Create stunning data visualizations like a pro</p>
+          <span class="tile-cta">Explore workshop <span class="arr">→</span></span>
+        </div>
+      </a>
+      <a href="powerautomate.html" class="tile t-automate w7">
+        <img src="image/PowerAutomate_scalable.svg" alt="" aria-hidden="true" class="tile-ghost">
+        <div class="tile-top">
+          <div class="tile-icon-wrap"><img src="image/PowerAutomate_scalable.svg" class="tile-icon" alt="Power Automate logo"></div>
+          <span class="tile-tag">2 days</span>
+        </div>
+        <div>
+          <h3>Power Automate</h3>
+          <p>Automate repetitive tasks—effortlessly</p>
+          <span class="tile-cta">Explore workshop <span class="arr">→</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="career" aria-labelledby="t-career">
+    <div class="section-head">
+      <p class="kicker">02 — Career support</p>
+      <h2 class="section-title" id="t-career">Land your next role.</h2>
+      <p class="tagline">Get expert help to land your next role with confidence!</p>
+    </div>
+    <div class="bento">
+      <a href="recruitment.html" class="tile career t-career">
+        <img src="image/LinkedIn_icon.svg.png" alt="" aria-hidden="true" class="tile-ghost">
+        <div class="tile-icon-wrap"><img src="image/LinkedIn_icon.svg.png" class="tile-icon" alt="Career Support logo"></div>
+        <div class="tile-body">
+          <h3>Career Support</h3>
+          <p>Resume review, LinkedIn help &amp; job search coaching</p>
+        </div>
+        <span class="tile-cta">Get support <span class="arr">→</span></span>
+      </a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container foot">
+    <div class="foot-brand">
+      <img src="image/rocket_1f680.png" alt="" width="30" height="30">
+      <div><b>The Hands-On Hub</b><small>Hands-on learning for real-world tools</small></div>
+    </div>
+    <ul>
+      <li><a href="index.html">Homepage</a></li>
+      <li><a href="about-us.html">About Us</a></li>
+      <li><a href="python.html">Python</a></li>
+      <li><a href="powerquery.html">Power Query</a></li>
+      <li><a href="powerbi.html">Power BI</a></li>
+      <li><a href="powerautomate.html">Power Automate</a></li>
+      <li><a href="recruitment.html">Career Support</a></li>
+    </ul>
+  </div>
+</footer>
+<button class="to-top" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
 </body>
 </html>
