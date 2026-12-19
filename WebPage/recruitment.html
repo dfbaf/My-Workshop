@@ -15,6 +15,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('hub-theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');var m=document.querySelector('meta[name="theme-color"]');if(m&&t==='light')m.content='#f4f6fc'})()</script>
+<style>
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:0 0 1.5rem}
+.glance div{padding:.7rem .9rem;border:1px solid rgba(128,128,128,.35);border-radius:12px;background:rgba(128,128,128,.08)}
+.glance b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;opacity:.65;margin-bottom:.15rem}
+.quiz{margin-top:.8rem}.quiz summary,.faq summary{cursor:pointer;font-weight:600}
+.faq details{padding:.65rem 0;border-bottom:1px solid rgba(128,128,128,.3)}
+.faq details:last-child{border-bottom:0}.faq details p{margin:.5rem 0 0}
+.todo{background:rgba(255,200,0,.3);padding:0 .35em;border-radius:4px;font-size:.92em}
+.cta-box{text-align:center}.cta-box .btn{margin:.4rem 0}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;margin:.5rem 0;padding-left:2.2rem;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:.8rem}
+</style>
 </head>
 <body class="theme-recruitment ">
 <div class="bg" aria-hidden="true">
@@ -48,7 +60,7 @@
     <p class="eyebrow">Career Support</p>
     <h1>Career Support & Job Search Coaching</h1>
     <p class="subtitle">Get hired faster—with a resume and LinkedIn that actually work</p>
-    <div class="hero-chips"><a class="chip" href="#card1">What You’ll Get</a><a class="chip" href="#card2">Why It Works</a></div>
+    <div class="hero-chips"><a class="chip" href="#card1">What You’ll Get</a><a class="chip" href="#how">How It Works</a><a class="chip" href="#packages">Packages</a><a class="chip" href="#card2">Why It Works</a></div>
   </div>
 </header>
 
@@ -80,6 +92,26 @@
     </ul>
   </div>
 
+  <div class="workshop-card list-single" id="how">
+    <h2>How It Works</h2>
+    <ol class="steps">
+      <li><strong>Send your details.</strong> Share your current resume, LinkedIn link and target role.</li>
+      <li><strong>Get a review.</strong> You receive a written assessment of what recruiters and ATS software will see.</li>
+      <li><strong>Rewrite together.</strong> We rework your resume, LinkedIn and career story with you.</li>
+      <li><strong>Practise and apply.</strong> Interview rehearsal and a job-search plan you can follow.</li>
+    </ol>
+  </div>
+
+  <div class="workshop-card list-single" id="packages">
+    <h2>Packages</h2>
+    <ul>
+      <li class="check"><strong>Starter — Resume Rewrite:</strong> ATS-friendly resume + one revision round. <span class="todo">[price]</span></li>
+      <li class="check"><strong>Standard — Resume + LinkedIn:</strong> both documents plus career-narrative coaching. <span class="todo">[price]</span></li>
+      <li class="check"><strong>Complete — Full Job-Search Support:</strong> everything above plus interview prep and a job-search strategy session. <span class="todo">[price]</span></li>
+    </ul>
+    <p>Turnaround: <span class="todo">[e.g. 5 working days per document]</span> · Free review: first 10 applicants <span class="todo">[add end date]</span></p>
+  </div>
+
   <div class="workshop-card list-single" id="card2">
     <h2>Why It Works</h2>
     <p>Our approach comes from <strong>real recruiting experience</strong>—not theory.</p>
@@ -90,6 +122,29 @@
       <li class="check">Designed for <strong>Malaysian & SEA job markets</strong>, with global best practices</li>
       <li class="check">Includes <strong>free trial review</strong> of your current resume or LinkedIn (first 10 applicants)</li>
     </ul>
+  </div>
+
+  <div class="workshop-card list-single">
+    <h2>About Your Coach</h2>
+    <p><strong>Nur Hidayah Merican</strong> is a Technical Recruiter who screens hundreds of resumes every month.</p>
+    <p><span class="todo">[Add years in recruitment, industries covered, number of resumes or profiles improved, and one success story with permission]</span></p>
+  </div>
+
+  <div class="workshop-card list-single">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <details><summary>Will you guarantee me a job?</summary><p>No one honestly can. We improve how clearly and competitively you present yourself and give you a structured plan.</p></details>
+      <details><summary>Is my information kept private?</summary><p>Yes. Your documents are used only for your review. <span class="todo">[Link your privacy policy]</span></p></details>
+      <details><summary>Do you help career changers or people returning from a break?</summary><p>Yes — reframing breaks and non-linear paths is a core part of the service.</p></details>
+      <details><summary>Which job markets do you cover?</summary><p>Malaysian and Southeast Asian markets, with global best practice.</p></details>
+      <details><summary>What if I’m not happy with the result?</summary><p><span class="todo">[State your revision or refund policy]</span></p></details>
+    </div>
+  </div>
+
+  <div class="highlight cta-box" id="book">
+    <h3>Ready for a stronger resume and LinkedIn?</h3>
+    <p><a class="btn btn-primary" href="mailto:hello@yourdomain.com?subject=Career%20Support%20Enquiry">Book your free review <span class="arr">→</span></a></p>
+    <p><small><span class="todo">[Replace with your booking or WhatsApp link]</span></small></p>
   </div>
 
   <p class="footer-quote">

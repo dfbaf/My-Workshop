@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Power Automate Desktop Beginner Workshop</title>
+  <title>Power Automate Desktop for Beginners | The Hands-On Hub</title>
   <meta name="description" content="Automate the annoying little tasks you do every day—like renaming files, updating Excel, or moving reports—without writing a single line of code.">
   <meta name="theme-color" content="#06070d">
   <meta name="color-scheme" content="dark light">
@@ -15,6 +15,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('hub-theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');var m=document.querySelector('meta[name="theme-color"]');if(m&&t==='light')m.content='#f4f6fc'})()</script>
+<style>
+.meta{display:flex;gap:.5rem;flex-wrap:wrap;margin:-.2rem 0 .9rem;font-size:.82rem}
+.meta span{padding:.12rem .65rem;border:1px solid currentColor;border-radius:99px;opacity:.7}
+.practice{margin-top:.9rem;padding:.7rem .95rem;border-left:3px solid currentColor;border-radius:6px;background:rgba(128,128,128,.12)}
+</style>
+<style>
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:0 0 1.5rem}
+.glance div{padding:.7rem .9rem;border:1px solid rgba(128,128,128,.35);border-radius:12px;background:rgba(128,128,128,.08)}
+.glance b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;opacity:.65;margin-bottom:.15rem}
+.quiz{margin-top:.8rem}.quiz summary,.faq summary{cursor:pointer;font-weight:600}
+.faq details{padding:.65rem 0;border-bottom:1px solid rgba(128,128,128,.3)}
+.faq details:last-child{border-bottom:0}.faq details p{margin:.5rem 0 0}
+.todo{background:rgba(255,200,0,.3);padding:0 .35em;border-radius:4px;font-size:.92em}
+.cta-box{text-align:center}.cta-box .btn{margin:.4rem 0}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;margin:.5rem 0;padding-left:2.2rem;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:.8rem}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Power Automate Desktop for Beginners", "description": "Automate the annoying little tasks you do every day—like renaming files, updating Excel, or moving reports—without writing a single line of code.", "provider": {"@type": "Organization", "name": "The Hands-On Hub"}, "educationalLevel": "Beginner", "inLanguage": "en", "timeRequired": "PT5H40M", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT5H40M"}}</script>
 </head>
 <body class="theme-automate ">
 <div class="bg" aria-hidden="true">
@@ -45,149 +63,256 @@
 <header class="hero">
   <div class="container">
     <div class="hero-orb"><img src="image/PowerAutomate_scalable.svg" alt="Power Automate logo" class="logo"></div>
-    <p class="eyebrow">Workshop · 2 days</p>
-    <h1>Power Automate Beginner Workshop</h1>
-    <p class="subtitle">Stop doing the same boring clicks every day—let your computer do it!</p>
+    <p class="eyebrow">Short course · ~5.7 hrs · 10 chapters</p>
+    <h1>Power Automate Desktop for Beginners</h1>
+    <p class="subtitle">Stop doing the same boring clicks every day—let your computer do it</p>
     <div class="hero-chips">
       <a class="chip" href="#ch1">Getting Started</a>
       <a class="chip" href="#ch2">Variables</a>
       <a class="chip" href="#ch3">Logic &amp; Loops</a>
-      <a class="chip" href="#ch5">File Automation</a>
-      <a class="chip" href="#ch6">Excel Automation</a>
+      <a class="chip" href="#ch5">Files</a>
+      <a class="chip" href="#ch6">Excel</a>
+      <a class="chip" href="#ch8">Email</a>
       <a class="chip" href="#ch10">Capstone</a>
     </div>
   </div>
 </header>
 
 <main id="main" class="container">
-  <p class="tagline">Automate the annoying little tasks you do every day—like renaming files, updating Excel, or moving reports—without writing a single line of code.</p>
+  <p class="tagline">Automate the annoying little tasks you do every day—like renaming files, updating Excel or moving reports—without writing a single line of code.</p>
+
+  <div class="glance">
+    <div><b>Level</b>Beginner</div>
+    <div><b>Duration</b>~5.7 hours</div>
+    <div><b>Chapters</b>10</div>
+    <div><b>Format</b>Self-paced video + exercises</div>
+    <div><b>Includes</b>Files, quizzes, certificate</div>
+    <div><b>Last updated</b>December 2026</div>
+  </div>
+
+  <p class="back-link" style="text-align:center"><a class="btn btn-primary" href="#enrol">Enrol now <span class="arr">→</span></a></p>
 
   <div class="highlight">
-    <h3>Why This Workshop Works</h3>
+    <h3>Why This Course Works</h3>
     <ul>
-      <li><strong>Zero prior knowledge needed</strong> – if you use Excel or folders, you’re ready</li>
-      <li><strong>Solves real office frustrations</strong> – no fake examples</li>
-      <li><strong>Runs entirely on your PC</strong> – no cloud, no IT approval needed</li>
-      <li><strong>Free from Microsoft</strong> – and works offline</li>
+      <li><strong>Zero prior knowledge needed</strong> — if you use Excel and folders, you’re ready</li>
+      <li><strong>Solves real office frustrations</strong> — no toy examples</li>
+      <li><strong>Runs on your own PC</strong> — free Power Automate Desktop for Windows 10/11 (sign in with a Microsoft account)</li>
+      <li><strong>Build confidence step by step</strong> — every chapter ends with a working flow</li>
     </ul>
   </div>
 
-  <p class="prereq"><strong>Prerequisites:</strong> Windows 10/11 PC, Power Automate Desktop installed (free), Excel installed locally. No coding experience needed.</p>
+  <div class="highlight">
+    <h3>What You’ll Walk Away With</h3>
+    <ul>
+      <li>Automate file renaming, moving and clean-up</li>
+      <li>Read and write Excel files and send email automatically</li>
+      <li>A one-click morning routine flow with logging and error handling</li>
+    </ul>
+  </div>
+
+  <p class="prereq"><strong>Prerequisites:</strong> Windows 10/11 PC, Power Automate Desktop installed (free) and signed in, Excel installed locally. Some advanced features (such as unattended runs) need a paid licence and are not required here. <strong>Total learning time:</strong> about 5.7 hours (10 chapters, self-paced).</p>
 
   <div class="workshop-card" id="ch1">
     <h2><span class="chapter-tag">Chapter 1</span><span>Getting Started</span></h2>
+    <div class="meta"><span>⏱ 20 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Install Power Automate Desktop and understand its canvas.</p>
     <ul>
       <li class="check">Install Power Automate Desktop (free from Microsoft)</li>
       <li class="check">Interface: canvas, actions pane, variables pane, flow designer</li>
-      <li class="check">Run, pause, and debug a flow</li>
+      <li class="check">Run, pause and debug a flow</li>
     </ul>
-    <p class="pitfall"><strong>Pitfall:</strong> flows run on your PC — keep the machine awake.</p>
+    <p class="practice"><strong>Practice:</strong> Create a flow that shows a message box and run it step by step.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> Where do you see your variables in the designer?</p><p><strong>A:</strong> In the Variables pane.</p></details>
+    <p class="pitfall"><strong>Pitfall:</strong> flows run on your PC — keep the machine awake and signed in.</p>
   </div>
 
   <div class="workshop-card" id="ch2">
     <h2><span class="chapter-tag">Chapter 2</span><span>Variables &amp; Input</span></h2>
+    <div class="meta"><span>⏱ 25 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Store values and talk to the user.</p>
     <ul>
       <li class="check">Create and use variables: Text, Number, Boolean</li>
       <li class="check">Display messages</li>
       <li class="check">Ask for user input (Input dialog)</li>
     </ul>
-    <p class="pitfall"><strong>Pitfall:</strong> variable types must match — a Text variable can't hold a Number.</p>
+    <p class="practice"><strong>Practice:</strong> Ask for two numbers and display their sum.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> Why convert text from an Input dialog to a number before adding?</p><p><strong>A:</strong> The dialog returns text, so it must be converted first.</p></details>
+    <p class="pitfall"><strong>Pitfall:</strong> variable types must match — a Text value isn’t a Number until you convert it.</p>
   </div>
 
   <div class="workshop-card" id="ch3">
     <h2><span class="chapter-tag">Chapter 3</span><span>Logic &amp; Loops</span></h2>
+    <div class="meta"><span>⏱ 30 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Make decisions and repeat tasks.</p>
     <ul>
       <li class="check">If / Else</li>
       <li class="check">Loops: For each, While, Loop</li>
       <li class="check">Loop control: Exit loop, Continue loop</li>
-      <li class="check">Practice Challenge: Show only even numbers from 1 to 10</li>
     </ul>
+    <p class="practice"><strong>Practice:</strong> Show only the even numbers from 1 to 10.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> Which loop do you use to process every file in a folder?</p><p><strong>A:</strong> For each.</p></details>
     <p class="pitfall"><strong>Pitfall:</strong> infinite While loops — always update the condition.</p>
   </div>
 
   <div class="workshop-card" id="ch4">
     <h2><span class="chapter-tag">Chapter 4</span><span>Mini Project: Daily Greeting Flow</span></h2>
-    <p><strong>Goal:</strong> Combine variables, input, and logic into a working flow.</p>
+    <div class="meta"><span>⏱ 20 min</span><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Combine variables, input and logic into a working flow.</p>
     <ul>
-      <li class="check">Ask for name → display "Good morning, [Name]!"</li>
+      <li class="check">Ask for a name</li>
+      <li class="check">Choose “Good morning”, “Good afternoon” or “Good evening” using the current time</li>
+      <li class="check">Display the greeting</li>
     </ul>
+    <p class="practice"><strong>Practice:</strong> Add a rule: if the name is empty, ask again.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> Which action gets the current time for your greeting?</p><p><strong>A:</strong> Get current date and time.</p></details>
     <p class="pitfall"><strong>Deliverable:</strong> a flow that runs end to end.</p>
   </div>
 
   <div class="workshop-card" id="ch5">
     <h2><span class="chapter-tag">Chapter 5</span><span>File Automation</span></h2>
-    <p><strong>Goal:</strong> Rename, move, and clean up files in bulk.</p>
+    <div class="meta"><span>⏱ 40 min</span><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Rename, move and clean up files in bulk.</p>
     <ul>
       <li class="check"><strong>Get files in folder</strong> — the essential first action</li>
-      <li class="check">File path handling: <code>%UserProfile%\Documents</code>, variables in paths</li>
+      <li class="check">File paths: <code>%UserProfile%\Documents</code>, variables in paths</li>
       <li class="check">Rename files in bulk: <code>Report.xlsx</code> → <code>Sales_Report_17Jan2026.xlsx</code></li>
       <li class="check">Move files older than 7 days from Inbox to Archive</li>
       <li class="check">Clear old log files or temporary downloads weekly</li>
     </ul>
-    <p class="pitfall"><strong>Pitfall:</strong> paths with spaces need quotes; test on a copy folder first.</p>
+    <p class="practice"><strong>Practice:</strong> Sort a messy Downloads copy into Archive using a flow.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> Which action usually comes first in bulk file renaming?</p><p><strong>A:</strong> Get files in folder.</p></details>
+    <p class="pitfall"><strong>Pitfall:</strong> always test on a copy folder first — moves and deletes can’t be undone.</p>
   </div>
 
   <div class="workshop-card" id="ch6">
     <h2><span class="chapter-tag">Chapter 6</span><span>Excel Automation</span></h2>
-    <p><strong>Goal:</strong> Open, read, write, and save Excel files automatically.</p>
+    <div class="meta"><span>⏱ 45 min</span><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Open, read, write and save Excel files automatically.</p>
     <ul>
       <li class="check"><strong>Launch Excel</strong> — open a workbook</li>
       <li class="check"><strong>Read from Excel</strong> — get a cell or range</li>
-      <li class="check"><strong>Write to Excel</strong> — update today's date in cell A1</li>
+      <li class="check"><strong>Write to Excel</strong> — update today’s date in cell A1</li>
       <li class="check"><strong>Close Excel</strong> — save or discard</li>
       <li class="check">Copy totals from a daily report into a master tracker</li>
     </ul>
-    <p class="pitfall"><strong>Pitfall:</strong> the <strong>Excel instance</strong> gotcha — always close what you launch, or files stay locked.</p>
+    <p class="practice"><strong>Practice:</strong> Copy a total from <code>daily_report.xlsx</code> into the next empty row of a master sheet.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> Why should you close the Excel instance you launch?</p><p><strong>A:</strong> Otherwise files stay locked and hidden Excel processes pile up.</p></details>
+    <p class="pitfall"><strong>Pitfall:</strong> always close the Excel instance you launch, or files stay locked.</p>
   </div>
 
   <div class="workshop-card" id="ch7">
-    <h2><span class="chapter-tag">Chapter 7</span><span>Timestamps &amp; Archiving</span></h2>
+    <h2><span class="chapter-tag">Chapter 7</span><span>Dates, Timestamps &amp; Archiving</span></h2>
+    <div class="meta"><span>⏱ 30 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Keep versioned copies without thinking about it.</p>
     <ul>
-      <li class="check">Get current date/time as a variable</li>
+      <li class="check">Get the current date/time as a variable</li>
       <li class="check">Format a timestamp: <code>Budget_v2_17Jan2026.xlsx</code></li>
       <li class="check">Auto-save a copy with the timestamp</li>
     </ul>
+    <p class="practice"><strong>Practice:</strong> Save a dated backup of a workbook every time the flow runs.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> Why are date formats risky across machines?</p><p><strong>A:</strong> Regional settings differ; set an explicit format in the datetime-to-text action.</p></details>
     <p class="pitfall"><strong>Pitfall:</strong> date format varies by locale — test on the target machine.</p>
   </div>
 
   <div class="workshop-card" id="ch8">
-    <h2><span class="chapter-tag">Chapter 8</span><span>Notifications &amp; Logging</span></h2>
+    <h2><span class="chapter-tag">Chapter 8</span><span>Email, Notifications &amp; Logging</span></h2>
+    <div class="meta"><span>⏱ 35 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Know when a flow finishes and keep a record of what ran.</p>
     <ul>
-      <li class="check">Desktop notification when done ("✅ Done!")</li>
-      <li class="check">Append a line to a text log: "Processed on 17-Jan-2026"</li>
+      <li class="check">Send an email with an attachment (Outlook)</li>
+      <li class="check">Desktop notification when done (“✅ Done!”)</li>
+      <li class="check">Append a line to a text log: “Processed on 17-Jan-2026”</li>
     </ul>
+    <p class="practice"><strong>Practice:</strong> Email yourself the finished report and log the run.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> Why check run history after a notification action?</p><p><strong>A:</strong> Notifications can fail silently.</p></details>
     <p class="pitfall"><strong>Pitfall:</strong> notification actions can fail silently — check the flow run history.</p>
   </div>
 
   <div class="workshop-card" id="ch9">
     <h2><span class="chapter-tag">Chapter 9</span><span>Error Handling &amp; Debugging</span></h2>
+    <div class="meta"><span>⏱ 35 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Make flows robust enough to run unattended.</p>
     <ul>
-      <li class="check">Try / Catch blocks (On block error)</li>
+      <li class="check">Error handling with “On block error”</li>
       <li class="check">Log errors to the same text file</li>
       <li class="check">Use the flow run history to debug</li>
+      <li class="check">Add waits so apps have time to open</li>
     </ul>
+    <p class="practice"><strong>Practice:</strong> Make a flow survive a missing file and write the error to the log.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> What does “On block error” do?</p><p><strong>A:</strong> It runs alternative actions instead of letting an error stop the flow.</p></details>
     <p class="pitfall"><strong>Pitfall:</strong> an unhandled error stops the whole flow — wrap risky steps.</p>
   </div>
 
   <div class="workshop-card" id="ch10">
     <h2><span class="chapter-tag">Chapter 10</span><span>Final Challenge: Daily Routine Automation</span></h2>
+    <div class="meta"><span>⏱ 60 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Automate a complete morning workflow end to end.</p>
     <ul>
-      <li class="check"><em>Scenario:</em> "Every morning, I get a sales file. I open it, add today's date, copy totals to my master sheet, rename it, and move it to 'Done'."</li>
-      <li class="check">Combine: file automation → Excel automation → timestamp → notification → log</li>
+      <li class="check"><em>Scenario:</em> “Every morning I get a sales file. I open it, add today’s date, copy totals to my master sheet, rename it and move it to ‘Done’.”</li>
+      <li class="check">Combine: files → Excel → timestamp → email/notification → log</li>
     </ul>
+    <p class="practice"><strong>Practice:</strong> Run the flow on three different days’ files without changing anything.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> How do you verify the capstone is robust?</p><p><strong>A:</strong> Run it on three different days’ files without changing anything.</p></details>
     <p class="pitfall"><strong>Deliverable:</strong> one flow that runs with a single click every morning.</p>
+  </div>
+
+  <div class="workshop-card list-single">
+    <h2>Who This Course Is For</h2>
+    <p><strong>This course is for:</strong></p>
+    <ul>
+      <li class="check">Office staff who rename, move and copy files every day</li>
+      <li class="check">Admin, finance and operations teams working in Excel</li>
+      <li class="check">Anyone who wants to automate without coding</li>
+    </ul>
+    <p><strong>This course is not for:</strong></p>
+    <ul>
+      <li class="check">Developers seeking cloud flows or API integrations</li>
+      <li class="check">Mac users — Power Automate Desktop runs on Windows only</li>
+    </ul>
+  </div>
+
+  <div class="workshop-card list-single">
+    <h2>Your Instructor</h2>
+    <p><strong>Danial Fahim</strong> teaches working professionals how to automate repetitive office work and analyse data with tools they already have.</p>
+    <p><span class="todo">[Add 2–3 credentials: current role, years of experience, number of people trained, notable employers or results]</span></p>
+    <p><span class="todo">[Add a short teaching-style line, e.g. “Every concept is shown on real office data, never toy examples.”]</span></p>
+  </div>
+
+  <div class="workshop-card list-single">
+    <h2>Course Files &amp; Resources</h2>
+    <ul>
+      <li class="check">Practice folder structure (Inbox, Archive, Done) and sample files</li>
+      <li class="check">Starter and finished flow screenshots for every chapter</li>
+      <li class="check">Flow-building checklist and error-handling template (PDF)</li>
+      <li class="check">Capstone sample sales files for three different days</li>
+    </ul>
+    <p>Download links appear on each chapter once you enrol.</p>
+  </div>
+
+  <div class="workshop-card list-single">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <details><summary>Do I need any experience?</summary><p>No. The course starts from zero and every chapter builds on the one before it.</p></details>
+      <details><summary>Will I get a certificate?</summary><p>Yes — a certificate of completion after you finish the final project. <span class="todo">[Confirm how certificates are issued]</span></p></details>
+      <details><summary>Is Power Automate Desktop really free?</summary><p>It’s free for Windows 10/11 with a Microsoft account. Some advanced features, such as unattended runs, need a paid licence and aren’t used in this course.</p></details>
+      <details><summary>How long do I have access?</summary><p><span class="todo">[State access period, e.g. lifetime or 12 months]</span></p></details>
+      <details><summary>What if the course isn’t right for me?</summary><p><span class="todo">[State your refund policy, e.g. 7-day money-back]</span></p></details>
+      <details><summary>How do I get help if I’m stuck?</summary><p><span class="todo">[State support channel and response time, e.g. email or WhatsApp group within 48 hours]</span></p></details>
+    </div>
+  </div>
+
+  <div class="highlight cta-box" id="enrol">
+    <h3>Ready to start?</h3>
+    <p>10 chapters · ~5.7 hours · certificate of completion</p>
+    <p><strong>Price:</strong> <span class="todo">[Add price, e.g. RM 199]</span> &nbsp; <strong>Launch offer:</strong> <span class="todo">[Optional early-bird price and end date]</span></p>
+    <p><a class="btn btn-primary" href="mailto:hello@yourdomain.com?subject=Enrol%20-%20Power%20Automate%20Desktop%20for%20Beginners">Enrol now <span class="arr">→</span></a></p>
+    <p><small><span class="todo">[Replace email link with your payment or enrolment page]</span></small></p>
   </div>
 
   <p class="footer-quote">
     The best automation? The one that saves you from doing the same thing tomorrow.
-    <span class="author">— dfbaf</span>
+    <span class="author">— Danial Fahim</span>
   </p>
 
   <p class="back-link"><a class="btn btn-ghost" href="index.html"><span class="arr-back">←</span> Back to The Hands-On Hub</a></p>

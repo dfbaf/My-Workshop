@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Power Query Workshop</title>
+  <title>Power Query for Beginners: Clean Data in Excel &amp; Power BI | The Hands-On Hub</title>
   <meta name="description" content="Master Power Query—the hidden gem inside Excel and Power BI—to turn messy data into analysis-ready tables.">
   <meta name="theme-color" content="#06070d">
   <meta name="color-scheme" content="dark light">
@@ -15,6 +15,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('hub-theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');var m=document.querySelector('meta[name="theme-color"]');if(m&&t==='light')m.content='#f4f6fc'})()</script>
+<style>
+.meta{display:flex;gap:.5rem;flex-wrap:wrap;margin:-.2rem 0 .9rem;font-size:.82rem}
+.meta span{padding:.12rem .65rem;border:1px solid currentColor;border-radius:99px;opacity:.7}
+.practice{margin-top:.9rem;padding:.7rem .95rem;border-left:3px solid currentColor;border-radius:6px;background:rgba(128,128,128,.12)}
+</style>
+<style>
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:0 0 1.5rem}
+.glance div{padding:.7rem .9rem;border:1px solid rgba(128,128,128,.35);border-radius:12px;background:rgba(128,128,128,.08)}
+.glance b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;opacity:.65;margin-bottom:.15rem}
+.quiz{margin-top:.8rem}.quiz summary,.faq summary{cursor:pointer;font-weight:600}
+.faq details{padding:.65rem 0;border-bottom:1px solid rgba(128,128,128,.3)}
+.faq details:last-child{border-bottom:0}.faq details p{margin:.5rem 0 0}
+.todo{background:rgba(255,200,0,.3);padding:0 .35em;border-radius:4px;font-size:.92em}
+.cta-box{text-align:center}.cta-box .btn{margin:.4rem 0}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;margin:.5rem 0;padding-left:2.2rem;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:.8rem}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Power Query for Beginners: Clean Data in Excel & Power BI", "description": "Master Power Query—the hidden gem inside Excel and Power BI—to turn messy data into analysis-ready tables.", "provider": {"@type": "Organization", "name": "The Hands-On Hub"}, "educationalLevel": "Beginner", "inLanguage": "en", "timeRequired": "PT6H50M", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT6H50M"}}</script>
 </head>
 <body class="theme-powerquery ">
 <div class="bg" aria-hidden="true">
@@ -45,9 +63,9 @@
 <header class="hero">
   <div class="container">
     <div class="hero-orb"><img src="image/Microsoft_Office_Excel_Logo.svg" alt="Power Query logo" class="logo"></div>
-    <p class="eyebrow">Workshop · 2 days</p>
-    <h1>Power Query Beginner Workshop</h1>
-    <p class="subtitle">Clean, transform, and combine data in minutes</p>
+    <p class="eyebrow">Short course · ~6.8 hrs · 13 chapters</p>
+    <h1>Power Query for Beginners: Clean Data in Excel &amp; Power BI</h1>
+    <p class="subtitle">Turn messy data into analysis-ready tables—and refresh with one click</p>
     <div class="hero-chips">
       <a class="chip" href="#ch1">Connect</a>
       <a class="chip" href="#ch2">Editor</a>
@@ -63,160 +81,274 @@
 <main id="main" class="container">
   <p class="tagline">Master Power Query—the hidden gem inside Excel and Power BI—to turn messy data into analysis-ready tables.</p>
 
+  <div class="glance">
+    <div><b>Level</b>Beginner</div>
+    <div><b>Duration</b>~6.8 hours</div>
+    <div><b>Chapters</b>13</div>
+    <div><b>Format</b>Self-paced video + exercises</div>
+    <div><b>Includes</b>Files, quizzes, certificate</div>
+    <div><b>Last updated</b>December 2026</div>
+  </div>
+
+  <p class="back-link" style="text-align:center"><a class="btn btn-primary" href="#enrol">Enrol now <span class="arr">→</span></a></p>
+
   <div class="highlight">
-    <h3>Why This Workshop Works</h3>
+    <h3>Why This Course Works</h3>
     <ul>
-      <li><strong>Works in Excel AND Power BI</strong></li>
-      <li><strong>Repeatable transformations</strong> – refresh with one click</li>
-      <li><strong>No formulas needed</strong> – intuitive UI + optional M language</li>
-      <li><strong>Handle 100 or 100,000 rows</strong> with ease</li>
+      <li><strong>Works in Excel AND Power BI</strong> — learn it once, use it in both</li>
+      <li><strong>Repeatable transformations</strong> — refresh with one click instead of redoing manual work</li>
+      <li><strong>No formulas needed</strong> — intuitive UI first, optional M language later</li>
+      <li><strong>Scales from 100 to 100,000+ rows</strong> without slowing you down</li>
     </ul>
   </div>
 
-  <p class="prereq"><strong>Prerequisites:</strong> Excel 2016+ (or Power BI Desktop). No coding experience needed.</p>
+  <div class="highlight">
+    <h3>What You’ll Walk Away With</h3>
+    <ul>
+      <li>Import data from Excel, CSV, folders and the web</li>
+      <li>Clean, reshape, merge and summarise data without a single formula</li>
+      <li>One reusable query that refreshes your report automatically</li>
+    </ul>
+  </div>
+
+  <p class="prereq"><strong>Prerequisites:</strong> Excel 2016+ (Microsoft 365 recommended) or Power BI Desktop. Practice files provided. No coding experience needed. <strong>Total learning time:</strong> about 6.8 hours (13 chapters, self-paced).</p>
 
   <div class="workshop-card" id="ch1">
     <h2><span class="chapter-tag">Chapter 1</span><span>Where Power Query Lives &amp; Connecting to Data</span></h2>
+    <div class="meta"><span>⏱ 25 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Find Power Query and bring data in from anywhere.</p>
     <ul>
       <li class="check">Entry points: Excel (<code>Data → Get Data</code>) and Power BI (<code>Transform Data</code>)</li>
-      <li class="check">Connect to Excel, CSV, folders, web sources</li>
-      <li class="check">Understand "Load" vs. "Transform Data"</li>
+      <li class="check">Connect to Excel, CSV, folders and web sources</li>
+      <li class="check">Understand “Load” vs. “Transform Data”</li>
     </ul>
+    <p class="practice"><strong>Practice:</strong> Connect to <code>sales_transactions.csv</code> and open it in the editor.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> What’s the difference between Load and Transform Data?</p><p><strong>A:</strong> Load imports the data as-is; Transform Data opens the editor so you can clean it first.</p></details>
     <p class="pitfall"><strong>Pitfall:</strong> importing the same file twice creates duplicate queries.</p>
   </div>
 
   <div class="workshop-card" id="ch2">
     <h2><span class="chapter-tag">Chapter 2</span><span>The Power Query Editor</span></h2>
+    <div class="meta"><span>⏱ 25 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Navigate the editor and understand how queries are built.</p>
     <ul>
       <li class="check">Ribbon, query pane, formula bar, preview pane</li>
-      <li class="check"><strong>Applied Steps pane</strong> — every click is recorded</li>
-      <li class="check">Rename, delete, and reorder steps</li>
+      <li class="check"><strong>Applied Steps</strong> — every click is recorded</li>
+      <li class="check">Rename, delete and reorder steps</li>
+      <li class="check">Data profiling: column quality, distribution and profile</li>
     </ul>
-    <p class="pitfall"><strong>Pitfall:</strong> editing a step deletes all steps after it.</p>
+    <p class="practice"><strong>Practice:</strong> Turn on column profiling and list three data problems you can spot in the sample file.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> What does the Applied Steps pane record?</p><p><strong>A:</strong> Every transformation in order. These same steps replay on every refresh.</p></details>
+    <p class="pitfall"><strong>Pitfall:</strong> editing an early step can break or delete the steps after it.</p>
   </div>
 
   <div class="workshop-card" id="ch3">
     <h2><span class="chapter-tag">Chapter 3</span><span>Shaping Rows &amp; Columns</span></h2>
+    <div class="meta"><span>⏱ 30 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Keep the rows and columns that matter.</p>
     <ul>
       <li class="check">Remove &amp; keep rows: headers, errors, blanks, top/bottom N</li>
-      <li class="check">Rename, reorder, remove columns</li>
+      <li class="check">Rename, reorder and remove columns</li>
     </ul>
-    <p class="pitfall"><strong>Pitfall:</strong> "Use First Row as Headers" changes column names — do it before referencing them.</p>
+    <p class="practice"><strong>Practice:</strong> Shrink the raw file to only the 6 columns and valid rows your report needs.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> Why set the first row as headers early?</p><p><strong>A:</strong> Later steps refer to column names, which change when headers are promoted.</p></details>
+    <p class="pitfall"><strong>Pitfall:</strong> “Use First Row as Headers” changes column names — do it before referencing them.</p>
   </div>
 
   <div class="workshop-card" id="ch4">
     <h2><span class="chapter-tag">Chapter 4</span><span>Splitting, Merging &amp; Data Types</span></h2>
+    <div class="meta"><span>⏱ 35 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Get each column into the right shape and type.</p>
     <ul>
-      <li class="check">Split columns: by delimiter, position, or format</li>
+      <li class="check">Split columns: by delimiter, position or format</li>
       <li class="check">Merge columns</li>
       <li class="check">Change data types: Text, Number, Date, Boolean</li>
+      <li class="check">Extract year, month and day from a date column</li>
     </ul>
-    <p class="pitfall"><strong>Pitfall:</strong> dates imported as text won't sort or filter correctly.</p>
+    <p class="practice"><strong>Practice:</strong> Split “Full Name” into first and last name, and add a Month column from the order date.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> Why do dates stored as text cause problems?</p><p><strong>A:</strong> They sort alphabetically and can’t be filtered by date range.</p></details>
+    <p class="pitfall"><strong>Pitfall:</strong> dates imported as text won’t sort or filter correctly.</p>
   </div>
 
   <div class="workshop-card" id="ch5">
     <h2><span class="chapter-tag">Chapter 5</span><span>Handling Missing Data &amp; Replacing Values</span></h2>
+    <div class="meta"><span>⏱ 25 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Decide what to do with gaps and typos without breaking refresh.</p>
     <ul>
-      <li class="check">Replace values — fix typos, standardize categories</li>
+      <li class="check">Replace values — fix typos, standardise categories</li>
       <li class="check">Fill down</li>
       <li class="check">Remove or flag missing rows</li>
     </ul>
-    <p class="pitfall"><strong>Pitfall:</strong> "Fill down" only works if the data is sorted correctly.</p>
+    <p class="practice"><strong>Practice:</strong> Standardise “KL”, “Kuala Lumpur” and “K.Lumpur” into one city value.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> What does Fill Down do?</p><p><strong>A:</strong> It copies the value above into blank cells below it.</p></details>
+    <p class="pitfall"><strong>Pitfall:</strong> “Fill down” only works if the data is in the right order.</p>
   </div>
 
   <div class="workshop-card" id="ch6">
     <h2><span class="chapter-tag">Chapter 6</span><span>Custom Columns</span></h2>
+    <div class="meta"><span>⏱ 30 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Create new fields with simple calculations and logic.</p>
     <ul>
-      <li class="check">Add custom column — arithmetic, text concatenation</li>
+      <li class="check">Add Custom Column — arithmetic and text concatenation</li>
       <li class="check">Conditional logic (<code>if … then … else</code>)</li>
-      <li class="check">Practice Dataset: Sales Transactions (messy <code>.csv</code>)</li>
+      <li class="check">Conditional Column dialog as the no-code shortcut</li>
     </ul>
-    <p class="pitfall"><strong>Pitfall:</strong> column names in formulas are case-sensitive and must be quoted.</p>
+    <p class="practice"><strong>Practice:</strong> Create a “Size” column: Large if revenue &gt; 1000, otherwise Small.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> Write a conditional custom column that labels revenue over 1000 “Large”.</p><p><strong>A:</strong> <code>if [Revenue] &gt; 1000 then "Large" else "Small"</code></p></details>
+    <p class="pitfall"><strong>Pitfall:</strong> column names in formulas are case-sensitive and must be in square brackets.</p>
   </div>
 
   <div class="workshop-card" id="ch7">
     <h2><span class="chapter-tag">Chapter 7</span><span>Group By</span></h2>
-    <p><strong>Goal:</strong> Summarize sales, counts, and averages.</p>
+    <div class="meta"><span>⏱ 25 min</span><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Summarise sales, counts and averages.</p>
     <ul>
       <li class="check">Group By — one or more grouping columns</li>
       <li class="check">Aggregations: Sum, Average, Count, Min, Max</li>
     </ul>
-    <p class="pitfall"><strong>Pitfall:</strong> Group By replaces the current step — duplicate the query first if you need detail.</p>
+    <p class="practice"><strong>Practice:</strong> Produce total revenue and order count per region.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> After Group By, what happens to the detail rows?</p><p><strong>A:</strong> They are replaced by one summary row per group.</p></details>
+    <p class="pitfall"><strong>Pitfall:</strong> Group By replaces your detail rows — reference the query first if you need both.</p>
   </div>
 
   <div class="workshop-card" id="ch8">
     <h2><span class="chapter-tag">Chapter 8</span><span>Merging &amp; Appending Queries</span></h2>
+    <div class="meta"><span>⏱ 40 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Join and stack tables like a database user.</p>
-    <p><em>Datasets:</em> <code>customers.csv</code>, <code>orders.csv</code>, <code>regions.xlsx</code></p>
     <ul>
-      <li class="check">Merge Queries — inner, left, full joins</li>
+      <li class="check">Merge Queries — inner, left and full joins (<code>customers.csv</code>, <code>orders.csv</code>, <code>regions.xlsx</code>)</li>
       <li class="check">Append Queries — stack monthly files or similar tables</li>
+      <li class="check"><strong>Combine Files from a Folder</strong> — load 12 monthly files in one step</li>
     </ul>
-    <p class="pitfall"><strong>Pitfall:</strong> duplicate keys in a merge multiply rows — check row count.</p>
+    <p class="practice"><strong>Practice:</strong> Merge orders with customers and check the row count before and after.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> Merge vs. Append?</p><p><strong>A:</strong> Merge adds columns by matching keys (a join); Append stacks rows from similar tables.</p></details>
+    <p class="pitfall"><strong>Pitfall:</strong> duplicate keys in a merge multiply rows.</p>
   </div>
 
   <div class="workshop-card" id="ch9">
     <h2><span class="chapter-tag">Chapter 9</span><span>Pivot &amp; Unpivot</span></h2>
+    <div class="meta"><span>⏱ 25 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Reshape wide vs. long data with confidence.</p>
     <ul>
-      <li class="check">Unpivot — turn wide columns into rows (the most common reshaping)</li>
+      <li class="check">Unpivot — turn wide month columns into rows (the most common reshaping)</li>
       <li class="check">Pivot — turn rows into columns</li>
     </ul>
-    <p class="pitfall"><strong>Pitfall:</strong> Unpivot is usually the right tool for reporting; Pivot is for summaries.</p>
+    <p class="practice"><strong>Practice:</strong> Unpivot a Jan–Dec sales table, then pivot it back by product.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> When should you use Unpivot?</p><p><strong>A:</strong> When column headers are really values (such as months) and you need them as rows.</p></details>
+    <p class="pitfall"><strong>Pitfall:</strong> unpivot is usually right for reporting; pivot is for summaries.</p>
   </div>
 
   <div class="workshop-card" id="ch10">
     <h2><span class="chapter-tag">Chapter 10</span><span>Parameters &amp; Dynamic Paths</span></h2>
+    <div class="meta"><span>⏱ 25 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Make queries flexible enough to reuse.</p>
     <ul>
       <li class="check">Create a parameter (year, region, folder path)</li>
       <li class="check">Use it in a filter or file path</li>
     </ul>
+    <p class="practice"><strong>Practice:</strong> Add a Year parameter and switch the whole report between 2024 and 2025.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> What is a parameter good for?</p><p><strong>A:</strong> Changing a value such as a year or folder path in one place and having every query use it.</p></details>
     <p class="pitfall"><strong>Pitfall:</strong> parameter names must match exactly in the formula.</p>
   </div>
 
   <div class="workshop-card" id="ch11">
     <h2><span class="chapter-tag">Chapter 11</span><span>Introduction to M Language</span></h2>
+    <div class="meta"><span>⏱ 30 min</span><span>Video + hands-on exercise</span></div>
     <p><strong>Goal:</strong> Peek under the hood and tweak what the UI generates.</p>
     <ul>
-      <li class="check">View the M code behind Applied Steps</li>
+      <li class="check">View the M code behind Applied Steps (Advanced Editor)</li>
       <li class="check">Read the <code>let … in</code> structure</li>
       <li class="check">Safely tweak a generated step</li>
     </ul>
-    <p class="pitfall"><strong>Pitfall:</strong> M is case-sensitive — don't rename steps without updating references.</p>
+    <p class="practice"><strong>Practice:</strong> Open the Advanced Editor and change a filter value directly in M.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> What does <code>let … in</code> mean in M?</p><p><strong>A:</strong> <code>let</code> defines named steps; <code>in</code> returns the final one.</p></details>
+    <p class="pitfall"><strong>Pitfall:</strong> M is case-sensitive — don’t rename steps without updating references.</p>
   </div>
 
   <div class="workshop-card" id="ch12">
     <h2><span class="chapter-tag">Chapter 12</span><span>Error Handling</span></h2>
-    <p><strong>Goal:</strong> Identify and resolve transformation errors before they break refresh.</p>
+    <div class="meta"><span>⏱ 30 min</span><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Find and fix transformation errors before they break refresh.</p>
     <ul>
       <li class="check">Common errors: type mismatch, missing column, broken path</li>
-      <li class="check">Use "Remove Errors" vs. "Replace Errors"</li>
+      <li class="check">“Remove Errors” vs. “Replace Errors”</li>
       <li class="check">Debug with the formula bar</li>
     </ul>
+    <p class="practice"><strong>Practice:</strong> Deliberately break a column type, find the error and fix it.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> Remove Errors vs. Replace Errors?</p><p><strong>A:</strong> Remove deletes the affected rows; Replace keeps them and substitutes a value.</p></details>
     <p class="pitfall"><strong>Pitfall:</strong> errors often appear only on refresh — test with a small dataset first.</p>
   </div>
 
   <div class="workshop-card" id="ch13">
     <h2><span class="chapter-tag">Chapter 13</span><span>Final Project: End-to-End Pipeline</span></h2>
-    <p><strong>Goal:</strong> Take raw files to clean output in one repeatable query.</p>
+    <div class="meta"><span>⏱ 60 min</span><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Take raw files to a clean output in one repeatable query.</p>
     <ul>
       <li class="check">Load <code>customers.csv</code>, <code>orders.csv</code>, <code>regions.xlsx</code></li>
-      <li class="check">Clean, merge, group, pivot as needed</li>
+      <li class="check">Clean, merge, group and pivot as needed</li>
       <li class="check">Load to a clean output table</li>
     </ul>
-    <p class="pitfall"><strong>Deliverable:</strong> one query that refreshes with a single click.</p>
+    <p class="practice"><strong>Practice:</strong> Drop in a new month of data and refresh—nothing else should need changing.</p>
+    <details class="quiz"><summary>Check your understanding</summary><p><strong>Q:</strong> How do you prove the pipeline is reusable?</p><p><strong>A:</strong> Add a new data file, hit Refresh, and nothing needs editing.</p></details>
+    <p class="pitfall"><strong>Deliverable:</strong> one query set that refreshes with a single click.</p>
+  </div>
+
+  <div class="workshop-card list-single">
+    <h2>Who This Course Is For</h2>
+    <p><strong>This course is for:</strong></p>
+    <ul>
+      <li class="check">Excel users who repeat the same clean-up every week or month</li>
+      <li class="check">Analysts and finance, HR or operations staff handling messy exports</li>
+      <li class="check">Anyone planning to learn Power BI next</li>
+    </ul>
+    <p><strong>This course is not for:</strong></p>
+    <ul>
+      <li class="check">Advanced M developers — M is introduced only lightly</li>
+      <li class="check">People who don’t use Excel or Power BI at all</li>
+    </ul>
+  </div>
+
+  <div class="workshop-card list-single">
+    <h2>Your Instructor</h2>
+    <p><strong>Danial Fahim</strong> teaches working professionals how to automate repetitive office work and analyse data with tools they already have.</p>
+    <p><span class="todo">[Add 2–3 credentials: current role, years of experience, number of people trained, notable employers or results]</span></p>
+    <p><span class="todo">[Add a short teaching-style line, e.g. “Every concept is shown on real office data, never toy examples.”]</span></p>
+  </div>
+
+  <div class="workshop-card list-single">
+    <h2>Course Files &amp; Resources</h2>
+    <ul>
+      <li class="check">Messy practice files: <code>sales_transactions.csv</code>, <code>customers.csv</code>, <code>orders.csv</code>, <code>regions.xlsx</code></li>
+      <li class="check">12 monthly files for the folder-combine exercise</li>
+      <li class="check">Starting workbook and finished solution workbook for each chapter</li>
+      <li class="check">Power Query shortcuts &amp; M cheat sheet (PDF)</li>
+    </ul>
+    <p>Download links appear on each chapter once you enrol.</p>
+  </div>
+
+  <div class="workshop-card list-single">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <details><summary>Do I need any experience?</summary><p>No. The course starts from zero and every chapter builds on the one before it.</p></details>
+      <details><summary>Will I get a certificate?</summary><p>Yes — a certificate of completion after you finish the final project. <span class="todo">[Confirm how certificates are issued]</span></p></details>
+      <details><summary>Is Power Query the same in Excel and Power BI?</summary><p>Almost identical. Chapters note the few places where menus differ.</p></details>
+      <details><summary>How long do I have access?</summary><p><span class="todo">[State access period, e.g. lifetime or 12 months]</span></p></details>
+      <details><summary>What if the course isn’t right for me?</summary><p><span class="todo">[State your refund policy, e.g. 7-day money-back]</span></p></details>
+      <details><summary>How do I get help if I’m stuck?</summary><p><span class="todo">[State support channel and response time, e.g. email or WhatsApp group within 48 hours]</span></p></details>
+    </div>
+  </div>
+
+  <div class="highlight cta-box" id="enrol">
+    <h3>Ready to start?</h3>
+    <p>13 chapters · ~6.8 hours · certificate of completion</p>
+    <p><strong>Price:</strong> <span class="todo">[Add price, e.g. RM 199]</span> &nbsp; <strong>Launch offer:</strong> <span class="todo">[Optional early-bird price and end date]</span></p>
+    <p><a class="btn btn-primary" href="mailto:hello@yourdomain.com?subject=Enrol%20-%20Power%20Query%20for%20Beginners">Enrol now <span class="arr">→</span></a></p>
+    <p><small><span class="todo">[Replace email link with your payment or enrolment page]</span></small></p>
   </div>
 
   <p class="footer-quote">
     The best way to learn Power Query? Click, transform, refresh—and watch your data come alive!
-    <span class="author">— dfbaf</span>
+    <span class="author">— Danial Fahim</span>
   </p>
 
   <p class="back-link"><a class="btn btn-ghost" href="index.html"><span class="arr-back">←</span> Back to The Hands-On Hub</a></p>
