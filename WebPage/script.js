@@ -5,6 +5,7 @@
   'use strict';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let showLevel = () => {}; // assigned in initLevels()
 
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
@@ -20,10 +21,7 @@
     initConstellation();
   });
 
-  /* ---------- Dark / light theme with circular reveal ----------
-     The <html data-theme> attribute is set early by an inline script in <head>
-     (no flash). Clicking the toggle uses the View Transitions API and animates
-     a circle growing from the button; browsers without it simply switch. */
+  /* ---------- Dark / light theme with circular reveal ---------- */
   function initTheme() {
     const root = document.documentElement;
     const btn = document.querySelector('.theme-toggle');
@@ -38,8 +36,8 @@
       if (meta) meta.content = theme === 'dark' ? '#06070d' : '#f3f5fc';
       window.dispatchEvent(new Event('themechange'));
     };
-    const save = theme => { try { localStorage.setItem('hub-theme', theme); } catch (e) { /* storage blocked */ } };
-    paint(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'); // sync labels, no save
+    const save = theme => { try { localStorage.setItem('hub-theme', theme); } catch (e) {} };
+    paint(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 
     btn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -92,7 +90,7 @@
     update();
   }
 
-  /* ---------- Reveal on scroll (with list stagger) ---------- */
+  /* ---------- Reveal on scroll ---------- */
   function initReveal() {
     const targets = document.querySelectorAll('.tagline, .highlight, .workshop-card, .footer-quote, .back-link, .tile, .section-head, .stats, .duo, .step-card, .summary, .level-tabs, details.chapter');
     targets.forEach((el, i) => {
@@ -109,7 +107,7 @@
     targets.forEach(el => io.observe(el));
   }
 
-  /* ---------- Cursor-following spotlight on glass cards ---------- */
+  /* ---------- Cursor spotlight ---------- */
   function initSpotlight() {
     if (!finePointer) return;
     document.querySelectorAll('.workshop-card, .highlight, .footer-quote, .tile').forEach(el => {
@@ -122,7 +120,7 @@
     });
   }
 
-  /* ---------- Subtle 3D tilt on home tiles ---------- */
+  /* ---------- 3D tilt ---------- */
   function initTilt() {
     if (!finePointer || reduceMotion) return;
     document.querySelectorAll('.tile').forEach(tile => {
@@ -168,8 +166,7 @@
     btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
   }
 
-
-  /* ---------- Collapsible chapters (collapsed by default) ---------- */
+  /* ---------- Collapsible chapters ---------- */
   function initChapters() {
     const chapters = [...document.querySelectorAll('details.chapter')];
     if (!chapters.length) return;
@@ -177,30 +174,70 @@
       const id = decodeURIComponent(location.hash.slice(1));
       const el = id && document.getElementById(id);
       if (el && el.matches('details.chapter')) {
+        const panel = el.closest('[data-level-panel]');
+        if (panel && panel.hidden) showLevel(panel.dataset.levelPanel);
         el.open = true;
         setTimeout(() => el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }), 60);
       }
     };
-    // hero chips: open the chapter they point to
-    document.querySelectorAll('a.chip[href^="#ch"]').forEach(a => a.addEventListener('click', e => {
+    document.querySelectorAll('a.chip[href^="#"]').forEach(a => a.addEventListener('click', e => {
       const el = document.getElementById(a.getAttribute('href').slice(1));
       if (el && el.matches('details.chapter')) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); openFromHash(); }
     }));
-    document.querySelectorAll('[data-expand-all]').forEach(b => b.addEventListener('click', () => chapters.forEach(c => c.open = true)));
-    document.querySelectorAll('[data-collapse-all]').forEach(b => b.addEventListener('click', () => chapters.forEach(c => c.open = false)));
+    document.querySelectorAll('[data-expand-all]').forEach(b => b.addEventListener('click', () => {
+      const panel = b.closest('[data-level-panel]') || document;
+      panel.querySelectorAll('details.chapter').forEach(c => c.open = true);
+    }));
+    document.querySelectorAll('[data-collapse-all]').forEach(b => b.addEventListener('click', () => {
+      const panel = b.closest('[data-level-panel]') || document;
+      panel.querySelectorAll('details.chapter').forEach(c => c.open = false);
+    }));
     window.addEventListener('hashchange', openFromHash);
     openFromHash();
   }
 
-  /* ---------- Level tabs (Beginner now; Intermediate / Advanced later) ---------- */
+  /* ---------- Level tabs + level-aware hero chips ---------- */
   function initLevels() {
-    const tabs = [...document.querySelectorAll('.level-tab:not(:disabled)')];
+    const tabs = [...document.querySelectorAll('.level-tab')];
     if (!tabs.length) return;
-    const show = level => {
-      tabs.forEach(t => { const on = t.dataset.level === level; t.classList.toggle('active', on); t.setAttribute('aria-selected', String(on)); });
-      document.querySelectorAll('[data-level-panel]').forEach(p => { p.hidden = p.dataset.levelPanel !== level; });
+    const chipHost = document.getElementById('hero-chips');
+
+    const syncChips = level => {
+      if (!chipHost) return;
+      chipHost.querySelectorAll('.chip').forEach(c => {
+        c.hidden = c.dataset.chipLevel && c.dataset.chipLevel !== level;
+      });
     };
-    tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.level)));
+
+    showLevel = level => {
+      const tab = tabs.find(t => t.dataset.level === level);
+      if (!tab) return;
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      document.querySelectorAll('[data-level-panel]').forEach(p => { p.hidden = p.dataset.levelPanel !== level; });
+      syncChips(level);
+    };
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => showLevel(t.dataset.level));
+      t.addEventListener('keydown', e => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        next.focus(); showLevel(next.dataset.level);
+      });
+    });
+    document.querySelectorAll('[data-goto-level]').forEach(b => b.addEventListener('click', () => {
+      showLevel(b.dataset.gotoLevel);
+      const t = tabs.find(x => x.dataset.level === b.dataset.gotoLevel);
+      if (t) t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    }));
+    showLevel((tabs.find(t => t.classList.contains('active')) || tabs[0]).dataset.level);
   }
 
   /* ---------- Particle constellation background ---------- */

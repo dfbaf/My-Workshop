@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Enrol | The Hands-On Hub</title>
-  <meta name="description" content="Choose your course and level, then enrol securely.">
+  <meta name="description" content="Enrol in a Hands-On Hub course — pick your course, pick your level, and start building.">
   <meta name="theme-color" content="#06070d">
   <meta name="color-scheme" content="dark light">
-  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Enrol | The Hands-On Hub">
+  <meta property="og:description" content="Enrol in a Hands-On Hub course — pick your course, pick your level, and start building.">
   <link rel="icon" type="image/png" sizes="32x32" href="image/rocket_1f680.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +31,7 @@
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
-    <a class="btn btn-primary nav-cta" href="enrol.html">Enrol</a>
+    <a class="btn btn-primary nav-cta" href="enrol.html" aria-current="page">Enrol</a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-list"><span></span><span></span><span></span></button>
     <ul class="nav-list" id="nav-list">
       <li><a href="about-us.html" class="nav-about"><img src="image/about-us.svg" alt="" width="18" height="18"> About Us</a></li>
@@ -42,75 +43,159 @@
     </ul>
   </div>
 </nav>
+
 <header class="hero">
   <div class="container">
     <div class="hero-orb"><img src="image/rocket_1f680.png" alt="Hub logo" class="logo"></div>
-    <p class="eyebrow">Enrolment</p>
-    <h1>Start learning today</h1>
-    <p class="subtitle">Pick your course and level, tell us who you are, and you're in three quick steps.</p>
+    <p class="eyebrow">Enrol</p>
+    <h1>Pick your course &amp; level</h1>
+    <p class="subtitle">Same course, three levels — every level builds on the one before.</p>
   </div>
 </header>
 
 <main id="main" class="container wide">
-  <form id="enrol-form" class="enrol-layout" novalidate>
-    <div>
-      <section class="workshop-card step-card" aria-labelledby="s1">
-        <h2 class="step-title" id="s1"><span class="step-no">1</span>Choose your course</h2>
-        <div class="pick-grid" id="course-grid" role="radiogroup" aria-labelledby="s1"></div>
+  <p class="tagline">Pick a workshop, pick a level, tell us who you are. We'll be in touch to confirm your seat.</p>
+
+  <div class="enrol-layout">
+    <form id="enrol-form" novalidate>
+      <!-- Step 1: course -->
+      <section class="step-card">
+        <h2 class="step-title"><span class="step-no">1</span> Choose a workshop</h2>
+        <div class="pick-grid" id="course-picker">
+          <label class="pick t-python">
+            <input type="radio" name="course" value="python" required>
+            <span class="pick-icon"><img src="image/Python-logo-notext.svg" alt=""></span>
+            <span><b>Python</b><small>11 chapters · 3 levels</small></span>
+            <span class="pick-check" aria-hidden="true">✓</span>
+          </label>
+          <label class="pick t-powerquery">
+            <input type="radio" name="course" value="powerquery" required>
+            <span class="pick-icon"><img src="image/Microsoft_Office_Excel_Logo.svg" alt=""></span>
+            <span><b>Power Query</b><small>13 chapters · 3 levels</small></span>
+            <span class="pick-check" aria-hidden="true">✓</span>
+          </label>
+          <label class="pick t-powerbi">
+            <input type="radio" name="course" value="powerbi" required>
+            <span class="pick-icon"><img src="image/power-bi-icon.svg" alt=""></span>
+            <span><b>Power BI</b><small>15 chapters · 3 levels</small></span>
+            <span class="pick-check" aria-hidden="true">✓</span>
+          </label>
+          <label class="pick t-automate">
+            <input type="radio" name="course" value="automate" required>
+            <span class="pick-icon"><img src="image/PowerAutomate_scalable.svg" alt=""></span>
+            <span><b>Power Automate</b><small>10 chapters · 3 levels</small></span>
+            <span class="pick-check" aria-hidden="true">✓</span>
+          </label>
+        </div>
       </section>
 
-      <section class="workshop-card step-card" aria-labelledby="s2">
-        <h2 class="step-title" id="s2"><span class="step-no">2</span>Choose your level</h2>
-        <div class="pick-grid level-pick" id="level-grid" role="radiogroup" aria-labelledby="s2"></div>
+      <!-- Step 2: level -->
+      <section class="step-card">
+        <h2 class="step-title"><span class="step-no">2</span> Choose a level</h2>
+        <div class="pick-grid level-pick" id="level-picker">
+          <label class="pick">
+            <input type="radio" name="level" value="beginner" required>
+            <span><b>Beginner</b><small id="lvl-beginner-meta">—</small></span>
+            <span class="pick-check" aria-hidden="true">✓</span>
+          </label>
+          <label class="pick">
+            <input type="radio" name="level" value="intermediate" required>
+            <span><b>Intermediate</b><small id="lvl-intermediate-meta">—</small></span>
+            <span class="pick-check" aria-hidden="true">✓</span>
+          </label>
+          <label class="pick">
+            <input type="radio" name="level" value="advanced" required>
+            <span><b>Advanced</b><small id="lvl-advanced-meta">—</small></span>
+            <span class="pick-check" aria-hidden="true">✓</span>
+          </label>
+        </div>
+
+        <!-- Level-specific additional information -->
+        <div class="enrol-extra" data-for="beginner">
+          <p><strong>Beginner — additional information:</strong> no prior experience required. Sample files are provided and each level is self-paced.</p>
+          <p>You'll finish with one working project you can add to your portfolio.</p>
+        </div>
+        <div class="enrol-extra" data-for="intermediate" hidden>
+          <p><strong>Intermediate — additional information:</strong> you should have completed the Beginner level (or have equivalent hands-on experience). Projects get more realistic and cover reporting practices you'll meet on the job.</p>
+        </div>
+        <div class="enrol-extra" data-for="advanced" hidden>
+          <p><strong>Advanced — additional information:</strong> aimed at working professionals. Some chapters use paid/enterprise features (deployment, governance, performance at scale) — free or trial alternatives are noted where possible.</p>
+        </div>
+
+        <!-- Course × level specifics -->
+        <div class="enrol-extra" id="level-detail" hidden></div>
       </section>
 
-      <section class="workshop-card step-card" aria-labelledby="s3">
-        <h2 class="step-title" id="s3"><span class="step-no">3</span>Your details</h2>
+      <!-- Step 3: details -->
+      <section class="step-card">
+        <h2 class="step-title"><span class="step-no">3</span> Your details</h2>
         <div class="field-grid">
-          <div class="field full"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="As it should appear on your certificate" required></div>
-          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><span class="hint">Course access is sent here.</span></div>
-          <div class="field"><label for="phone">Phone / WhatsApp <small>(optional)</small></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+60 12-345 6789"></div>
-          <div class="field full"><label for="promo">Promo code <small>(optional)</small></label><input id="promo" name="promo" type="text" autocomplete="off" placeholder="Have a code?"></div>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="hint">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+60 12-345 6789">
+          </div>
+          <div class="field">
+            <label for="experience">Experience with data tools</label>
+            <select id="experience" name="experience">
+              <option value="none">None / just starting</option>
+              <option value="some">Some — I use Excel a lot</option>
+              <option value="work">I work with data in my job</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="goal">What do you want to achieve? <span class="hint">(optional)</span></label>
+            <textarea id="goal" name="goal" rows="3" placeholder="e.g. automate a weekly report at work"></textarea>
+          </div>
         </div>
-        <label class="check-row"><input type="checkbox" name="terms" required><span>I agree to the <a href="#" id="terms-link">terms &amp; refund policy</a>.</span></label>
+        <label class="check-row">
+          <input type="checkbox" name="terms" required>
+          <span>I agree to the <a href="about-us.html">terms of enrolment</a> and consent to be contacted about this course.</span>
+        </label>
       </section>
 
-      <section class="workshop-card step-card" aria-labelledby="s4">
-        <h2 class="step-title" id="s4"><span class="step-no">4</span>Payment</h2>
-        <!-- ==== PAYMENT GATEWAY MOUNT POINT ====
-             Embed your gateway's widget here (e.g. Stripe Elements) or leave empty
-             if you redirect to a hosted checkout. See startPayment() in enrol.js. -->
-        <div class="gateway-mount" id="gateway-mount">
-          <p>Secure payment will appear here.<br><small>Template placeholder — connect your gateway in <code>enrol.js</code>.</small></p>
-        </div>
-        <div class="notice" id="notice" role="status" aria-live="polite"></div>
-      </section>
-    </div>
+      <div class="notice" id="form-notice" role="status" aria-live="polite"></div>
+    </form>
 
-    <aside class="workshop-card summary" aria-label="Order summary">
-      <h2>Order summary</h2>
+    <!-- Summary sidebar -->
+    <aside class="summary workshop-card">
+      <h2>Your enrolment</h2>
       <div class="sum-course">
-        <span class="pick-icon"><img id="sum-icon" src="image/Python-logo-notext.svg" alt=""></span>
-        <div><b id="sum-name">—</b><small><a href="python.html" id="course-link">View course details</a></small></div>
+        <div class="pick-icon" id="sum-icon"><img src="image/rocket_1f680.png" alt=""></div>
+        <div>
+          <b id="sum-course-name">Pick a workshop</b>
+          <small id="sum-course-sub">Select a course and level</small>
+        </div>
       </div>
       <div class="sum-rows">
         <div><span>Level</span><span id="sum-level">—</span></div>
-        <div><span>Content</span><span id="sum-chapters">—</span></div>
-        <div><span>Length</span><span id="sum-hours">—</span></div>
+        <div><span>Chapters</span><span id="sum-chapters">—</span></div>
+        <div><span>Time</span><span id="sum-hours">—</span></div>
+        <div><span>Format</span><span>Self-paced, online</span></div>
       </div>
-      <div class="sum-total"><span>Total</span><b id="sum-total">—</b></div>
+      <div class="sum-total">
+        <span>Course fee</span>
+        <b id="sum-price">—</b>
+      </div>
       <ul class="sum-includes">
-        <li>Self-paced video + exercises</li>
-        <li>Practice files &amp; cheat sheets</li>
+        <li>Lifetime access</li>
         <li>Certificate of completion</li>
+        <li>Sample files &amp; starter workbooks</li>
+        <li>Email support during the course</li>
       </ul>
-      <button class="btn btn-primary btn-block" id="pay-btn" type="submit">Continue to payment <span class="arr">→</span></button>
-      <p class="secure">🔒 Payments are processed securely by your chosen gateway.</p>
+      <button type="submit" form="enrol-form" class="btn btn-primary btn-block">Confirm enrolment <span class="arr">→</span></button>
+      <p class="secure">🔒 Your details are only used to process this enrolment.</p>
     </aside>
-  </form>
-
-  <p class="back-link"><a class="btn btn-ghost" href="index.html"><span class="arr-back">←</span> Back to The Hands-On Hub</a></p>
+  </div>
 </main>
+
 <footer class="site-footer">
   <div class="container foot">
     <div class="foot-brand">
@@ -131,6 +216,217 @@
 </footer>
 <button class="to-top" aria-label="Back to top">↑</button>
 <script src="script.js"></script>
-<script src="enrol.js"></script>
+<script>
+/* ---------- Enrol page logic (course × level aware) ---------- */
+(() => {
+  'use strict';
+
+  const COURSES = {
+    python: {
+      name: 'Python',
+      icon: 'image/Python-logo-notext.svg',
+      themeClass: 't-python',
+      levels: {
+        beginner:     { chapters: 11, hours: 8.0, price: 'RM 199', theme: 'theme-python' },
+        intermediate: { chapters: 8,  hours: 7.5, price: 'RM 249', theme: 'theme-python' },
+        advanced:     { chapters: 8,  hours: 9.0, price: 'RM 299', theme: 'theme-python' }
+      }
+    },
+    powerquery: {
+      name: 'Power Query',
+      icon: 'image/Microsoft_Office_Excel_Logo.svg',
+      themeClass: 't-powerquery',
+      levels: {
+        beginner:     { chapters: 13, hours: 6.8, price: 'RM 199', theme: 'theme-powerquery' },
+        intermediate: { chapters: 8,  hours: 6.5, price: 'RM 249', theme: 'theme-powerquery' },
+        advanced:     { chapters: 8,  hours: 8.0, price: 'RM 299', theme: 'theme-powerquery' }
+      }
+    },
+    powerbi: {
+      name: 'Power BI',
+      icon: 'image/power-bi-icon.svg',
+      themeClass: 't-powerbi',
+      levels: {
+        beginner:     { chapters: 15, hours: 9.0, price: 'RM 199', theme: 'theme-powerbi' },
+        intermediate: { chapters: 8,  hours: 7.5, price: 'RM 249', theme: 'theme-powerbi' },
+        advanced:     { chapters: 8,  hours: 9.0, price: 'RM 299', theme: 'theme-powerbi' }
+      }
+    },
+    automate: {
+      name: 'Power Automate',
+      icon: 'image/PowerAutomate_scalable.svg',
+      themeClass: 't-automate',
+      levels: {
+        beginner:     { chapters: 10, hours: 5.7, price: 'RM 149', theme: 'theme-automate' },
+        intermediate: { chapters: 8,  hours: 6.5, price: 'RM 199', theme: 'theme-automate' },
+        advanced:     { chapters: 8,  hours: 8.0, price: 'RM 249', theme: 'theme-automate' }
+      }
+    }
+  };
+
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+
+  const form = $('#enrol-form');
+  const notice = $('#form-notice');
+  const sumIcon = $('#sum-icon img');
+  const sumName = $('#sum-course-name');
+  const sumSub = $('#sum-course-sub');
+  const sumLevel = $('#sum-level');
+  const sumChapters = $('#sum-chapters');
+  const sumHours = $('#sum-hours');
+  const sumPrice = $('#sum-price');
+  const levelDetail = $('#level-detail');
+  const levelExtras = $$('.enrol-extra[data-for]');
+
+  function getSelected(name) {
+    const el = form.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : '';
+  }
+
+  function setRadio(name, value) {
+    const el = form.querySelector(`input[name="${name}"][value="${value}"]`);
+    if (el) el.checked = true;
+  }
+
+  function applyQueryString() {
+    const q = new URLSearchParams(location.search);
+    const c = q.get('course');
+    const l = q.get('level');
+    if (c && COURSES[c]) setRadio('course', c);
+    if (l && ['beginner', 'intermediate', 'advanced'].includes(l)) setRadio('level', l);
+  }
+
+  function syncLevelLabels() {
+    const course = getSelected('course');
+    const c = COURSES[course];
+    ['beginner', 'intermediate', 'advanced'].forEach(l => {
+      const meta = document.getElementById(`lvl-${l}-meta`);
+      if (!meta) return;
+      if (!c) { meta.textContent = '—'; return; }
+      const info = c.levels[l];
+      meta.textContent = `${info.chapters} ch · ~${info.hours.toFixed(1)} hrs · ${info.price}`;
+    });
+  }
+
+  function syncExtras() {
+    const level = getSelected('level');
+    levelExtras.forEach(el => { el.hidden = el.dataset.for !== level; });
+  }
+
+  function syncDetail() {
+    const course = getSelected('course');
+    const level = getSelected('level');
+    if (!course || !level) { levelDetail.hidden = true; return; }
+
+    const c = COURSES[course];
+    const info = c.levels[level];
+
+    const copy = {
+      beginner:     'Beginner — additional information: no prior experience required. Sample files are provided and the level is self-paced.',
+      intermediate: 'Intermediate — additional information: complete the Beginner level first (or have equivalent hands-on experience). Projects are more realistic and job-focused.',
+      advanced:     'Advanced — additional information: aimed at working professionals. Some chapters reference paid/enterprise features (free/trial alternatives noted where possible).'
+    };
+
+    levelDetail.hidden = false;
+    levelDetail.innerHTML =
+      `<p><strong>${c.name} · ${level[0].toUpperCase() + level.slice(1)}</strong> — ${info.chapters} chapters · ~${info.hours.toFixed(1)} hrs · ${info.price}</p>
+       <p>${copy[level]}</p>`;
+  }
+
+  function syncSummary() {
+    const course = getSelected('course');
+    const level = getSelected('level');
+    if (!course) {
+      sumName.textContent = 'Pick a workshop';
+      sumSub.textContent = 'Select a course and level';
+      sumIcon.src = 'image/rocket_1f680.png';
+      sumLevel.textContent = '—';
+      sumChapters.textContent = '—';
+      sumHours.textContent = '—';
+      sumPrice.textContent = '—';
+      return;
+    }
+    const c = COURSES[course];
+    sumName.textContent = c.name;
+    sumSub.textContent = level ? `${level[0].toUpperCase() + level.slice(1)} level` : 'Choose a level';
+    sumIcon.src = c.icon;
+
+    if (level) {
+      const info = c.levels[level];
+      sumLevel.textContent = level[0].toUpperCase() + level.slice(1);
+      sumChapters.textContent = String(info.chapters);
+      sumHours.textContent = `~${info.hours.toFixed(1)} hrs`;
+      sumPrice.textContent = info.price;
+    } else {
+      sumLevel.textContent = '—';
+      sumChapters.textContent = '—';
+      sumHours.textContent = '—';
+      sumPrice.textContent = '—';
+    }
+
+    /* Theme the whole page to match the chosen course */
+    const body = document.body;
+    body.classList.remove('theme-python', 'theme-powerquery', 'theme-powerbi', 'theme-automate');
+    body.classList.add(c.levels[level || 'beginner'].theme);
+  }
+
+  function syncAll() {
+    syncLevelLabels();
+    syncExtras();
+    syncDetail();
+    syncSummary();
+  }
+
+  function onSubmit(e) {
+    e.preventDefault();
+    notice.className = 'notice';
+    notice.textContent = '';
+
+    const required = form.querySelectorAll('[required]');
+    let firstInvalid = null;
+    for (const el of required) {
+      if (el.type === 'radio') {
+        if (!form.querySelector(`input[name="${el.name}"]:checked`)) { firstInvalid = firstInvalid || el; }
+      } else if (el.type === 'checkbox') {
+        if (!el.checked) firstInvalid = firstInvalid || el;
+      } else if (!el.value.trim()) {
+        firstInvalid = firstInvalid || el;
+      }
+    }
+    if (firstInvalid) {
+      notice.classList.add('show', 'error');
+      notice.textContent = 'Please fill in the required fields and pick a course and level.';
+      firstInvalid.focus();
+      return;
+    }
+
+    const payload = {
+      course: getSelected('course'),
+      level: getSelected('level'),
+      name: $('#name').value.trim(),
+      email: $('#email').value.trim(),
+      phone: $('#phone').value.trim(),
+      experience: $('#experience').value,
+      goal: $('#goal').value.trim()
+    };
+
+    console.log('Enrolment payload:', payload);
+
+    /* Replace this with your real submission (fetch / POST). */
+    notice.classList.add('show');
+    notice.innerHTML =
+      `Thanks, <strong>${payload.name.split(' ')[0] || 'friend'}</strong>! ` +
+      `Your request for <strong>${COURSES[payload.course].name} · ${payload.level}</strong> has been received. ` +
+      `We'll email <strong>${payload.email}</strong> with next steps.`;
+    notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  form.addEventListener('change', syncAll);
+  form.addEventListener('submit', onSubmit);
+  applyQueryString();
+  syncAll();
+})();
+</script>
 </body>
 </html>

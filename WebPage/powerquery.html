@@ -15,26 +15,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('hub-theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');var m=document.querySelector('meta[name="theme-color"]');if(m&&t==='light')m.content='#f4f6fc'})()</script>
-<style>
-.meta{display:flex;gap:.5rem;flex-wrap:wrap;margin:-.2rem 0 .9rem;font-size:.82rem}
-.meta span{padding:.12rem .65rem;border:1px solid currentColor;border-radius:99px;opacity:.7}
-.practice{margin-top:.9rem;padding:.7rem .95rem;border-left:3px solid currentColor;border-radius:6px;background:rgba(128,128,128,.12)}
-</style>
-<style>
-.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:0 0 1.5rem}
-.glance div{padding:.7rem .9rem;border:1px solid rgba(128,128,128,.35);border-radius:12px;background:rgba(128,128,128,.08)}
-.glance b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;opacity:.65;margin-bottom:.15rem}
-.quiz{margin-top:.8rem}.quiz summary,.faq summary{cursor:pointer;font-weight:600}
-.faq details{padding:.65rem 0;border-bottom:1px solid rgba(128,128,128,.3)}
-.faq details:last-child{border-bottom:0}.faq details p{margin:.5rem 0 0}
-.todo{background:rgba(255,200,0,.3);padding:0 .35em;border-radius:4px;font-size:.92em}
-.cta-box{text-align:center}.cta-box .btn{margin:.4rem 0}
-.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;margin:.5rem 0;padding-left:2.2rem;position:relative}
-.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:.8rem}
-</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Power Query for Beginners: Clean Data in Excel & Power BI", "description": "Master Power Query—the hidden gem inside Excel and Power BI—to turn messy data into analysis-ready tables.", "provider": {"@type": "Organization", "name": "The Hands-On Hub"}, "educationalLevel": "Beginner", "inLanguage": "en", "timeRequired": "PT6H50M", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT6H50M"}}</script>
 </head>
-<body class="theme-powerquery ">
+<body class="theme-powerquery">
 <div class="bg" aria-hidden="true">
   <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
   <div class="grid-lines"></div>
@@ -64,34 +47,34 @@
 <header class="hero">
   <div class="container">
     <div class="hero-orb"><img src="image/Microsoft_Office_Excel_Logo.svg" alt="Power Query logo" class="logo"></div>
-    <p class="eyebrow">Course · Beginner level available</p>
+    <p class="eyebrow">Course · Beginner · Intermediate · Advanced</p>
     <h1>Power Query: Clean Data in Excel &amp; Power BI</h1>
     <p class="subtitle">Turn messy data into analysis-ready tables—and refresh with one click</p>
-    <div class="hero-chips">
-      <a class="chip" href="#ch1">Connect</a>
-      <a class="chip" href="#ch2">Editor</a>
-      <a class="chip" href="#ch3">Shape</a>
-      <a class="chip" href="#ch7">Group By</a>
-      <a class="chip" href="#ch8">Merge</a>
-      <a class="chip" href="#ch9">Pivot</a>
-      <a class="chip" href="#ch13">Capstone</a>
+    <div class="hero-chips" id="hero-chips">
+      <a class="chip" data-chip-level="beginner" href="#ch1">Connect</a>
+      <a class="chip" data-chip-level="beginner" href="#ch2">Editor</a>
+      <a class="chip" data-chip-level="beginner" href="#ch3">Shape</a>
+      <a class="chip" data-chip-level="beginner" href="#ch7">Group By</a>
+      <a class="chip" data-chip-level="beginner" href="#ch8">Merge</a>
+      <a class="chip" data-chip-level="beginner" href="#ch9">Pivot</a>
+      <a class="chip" data-chip-level="beginner" href="#ch13">Capstone</a>
+      <a class="chip" data-chip-level="intermediate" href="#int1" hidden>M Language</a>
+      <a class="chip" data-chip-level="intermediate" href="#int2" hidden>Custom Functions</a>
+      <a class="chip" data-chip-level="intermediate" href="#int3" hidden>Folder Queries</a>
+      <a class="chip" data-chip-level="intermediate" href="#int5" hidden>Folding</a>
+      <a class="chip" data-chip-level="intermediate" href="#int7" hidden>Parameters</a>
+      <a class="chip" data-chip-level="intermediate" href="#int8" hidden>Capstone</a>
+      <a class="chip" data-chip-level="advanced" href="#adv1" hidden>Advanced M</a>
+      <a class="chip" data-chip-level="advanced" href="#adv2" hidden>Error Handling</a>
+      <a class="chip" data-chip-level="advanced" href="#adv3" hidden>Dataflows</a>
+      <a class="chip" data-chip-level="advanced" href="#adv5" hidden>Performance</a>
+      <a class="chip" data-chip-level="advanced" href="#adv7" hidden>Capstone</a>
     </div>
   </div>
 </header>
 
 <main id="main" class="container">
   <p class="tagline">Master Power Query—the hidden gem inside Excel and Power BI—to turn messy data into analysis-ready tables.</p>
-
-  <div class="glance">
-    <div><b>Levels</b>Beginner · more soon</div>
-    <div><b>Beginner length</b>~6.8 hours</div>
-    <div><b>Beginner chapters</b>13</div>
-    <div><b>Format</b>Self-paced video + exercises</div>
-    <div><b>Includes</b>Files, quizzes, certificate</div>
-    <div><b>Last updated</b>December 2026</div>
-  </div>
-
-  <p class="back-link" style="text-align:center"><a class="btn btn-primary" href="enrol.html?course=powerquery&amp;level=beginner">Enrol now <span class="arr">→</span></a></p>
 
   <div class="highlight">
     <h3>Why This Course Works</h3>
@@ -112,18 +95,18 @@
     </ul>
   </div>
 
-  
-
   <section class="level-section" id="levels" aria-labelledby="levels-title">
     <div class="section-head compact">
       <p class="kicker">Choose your level</p>
       <h2 class="section-title" id="levels-title">Pick the level that fits you</h2>
     </div>
     <div class="level-tabs" role="tablist" aria-label="Course levels">
-      <button type="button" role="tab" class="level-tab active" id="tab-beginner" aria-selected="true" aria-controls="panel-beginner" data-level="beginner"><span>Beginner</span><small>13 chapters · ~6.8 hrs</small></button>
-      <button type="button" role="tab" class="level-tab" aria-selected="false" disabled data-level="intermediate"><span>Intermediate</span><small>Coming soon</small></button>
-      <button type="button" role="tab" class="level-tab" aria-selected="false" disabled data-level="advanced"><span>Advanced</span><small>Coming soon</small></button>
+      <button type="button" role="tab" class="level-tab active" id="tab-beginner" aria-selected="true" aria-controls="panel-beginner" data-level="beginner" data-chapters="13" data-hours="6.8"><span>Beginner</span><small>13 chapters · ~6.8 hrs</small></button>
+      <button type="button" role="tab" class="level-tab" id="tab-intermediate" aria-selected="false" aria-controls="panel-intermediate" data-level="intermediate" data-chapters="8" data-hours="6.5"><span>Intermediate</span><small>8 chapters · ~6.5 hrs</small></button>
+      <button type="button" role="tab" class="level-tab" id="tab-advanced" aria-selected="false" aria-controls="panel-advanced" data-level="advanced" data-chapters="8" data-hours="8.0"><span>Advanced</span><small>8 chapters · ~8.0 hrs</small></button>
     </div>
+
+    <!-- ================= BEGINNER ================= -->
     <div class="level-panel" role="tabpanel" id="panel-beginner" aria-labelledby="tab-beginner" data-level-panel="beginner">
       <div class="level-head">
         <div class="level-meta">
@@ -150,7 +133,6 @@
     <p class="practice"><strong>Practice:</strong> Connect to <code>sales_transactions.csv</code> and open it in the editor.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch2">
     <summary><h2><span class="chapter-tag">Chapter 2</span><span>The Power Query Editor</span></h2><span class="dur">⏱ 25 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -165,7 +147,6 @@
     <p class="practice"><strong>Practice:</strong> Turn on column profiling and list three data problems you can spot in the sample file.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch3">
     <summary><h2><span class="chapter-tag">Chapter 3</span><span>Shaping Rows &amp; Columns</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -178,7 +159,6 @@
     <p class="practice"><strong>Practice:</strong> Shrink the raw file to only the 6 columns and valid rows your report needs.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch4">
     <summary><h2><span class="chapter-tag">Chapter 4</span><span>Splitting, Merging &amp; Data Types</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -193,7 +173,6 @@
     <p class="practice"><strong>Practice:</strong> Split “Full Name” into first and last name, and add a Month column from the order date.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch5">
     <summary><h2><span class="chapter-tag">Chapter 5</span><span>Handling Missing Data &amp; Replacing Values</span></h2><span class="dur">⏱ 25 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -207,7 +186,6 @@
     <p class="practice"><strong>Practice:</strong> Standardise “KL”, “Kuala Lumpur” and “K.Lumpur” into one city value.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch6">
     <summary><h2><span class="chapter-tag">Chapter 6</span><span>Custom Columns</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -221,7 +199,6 @@
     <p class="practice"><strong>Practice:</strong> Create a “Size” column: Large if revenue &gt; 1000, otherwise Small.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch7">
     <summary><h2><span class="chapter-tag">Chapter 7</span><span>Group By</span></h2><span class="dur">⏱ 25 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -234,7 +211,6 @@
     <p class="practice"><strong>Practice:</strong> Produce total revenue and order count per region.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch8">
     <summary><h2><span class="chapter-tag">Chapter 8</span><span>Merging &amp; Appending Queries</span></h2><span class="dur">⏱ 40 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -248,7 +224,6 @@
     <p class="practice"><strong>Practice:</strong> Merge orders with customers and check the row count before and after.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch9">
     <summary><h2><span class="chapter-tag">Chapter 9</span><span>Pivot &amp; Unpivot</span></h2><span class="dur">⏱ 25 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -261,7 +236,6 @@
     <p class="practice"><strong>Practice:</strong> Unpivot a Jan–Dec sales table, then pivot it back by product.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch10">
     <summary><h2><span class="chapter-tag">Chapter 10</span><span>Parameters &amp; Dynamic Paths</span></h2><span class="dur">⏱ 25 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -274,7 +248,6 @@
     <p class="practice"><strong>Practice:</strong> Add a Year parameter and switch the whole report between 2024 and 2025.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch11">
     <summary><h2><span class="chapter-tag">Chapter 11</span><span>Introduction to M Language</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -288,7 +261,6 @@
     <p class="practice"><strong>Practice:</strong> Open the Advanced Editor and change a filter value directly in M.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch12">
     <summary><h2><span class="chapter-tag">Chapter 12</span><span>Error Handling</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -302,7 +274,6 @@
     <p class="practice"><strong>Practice:</strong> Deliberately break a column type, find the error and fix it.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch13">
     <summary><h2><span class="chapter-tag">Chapter 13</span><span>Final Project: End-to-End Pipeline</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -319,6 +290,284 @@
   </details>
       </div>
     </div>
+
+    <!-- ================= INTERMEDIATE ================= -->
+    <div class="level-panel" role="tabpanel" id="panel-intermediate" aria-labelledby="tab-intermediate" data-level-panel="intermediate" hidden>
+      <div class="level-head">
+        <div class="level-meta">
+          <span class="pill">Intermediate</span><span class="pill">8 chapters</span><span class="pill">~6.5 hours</span><span class="pill">Self-paced</span>
+        </div>
+        <div class="level-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-expand-all>Expand all</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-collapse-all>Collapse all</button>
+          <a class="btn btn-primary btn-sm" href="enrol.html?course=powerquery&amp;level=intermediate">Enrol in Intermediate <span class="arr">→</span></a>
+        </div>
+      </div>
+      <p class="prereq"><strong>Prerequisites:</strong> Completed Power Query Beginner (or equivalent: import, clean, merge/append, unpivot, basic M steps). Excel or Power BI Desktop with Power Query. <strong>Total learning time:</strong> about 6.5 hours (8 chapters, self-paced).</p>
+      <div class="chapter-list">
+
+  <details class="workshop-card chapter" id="int1">
+    <summary><h2><span class="chapter-tag">Chapter 1</span><span>M Language Foundations</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Read and edit the M code Power Query writes for you.</p>
+    <ul>
+      <li class="check">The <code>let … in</code> structure and step names</li>
+      <li class="check">Data types, lists, records and tables in M</li>
+      <li class="check">Reading the formula bar and Advanced Editor</li>
+      <li class="check">Operators and <code>each</code> / <code>_</code></li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Rewrite a UI-generated filter step by hand in the Advanced Editor.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int2">
+    <summary><h2><span class="chapter-tag">Chapter 2</span><span>Custom Functions &amp; Function Libraries</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Stop repeating the same 10 steps on every file.</p>
+    <ul>
+      <li class="check">Write a custom function with parameters</li>
+      <li class="check">Invoke it from another query</li>
+      <li class="check">A small function library (clean headers, parse dates)</li>
+      <li class="check">Organise queries: folders and naming</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Write <code>CleanHeaders</code> and apply it to 12 monthly files.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int3">
+    <summary><h2><span class="chapter-tag">Chapter 3</span><span>Folder Queries &amp; Combine Files</span></h2><span class="dur">⏱ 50 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Make new files appear in your report automatically.</p>
+    <ul>
+      <li class="check">Folder connector and the sample-file trick</li>
+      <li class="check">Filter files by extension, name or date</li>
+      <li class="check">Combine binaries and keep the file name as a column</li>
+      <li class="check">Handle files with slightly different headers</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Point a folder query at a directory, drop in a new file and refresh.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int4">
+    <summary><h2><span class="chapter-tag">Chapter 4</span><span>Advanced Shaping Patterns</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Solve the messy real-world files beginners can’t.</p>
+    <ul>
+      <li class="check">Unpivot multiple column groups and unpivot other columns</li>
+      <li class="check">Pivot with “don’t aggregate” for unique values</li>
+      <li class="check">Fill down and fill up for merged-cell exports</li>
+      <li class="check">Group By with <code>All Rows</code> and <code>Table</code> aggregations</li>
+      <li class="check">Nested tables and <code>Table.TransformColumns</code></li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Clean a merged-cell Excel export and turn it into a flat table.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int5">
+    <summary><h2><span class="chapter-tag">Chapter 5</span><span>Query Folding</span></h2><span class="dur">⏱ 50 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Keep queries fast on large sources.</p>
+    <ul>
+      <li class="check">What folding is and why it matters</li>
+      <li class="check">Check the “View Native Query” option</li>
+      <li class="check">Which steps fold and which break folding</li>
+      <li class="check">Reorder steps to preserve folding</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Take a slow query and reorder steps so it folds again.</p>
+    <p class="pitfall"><strong>Pitfall:</strong> A single non-foldable step at the top breaks folding for everything after it.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int6">
+    <summary><h2><span class="chapter-tag">Chapter 6</span><span>Error Handling &amp; Data Quality</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Make refresh survive bad data.</p>
+    <ul>
+      <li class="check"><code>try … otherwise</code> in M</li>
+      <li class="check">Replace errors vs. remove errors — when to use each</li>
+      <li class="check">Column quality and distribution profiling</li>
+      <li class="check">A “data quality” query that counts issues</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Add a quality-check query that reports rows with invalid dates or missing IDs.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int7">
+    <summary><h2><span class="chapter-tag">Chapter 7</span><span>Parameters, Functions &amp; Dynamic Paths</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> One query set, many scenarios.</p>
+    <ul>
+      <li class="check">Query parameters for year, region and folder path</li>
+      <li class="check">Use parameters in filters, paths and function arguments</li>
+      <li class="check">Manage parameters dialog and data types</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Make one query set work for three different folders with one parameter change.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int8">
+    <summary><h2><span class="chapter-tag">Chapter 8</span><span>Intermediate Capstone: Automated Monthly Refresh</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Build a query set that runs itself.</p>
+    <ul>
+      <li class="check">Folder query + custom function + merge + group by</li>
+      <li class="check">Parameters for folder and year</li>
+      <li class="check">Quality-check query and error handling</li>
+      <li class="check">Load to Excel/Power BI with one-click refresh</li>
+    </ul>
+    <p class="deliverable"><strong>Deliverable:</strong> a parameterised query set that refreshes a monthly report from a folder with new files.</p>
+    </div>
+  </details>
+      </div>
+    </div>
+
+    <!-- ================= ADVANCED ================= -->
+    <div class="level-panel" role="tabpanel" id="panel-advanced" aria-labelledby="tab-advanced" data-level-panel="advanced" hidden>
+      <div class="level-head">
+        <div class="level-meta">
+          <span class="pill">Advanced</span><span class="pill">8 chapters</span><span class="pill">~8.0 hours</span><span class="pill">Self-paced</span>
+        </div>
+        <div class="level-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-expand-all>Expand all</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-collapse-all>Collapse all</button>
+          <a class="btn btn-primary btn-sm" href="enrol.html?course=powerquery&amp;level=advanced">Enrol in Advanced <span class="arr">→</span></a>
+        </div>
+      </div>
+      <p class="prereq"><strong>Prerequisites:</strong> Completed Intermediate (or strong Power Query: M basics, custom functions, folder queries, query folding). Power BI Desktop or Excel with Power Query. Some chapters reference Power BI dataflows (Power BI Pro/Premium). <strong>Total learning time:</strong> about 8.0 hours (8 chapters, self-paced).</p>
+      <div class="chapter-list">
+
+  <details class="workshop-card chapter" id="adv1">
+    <summary><h2><span class="chapter-tag">Chapter 1</span><span>Advanced M: Tables, Lists &amp; Records</span></h2><span class="dur">⏱ 70 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Write M confidently, not just tweak it.</p>
+    <ul>
+      <li class="check">Table functions: <code>Table.SelectRows</code>, <code>Table.AddColumn</code>, <code>Table.Group</code>, <code>Table.Join</code></li>
+      <li class="check">List functions: <code>List.Generate</code>, <code>List.Accumulate</code></li>
+      <li class="check">Record functions: <code>Record.Field</code>, <code>Record.Combine</code></li>
+      <li class="check">Writing queries from scratch with <code>#table</code></li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Write a date-dimension table in M from scratch without the UI.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv2">
+    <summary><h2><span class="chapter-tag">Chapter 2</span><span>Error Handling &amp; Debugging at Scale</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Diagnose failures in large pipelines.</p>
+    <ul>
+      <li class="check"><code>try … otherwise</code>, <code>Error.Record</code>, <code>Diagnostics.Trace</code></li>
+      <li class="check">Custom error records and error tables</li>
+      <li class="check">Query diagnostics and the query plan</li>
+      <li class="check">Step-by-step isolation techniques</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Inject a bad row and make the query report it in a separate error table instead of failing.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv3">
+    <summary><h2><span class="chapter-tag">Chapter 3</span><span>Dataflows &amp; Centralised Queries</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Share a single trusted query layer across reports.</p>
+    <ul>
+      <li class="check">Power BI dataflows vs. the Power Query Online editor</li>
+      <li class="check">Linked tables and computed entities</li>
+      <li class="check">Dataflow refresh, gateway and scheduling</li>
+      <li class="check">Using a dataflow as a source in Desktop</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Publish a dataflow that standardises your sales data and connect two reports to it.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv4">
+    <summary><h2><span class="chapter-tag">Chapter 4</span><span>Connectors, Gateways &amp; Authentication</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Connect to real business data safely.</p>
+    <ul>
+      <li class="check">Databases: SQL Server, PostgreSQL, MySQL connectors</li>
+      <li class="check">Cloud: SharePoint, OneDrive, Azure Blob</li>
+      <li class="check">Authentication methods and credentials in the Service</li>
+      <li class="check">On-premises data gateway: personal vs. standard mode</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Connect a local SQLite/SQL source and schedule a refresh through a gateway (or explain the setup if you don’t have one).</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv5">
+    <summary><h2><span class="chapter-tag">Chapter 5</span><span>Performance Tuning for Power Query</span></h2><span class="dur">⏱ 65 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Make refreshes fast and predictable.</p>
+    <ul>
+      <li class="check">Reduce rows and columns early; filter at the source</li>
+      <li class="check">Avoid unnecessary steps and repeated table evaluations</li>
+      <li class="check">Use <code>Table.Buffer</code> deliberately (and know its cost)</li>
+      <li class="check">Incremental refresh in Power BI and its Power Query requirements</li>
+      <li class="check">Query diagnostics to find the slow step</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Profile a slow query, identify the slowest step and cut refresh time by half.</p>
+    <p class="pitfall"><strong>Pitfall:</strong> <code>Table.Buffer</code> can fix one problem and create another (memory) — use it sparingly.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv6">
+    <summary><h2><span class="chapter-tag">Chapter 6</span><span>Data Quality, Validation &amp; Governance</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Trust the numbers and prove it.</p>
+    <ul>
+      <li class="check">Validation rules: null checks, range checks, referential integrity</li>
+      <li class="check">Row-count reconciliation between source and output</li>
+      <li class="check">Documenting transformations (query descriptions, README)</li>
+      <li class="check">Naming conventions and query folder structure</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Add a validation query that fails loudly when row counts don’t match.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv7">
+    <summary><h2><span class="chapter-tag">Chapter 7</span><span>Advanced Capstone: Enterprise Query Layer</span></h2><span class="dur">⏱ 80 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Deliver a shared, documented, fast query layer.</p>
+    <ul>
+      <li class="check">Multiple sources → staging queries → business-ready tables</li>
+      <li class="check">Custom function library and parameter table</li>
+      <li class="check">Quality-check and error-report queries</li>
+      <li class="check">Folding-aware design and performance targets</li>
+      <li class="check">Published as a dataflow (or documented shared workbook)</li>
+    </ul>
+    <p class="deliverable"><strong>Deliverable:</strong> a documented query layer with staging/curated separation, validation and a refresh runbook.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv8">
+    <summary><h2><span class="chapter-tag">Chapter 8</span><span>Automation, Scheduling &amp; Handover</span></h2><span class="dur">⏱ 50 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Keep the pipeline running without you.</p>
+    <ul>
+      <li class="check">Scheduling refresh in Power BI Service / Power Automate</li>
+      <li class="check">Failure alerts and monitoring</li>
+      <li class="check">Handover documentation and change control</li>
+      <li class="check">When to move from Power Query to a proper ETL tool</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Write a one-page runbook covering schedule, failure alerts and how to add a new month of data.</p>
+    </div>
+  </details>
+      </div>
+    </div>
   </section>
 
   <div class="workshop-card list-single">
@@ -331,7 +580,7 @@
     </ul>
     <p><strong>This course is not for:</strong></p>
     <ul>
-      <li class="check">Advanced M developers — M is introduced only lightly</li>
+      <li class="check">Advanced M developers — start at Advanced</li>
       <li class="check">People who don’t use Excel or Power BI at all</li>
     </ul>
   </div>
@@ -357,7 +606,7 @@
   <div class="workshop-card list-single">
     <h2>Frequently Asked Questions</h2>
     <div class="faq">
-      <details><summary>Do I need any experience?</summary><p>No. The course starts from zero and every chapter builds on the one before it.</p></details>
+      <details><summary>Do I need any experience?</summary><p>Beginner starts from zero. Intermediate expects the Beginner level or equivalent; Advanced expects Intermediate or strong hands-on experience.</p></details>
       <details><summary>Will I get a certificate?</summary><p>Yes — a certificate of completion after you finish the final project. <span class="todo">[Confirm how certificates are issued]</span></p></details>
       <details><summary>Is Power Query the same in Excel and Power BI?</summary><p>Almost identical. Chapters note the few places where menus differ.</p></details>
       <details><summary>How long do I have access?</summary><p><span class="todo">[State access period, e.g. lifetime or 12 months]</span></p></details>
@@ -368,7 +617,7 @@
 
   <div class="highlight cta-box" id="enrol">
     <h3>Ready to start?</h3>
-    <p>Beginner level · 13 chapters · ~6.8 hours · certificate of completion</p>
+    <p>Beginner · Intermediate · Advanced — self-paced, certificate of completion</p>
     <p><strong>Price:</strong> <span class="todo">[Add price, e.g. RM 199]</span> &nbsp; <strong>Launch offer:</strong> <span class="todo">[Optional early-bird price and end date]</span></p>
     <p><a class="btn btn-primary" href="enrol.html?course=powerquery&amp;level=beginner">Enrol now <span class="arr">→</span></a></p>
   </div>

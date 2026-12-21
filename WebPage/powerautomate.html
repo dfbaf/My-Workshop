@@ -4,37 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Power Automate Desktop | The Hands-On Hub</title>
-  <meta name="description" content="Automate the annoying little tasks you do every day—like renaming files, updating Excel, or moving reports—without writing a single line of code.">
+  <meta name="description" content="A data-roles-focused Power Automate Desktop course. Automate the boring tasks that slow data teams down — beginner to advanced.">
   <meta name="theme-color" content="#06070d">
   <meta name="color-scheme" content="dark light">
   <meta property="og:title" content="Power Automate Desktop">
-  <meta property="og:description" content="Automate the annoying little tasks you do every day—like renaming files, updating Excel, or moving reports—without writing a single line of code.">
+  <meta property="og:description" content="A data-roles-focused Power Automate Desktop course. Automate the boring tasks that slow data teams down — beginner to advanced.">
   <link rel="icon" href="image/PowerAutomate_scalable.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('hub-theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');var m=document.querySelector('meta[name="theme-color"]');if(m&&t==='light')m.content='#f4f6fc'})()</script>
-<style>
-.meta{display:flex;gap:.5rem;flex-wrap:wrap;margin:-.2rem 0 .9rem;font-size:.82rem}
-.meta span{padding:.12rem .65rem;border:1px solid currentColor;border-radius:99px;opacity:.7}
-.practice{margin-top:.9rem;padding:.7rem .95rem;border-left:3px solid currentColor;border-radius:6px;background:rgba(128,128,128,.12)}
-</style>
-<style>
-.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:0 0 1.5rem}
-.glance div{padding:.7rem .9rem;border:1px solid rgba(128,128,128,.35);border-radius:12px;background:rgba(128,128,128,.08)}
-.glance b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;opacity:.65;margin-bottom:.15rem}
-.quiz{margin-top:.8rem}.quiz summary,.faq summary{cursor:pointer;font-weight:600}
-.faq details{padding:.65rem 0;border-bottom:1px solid rgba(128,128,128,.3)}
-.faq details:last-child{border-bottom:0}.faq details p{margin:.5rem 0 0}
-.todo{background:rgba(255,200,0,.3);padding:0 .35em;border-radius:4px;font-size:.92em}
-.cta-box{text-align:center}.cta-box .btn{margin:.4rem 0}
-.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;margin:.5rem 0;padding-left:2.2rem;position:relative}
-.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:.8rem}
-</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Power Automate Desktop", "description": "Automate the annoying little tasks you do every day—like renaming files, updating Excel, or moving reports—without writing a single line of code.", "provider": {"@type": "Organization", "name": "The Hands-On Hub"}, "educationalLevel": "Beginner", "inLanguage": "en", "timeRequired": "PT5H40M", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT5H40M"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Power Automate Desktop", "description": "A data-roles-focused Power Automate Desktop course. Automate the boring tasks that slow data teams down — beginner to advanced.", "provider": {"@type": "Organization", "name": "The Hands-On Hub"}, "educationalLevel": "Beginner", "inLanguage": "en", "timeRequired": "PT5H40M", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT5H40M"}}</script>
 </head>
-<body class="theme-automate ">
+<body class="theme-automate">
 <div class="bg" aria-hidden="true">
   <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
   <div class="grid-lines"></div>
@@ -64,41 +47,39 @@
 <header class="hero">
   <div class="container">
     <div class="hero-orb"><img src="image/PowerAutomate_scalable.svg" alt="Power Automate logo" class="logo"></div>
-    <p class="eyebrow">Course · Beginner level available</p>
+    <p class="eyebrow">Course · Beginner · Intermediate · Advanced</p>
     <h1>Power Automate Desktop</h1>
-    <p class="subtitle">Stop doing the same boring clicks every day—let your computer do it</p>
-    <div class="hero-chips">
-      <a class="chip" href="#ch1">Getting Started</a>
-      <a class="chip" href="#ch2">Variables</a>
-      <a class="chip" href="#ch3">Logic &amp; Loops</a>
-      <a class="chip" href="#ch5">Files</a>
-      <a class="chip" href="#ch6">Excel</a>
-      <a class="chip" href="#ch8">Email</a>
-      <a class="chip" href="#ch10">Capstone</a>
+    <p class="subtitle">A data-roles-focused course: automate the boring, error-prone tasks that slow data teams down</p>
+    <div class="hero-chips" id="hero-chips">
+      <a class="chip" data-chip-level="beginner" href="#ch1">Getting Started</a>
+      <a class="chip" data-chip-level="beginner" href="#ch2">Variables</a>
+      <a class="chip" data-chip-level="beginner" href="#ch3">Logic &amp; Loops</a>
+      <a class="chip" data-chip-level="beginner" href="#ch5">Files</a>
+      <a class="chip" data-chip-level="beginner" href="#ch6">Excel</a>
+      <a class="chip" data-chip-level="beginner" href="#ch8">Email</a>
+      <a class="chip" data-chip-level="beginner" href="#ch10">Capstone</a>
+      <a class="chip" data-chip-level="intermediate" href="#int1" hidden>Subflows</a>
+      <a class="chip" data-chip-level="intermediate" href="#int2" hidden>Error Handling</a>
+      <a class="chip" data-chip-level="intermediate" href="#int3" hidden>Web Automation</a>
+      <a class="chip" data-chip-level="intermediate" href="#int5" hidden>APIs &amp; JSON</a>
+      <a class="chip" data-chip-level="intermediate" href="#int7" hidden>Cloud + Desktop</a>
+      <a class="chip" data-chip-level="advanced" href="#adv1" hidden>Custom Actions</a>
+      <a class="chip" data-chip-level="advanced" href="#adv3" hidden>Scheduling &amp; RPA</a>
+      <a class="chip" data-chip-level="advanced" href="#adv5" hidden>Governance</a>
+      <a class="chip" data-chip-level="advanced" href="#adv7" hidden>Capstone</a>
     </div>
   </div>
 </header>
 
 <main id="main" class="container">
-  <p class="tagline">Automate the annoying little tasks you do every day—like renaming files, updating Excel or moving reports—without writing a single line of code.</p>
-
-  <div class="glance">
-    <div><b>Levels</b>Beginner · more soon</div>
-    <div><b>Beginner length</b>~5.7 hours</div>
-    <div><b>Beginner chapters</b>10</div>
-    <div><b>Format</b>Self-paced video + exercises</div>
-    <div><b>Includes</b>Files, quizzes, certificate</div>
-    <div><b>Last updated</b>December 2026</div>
-  </div>
-
-  <p class="back-link" style="text-align:center"><a class="btn btn-primary" href="enrol.html?course=automate&amp;level=beginner">Enrol now <span class="arr">→</span></a></p>
+  <p class="tagline">Automate the annoying little tasks you do every day—like renaming files, updating Excel or moving reports—without writing a single line of code. Built around the data-prep tasks analysts and ops teams actually repeat.</p>
 
   <div class="highlight">
     <h3>Why This Course Works</h3>
     <ul>
-      <li><strong>Zero prior knowledge needed</strong> — if you use Excel and folders, you’re ready</li>
-      <li><strong>Solves real office frustrations</strong> — no toy examples</li>
+      <li><strong>Data-role focused:</strong> every chapter solves a task data analysts, ops staff and reporting teams repeat weekly</li>
       <li><strong>Runs on your own PC</strong> — free Power Automate Desktop for Windows 10/11 (sign in with a Microsoft account)</li>
+      <li><strong>Real office scenarios</strong> — no toy examples</li>
       <li><strong>Build confidence step by step</strong> — every chapter ends with a working flow</li>
     </ul>
   </div>
@@ -106,13 +87,11 @@
   <div class="highlight">
     <h3>What You’ll Walk Away With</h3>
     <ul>
-      <li>Automate file renaming, moving and clean-up</li>
+      <li>Automate file renaming, moving and clean-up for data drops</li>
       <li>Read and write Excel files and send email automatically</li>
       <li>A one-click morning routine flow with logging and error handling</li>
     </ul>
   </div>
-
-  
 
   <section class="level-section" id="levels" aria-labelledby="levels-title">
     <div class="section-head compact">
@@ -120,10 +99,12 @@
       <h2 class="section-title" id="levels-title">Pick the level that fits you</h2>
     </div>
     <div class="level-tabs" role="tablist" aria-label="Course levels">
-      <button type="button" role="tab" class="level-tab active" id="tab-beginner" aria-selected="true" aria-controls="panel-beginner" data-level="beginner"><span>Beginner</span><small>10 chapters · ~5.7 hrs</small></button>
-      <button type="button" role="tab" class="level-tab" aria-selected="false" disabled data-level="intermediate"><span>Intermediate</span><small>Coming soon</small></button>
-      <button type="button" role="tab" class="level-tab" aria-selected="false" disabled data-level="advanced"><span>Advanced</span><small>Coming soon</small></button>
+      <button type="button" role="tab" class="level-tab active" id="tab-beginner" aria-selected="true" aria-controls="panel-beginner" data-level="beginner" data-chapters="10" data-hours="5.7"><span>Beginner</span><small>10 chapters · ~5.7 hrs</small></button>
+      <button type="button" role="tab" class="level-tab" id="tab-intermediate" aria-selected="false" aria-controls="panel-intermediate" data-level="intermediate" data-chapters="8" data-hours="6.5"><span>Intermediate</span><small>8 chapters · ~6.5 hrs</small></button>
+      <button type="button" role="tab" class="level-tab" id="tab-advanced" aria-selected="false" aria-controls="panel-advanced" data-level="advanced" data-chapters="8" data-hours="8.0"><span>Advanced</span><small>8 chapters · ~8.0 hrs</small></button>
     </div>
+
+    <!-- ================= BEGINNER ================= -->
     <div class="level-panel" role="tabpanel" id="panel-beginner" aria-labelledby="tab-beginner" data-level-panel="beginner">
       <div class="level-head">
         <div class="level-meta">
@@ -135,153 +116,430 @@
           <a class="btn btn-primary btn-sm" href="enrol.html?course=automate&amp;level=beginner">Enrol in Beginner <span class="arr">→</span></a>
         </div>
       </div>
-      <p class="prereq"><strong>Prerequisites:</strong> Windows 10/11 PC, Power Automate Desktop installed (free) and signed in, Excel installed locally. Some advanced features (such as unattended runs) need a paid licence and are not required here. <strong>Total learning time:</strong> about 5.7 hours (10 chapters, self-paced).</p>
+      <p class="prereq"><strong>Prerequisites:</strong> Windows 10/11 PC, Power Automate Desktop installed (free) and signed in, Excel installed locally. Some advanced features (such as unattended runs) need a paid licence and are not required here. <strong>Total learning time:</strong> about 5.7 hours (10 chapters, self-paced). <strong>Role fit:</strong> data ops assistant, reporting analyst, admin analyst, entry-level data analyst.</p>
       <div class="chapter-list">
-  <details class="workshop-card chapter" id="ch1">
-    <summary><h2><span class="chapter-tag">Chapter 1</span><span>Getting Started</span></h2><span class="dur">⏱ 20 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Install Power Automate Desktop and understand its canvas.</p>
-    <ul>
-      <li class="check">Install Power Automate Desktop (free from Microsoft)</li>
-      <li class="check">Interface: canvas, actions pane, variables pane, flow designer</li>
-      <li class="check">Run, pause and debug a flow</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Create a flow that shows a message box and run it step by step.</p>
-    </div>
-  </details>
 
-  <details class="workshop-card chapter" id="ch2">
-    <summary><h2><span class="chapter-tag">Chapter 2</span><span>Variables &amp; Input</span></h2><span class="dur">⏱ 25 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Store values and talk to the user.</p>
-    <ul>
-      <li class="check">Create and use variables: Text, Number, Boolean</li>
-      <li class="check">Display messages</li>
-      <li class="check">Ask for user input (Input dialog)</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Ask for two numbers and display their sum.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch1">
+        <summary><h2><span class="chapter-tag">Chapter 1</span><span>Getting Started: Where Automation Fits in a Data Workflow</span></h2><span class="dur">⏱ 20 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Install Power Automate Desktop, understand its canvas, and see where it fits in a data team's daily flow — usually the glue between systems that don't talk to each other.</p>
+        <ul>
+          <li class="check">Install Power Automate Desktop (free from Microsoft)</li>
+          <li class="check">Interface: canvas, actions pane, variables pane, flow designer</li>
+          <li class="check">Run, pause and debug a flow</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Create a flow that shows a message box and run it step by step.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch3">
-    <summary><h2><span class="chapter-tag">Chapter 3</span><span>Logic &amp; Loops</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Make decisions and repeat tasks.</p>
-    <ul>
-      <li class="check">If / Else</li>
-      <li class="check">Loops: For each, While, Loop</li>
-      <li class="check">Loop control: Exit loop, Continue loop</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Show only the even numbers from 1 to 10.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch2">
+        <summary><h2><span class="chapter-tag">Chapter 2</span><span>Variables &amp; Input</span></h2><span class="dur">⏱ 25 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Store values and talk to the user — the basic building blocks for any data-ops flow.</p>
+        <ul>
+          <li class="check">Create and use variables: Text, Number, Boolean</li>
+          <li class="check">Display messages</li>
+          <li class="check">Ask for user input (Input dialog)</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Ask for two numbers and display their sum.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch4">
-    <summary><h2><span class="chapter-tag">Chapter 4</span><span>Mini Project: Daily Greeting Flow</span></h2><span class="dur">⏱ 20 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Combine variables, input and logic into a working flow.</p>
-    <ul>
-      <li class="check">Ask for a name</li>
-      <li class="check">Choose “Good morning”, “Good afternoon” or “Good evening” using the current time</li>
-      <li class="check">Display the greeting</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Add a rule: if the name is empty, ask again.</p>
-    <p class="deliverable"><strong>Deliverable:</strong> a flow that runs end to end.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch3">
+        <summary><h2><span class="chapter-tag">Chapter 3</span><span>Logic &amp; Loops</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Make decisions and repeat tasks — the pattern behind every file-processing flow an analyst writes.</p>
+        <ul>
+          <li class="check">If / Else</li>
+          <li class="check">Loops: For each, While, Loop</li>
+          <li class="check">Loop control: Exit loop, Continue loop</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Show only the even numbers from 1 to 10.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch5">
-    <summary><h2><span class="chapter-tag">Chapter 5</span><span>File Automation</span></h2><span class="dur">⏱ 40 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Rename, move and clean up files in bulk.</p>
-    <ul>
-      <li class="check"><strong>Get files in folder</strong> — the essential first action</li>
-      <li class="check">File paths: <code>%UserProfile%\Documents</code>, variables in paths</li>
-      <li class="check">Rename files in bulk: <code>Report.xlsx</code> → <code>Sales_Report_17Jan2026.xlsx</code></li>
-      <li class="check">Move files older than 7 days from Inbox to Archive</li>
-      <li class="check">Clear old log files or temporary downloads weekly</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Sort a messy Downloads copy into Archive using a flow.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch4">
+        <summary><h2><span class="chapter-tag">Chapter 4</span><span>Mini Project: Daily Greeting Flow</span></h2><span class="dur">⏱ 20 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Combine variables, input and logic into a working flow.</p>
+        <ul>
+          <li class="check">Ask for a name</li>
+          <li class="check">Choose “Good morning”, “Good afternoon” or “Good evening” using the current time</li>
+          <li class="check">Display the greeting</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Add a rule: if the name is empty, ask again.</p>
+        <p class="deliverable"><strong>Deliverable:</strong> a flow that runs end to end.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch6">
-    <summary><h2><span class="chapter-tag">Chapter 6</span><span>Excel Automation</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Open, read, write and save Excel files automatically.</p>
-    <ul>
-      <li class="check"><strong>Launch Excel</strong> — open a workbook</li>
-      <li class="check"><strong>Read from Excel</strong> — get a cell or range</li>
-      <li class="check"><strong>Write to Excel</strong> — update today’s date in cell A1</li>
-      <li class="check"><strong>Close Excel</strong> — save or discard</li>
-      <li class="check">Copy totals from a daily report into a master tracker</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Copy a total from <code>daily_report.xlsx</code> into the next empty row of a master sheet.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch5">
+        <summary><h2><span class="chapter-tag">Chapter 5</span><span>File Automation (Data Drops &amp; Archive)</span></h2><span class="dur">⏱ 40 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Rename, move and clean up files in bulk — the everyday rhythm of a data analyst receiving exports from business teams.</p>
+        <ul>
+          <li class="check"><strong>Get files in folder</strong> — the essential first action</li>
+          <li class="check">File paths: <code>%UserProfile%\Documents</code>, variables in paths</li>
+          <li class="check">Rename files in bulk: <code>Report.xlsx</code> → <code>Sales_Report_17Jan2026.xlsx</code></li>
+          <li class="check">Move files older than 7 days from Inbox to Archive</li>
+          <li class="check">Clear old log files or temporary downloads weekly</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Sort a messy Downloads copy into Archive using a flow.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch7">
-    <summary><h2><span class="chapter-tag">Chapter 7</span><span>Dates, Timestamps &amp; Archiving</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Keep versioned copies without thinking about it.</p>
-    <ul>
-      <li class="check">Get the current date/time as a variable</li>
-      <li class="check">Format a timestamp: <code>Budget_v2_17Jan2026.xlsx</code></li>
-      <li class="check">Auto-save a copy with the timestamp</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Save a dated backup of a workbook every time the flow runs.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch6">
+        <summary><h2><span class="chapter-tag">Chapter 6</span><span>Excel Automation (Feeding Reports &amp; Trackers)</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Open, read, write and save Excel files automatically — how analysts keep master trackers and daily reports in sync without manual copy-paste.</p>
+        <ul>
+          <li class="check"><strong>Launch Excel</strong> — open a workbook</li>
+          <li class="check"><strong>Read from Excel</strong> — get a cell or range</li>
+          <li class="check"><strong>Write to Excel</strong> — update today’s date in cell A1</li>
+          <li class="check"><strong>Close Excel</strong> — save or discard</li>
+          <li class="check">Copy totals from a daily report into a master tracker</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Copy a total from <code>daily_report.xlsx</code> into the next empty row of a master sheet.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch8">
-    <summary><h2><span class="chapter-tag">Chapter 8</span><span>Email, Notifications &amp; Logging</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Know when a flow finishes and keep a record of what ran.</p>
-    <ul>
-      <li class="check">Send an email with an attachment (Outlook)</li>
-      <li class="check">Desktop notification when done (“✅ Done!”)</li>
-      <li class="check">Append a line to a text log: “Processed on 17-Jan-2026”</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Email yourself the finished report and log the run.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch7">
+        <summary><h2><span class="chapter-tag">Chapter 7</span><span>Dates, Timestamps &amp; Archiving</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Keep versioned copies without thinking about it — important for report audits and reproducibility.</p>
+        <ul>
+          <li class="check">Get the current date/time as a variable</li>
+          <li class="check">Format a timestamp: <code>Budget_v2_17Jan2026.xlsx</code></li>
+          <li class="check">Auto-save a copy with the timestamp</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Save a dated backup of a workbook every time the flow runs.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch9">
-    <summary><h2><span class="chapter-tag">Chapter 9</span><span>Error Handling &amp; Debugging</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Make flows robust enough to run unattended.</p>
-    <ul>
-      <li class="check">Error handling with “On block error”</li>
-      <li class="check">Log errors to the same text file</li>
-      <li class="check">Use the flow run history to debug</li>
-      <li class="check">Add waits so apps have time to open</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Make a flow survive a missing file and write the error to the log.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch8">
+        <summary><h2><span class="chapter-tag">Chapter 8</span><span>Email, Notifications &amp; Logging</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Know when a flow finishes and keep a record of what ran — logging is how analysts prove a job worked.</p>
+        <ul>
+          <li class="check">Send an email with an attachment (Outlook)</li>
+          <li class="check">Desktop notification when done (“✅ Done!”)</li>
+          <li class="check">Append a line to a text log: “Processed on 17-Jan-2026”</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Email yourself the finished report and log the run.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch10">
-    <summary><h2><span class="chapter-tag">Chapter 10</span><span>Final Challenge: Daily Routine Automation</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Automate a complete morning workflow end to end.</p>
-    <ul>
-      <li class="check"><em>Scenario:</em> “Every morning I get a sales file. I open it, add today’s date, copy totals to my master sheet, rename it and move it to ‘Done’.”</li>
-      <li class="check">Combine: files → Excel → timestamp → email/notification → log</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Run the flow on three different days’ files without changing anything.</p>
-    <p class="deliverable"><strong>Deliverable:</strong> one flow that runs with a single click every morning.</p>
+      <details class="workshop-card chapter" id="ch9">
+        <summary><h2><span class="chapter-tag">Chapter 9</span><span>Error Handling &amp; Debugging</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Make flows robust enough to run unattended — a key expectation for data ops.</p>
+        <ul>
+          <li class="check">Error handling with “On block error”</li>
+          <li class="check">Log errors to the same text file</li>
+          <li class="check">Use the flow run history to debug</li>
+          <li class="check">Add waits so apps have time to open</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Make a flow survive a missing file and write the error to the log.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="ch10">
+        <summary><h2><span class="chapter-tag">Chapter 10</span><span>Final Challenge: Daily Routine Automation</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Automate a complete morning workflow end to end — the shape of a real reporting analyst's daily routine.</p>
+        <ul>
+          <li class="check"><em>Scenario:</em> “Every morning I get a sales file. I open it, add today’s date, copy totals to my master sheet, rename it and move it to ‘Done’.”</li>
+          <li class="check">Combine: files → Excel → timestamp → email/notification → log</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Run the flow on three different days’ files without changing anything.</p>
+        <p class="deliverable"><strong>Deliverable:</strong> one flow that runs with a single click every morning.</p>
+        </div>
+      </details>
+      </div>
     </div>
-  </details>
+
+    <!-- ================= INTERMEDIATE ================= -->
+    <div class="level-panel" role="tabpanel" id="panel-intermediate" aria-labelledby="tab-intermediate" data-level-panel="intermediate" hidden>
+      <div class="level-head">
+        <div class="level-meta">
+          <span class="pill">Intermediate</span><span class="pill">8 chapters</span><span class="pill">~6.5 hours</span><span class="pill">Self-paced</span>
+        </div>
+        <div class="level-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-expand-all>Expand all</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-collapse-all>Collapse all</button>
+          <a class="btn btn-primary btn-sm" href="enrol.html?course=automate&amp;level=intermediate">Enrol in Intermediate <span class="arr">→</span></a>
+        </div>
+      </div>
+      <p class="prereq"><strong>Prerequisites:</strong> Completed the Beginner level (or equivalent). Windows 10/11 PC with Power Automate Desktop installed. A Microsoft 365 account (for Outlook/Excel online actions used in some chapters). <strong>Total learning time:</strong> about 6.5 hours (8 chapters, self-paced). <strong>Role fit:</strong> data analyst, data ops, BI analyst, reporting engineer, automation specialist.</p>
+      <div class="chapter-list">
+
+      <details class="workshop-card chapter" id="int1">
+        <summary><h2><span class="chapter-tag">Chapter 1</span><span>Subflows, Functions &amp; Modular Design</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Stop copy-pasting actions into one giant flow — data teams maintain their automation, so it needs to be modular.</p>
+        <ul>
+          <li class="check">Create subflows with input/output variables</li>
+          <li class="check">Call a subflow from a parent flow and pass data back</li>
+          <li class="check">Reusable logging subflow</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Extract your logging actions into <code>Log_Run</code> and call it from two flows.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int2">
+        <summary><h2><span class="chapter-tag">Chapter 2</span><span>Robust Error Handling &amp; Retries</span></h2><span class="dur">⏱ 50 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Make flows that fail gracefully and recover — essential when data feeds come from unreliable sources.</p>
+        <ul>
+          <li class="check">“On block error” — Continue, Next action, Repeat</li>
+          <li class="check">Retry patterns with a loop counter</li>
+          <li class="check">Difference between a flow error and a handled error</li>
+          <li class="check">Central error subflow that emails the support inbox</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Make a file-copy flow retry three times, then log the failure instead of stopping.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> “Continue flow run” hides problems — always log to a file or email.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int3">
+        <summary><h2><span class="chapter-tag">Chapter 3</span><span>Web Automation for Data Extraction</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Drive a browser to pull data or fill forms — the modern alternative when the source doesn't have an API yet.</p>
+        <ul>
+          <li class="check">Launch browser, open URL, wait for page load</li>
+          <li class="check">Click, type, select from dropdowns using element selectors</li>
+          <li class="check">Extract a table from a web page into Excel</li>
+          <li class="check">Handle logins safely (never hard-code passwords — use Windows Credentials)</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Automate pulling a monthly report from a web portal into a folder.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> Web selectors break when sites change — add waits and error handling.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int4">
+        <summary><h2><span class="chapter-tag">Chapter 4</span><span>Data Scraping &amp; Table Extraction</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Turn web tables into clean data — the kind of pipeline data engineers often replace later but analysts need immediately.</p>
+        <ul>
+          <li class="check">“Extract data from web page” action</li>
+          <li class="check">Pagination and “next page” loops</li>
+          <li class="check">Write the extracted table to Excel</li>
+          <li class="check">Deduplicate and clean before writing</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Scrape a 3-page product list and write it to Excel.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int5">
+        <summary><h2><span class="chapter-tag">Chapter 5</span><span>APIs &amp; JSON with Web Requests</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Talk to services without a browser — the preferred source for data analysts once an API is available.</p>
+        <ul>
+          <li class="check">HTTP GET and POST with “Invoke web service”</li>
+          <li class="check">Headers and API keys (use Windows Credentials)</li>
+          <li class="check">Parse JSON with “Get property from JSON” / <code>FromJson</code></li>
+          <li class="check">Loop over arrays and write results to Excel</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Call a public weather API and write today’s forecast to a text log.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int6">
+        <summary><h2><span class="chapter-tag">Chapter 6</span><span>Advanced Excel &amp; PDF Automation</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Work with ranges, multiple sheets and PDFs — the deliverables you hand back to business teams.</p>
+        <ul>
+          <li class="check">Read/write ranges and named ranges</li>
+          <li class="check">Work across multiple sheets/workbooks</li>
+          <li class="check">Export a sheet to PDF and email it</li>
+          <li class="check">Handle Excel prompts and protected sheets</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Export a summary sheet to PDF and email it to yourself.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int7">
+        <summary><h2><span class="chapter-tag">Chapter 7</span><span>Cloud Flows + Desktop Flows</span></h2><span class="dur">⏱ 50 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Trigger your PC automation from the cloud — how data teams stitch together modern cloud tools and legacy desktop apps.</p>
+        <ul>
+          <li class="check">When a file is created in OneDrive/SharePoint → run a desktop flow</li>
+          <li class="check">Pass parameters from cloud to desktop flow</li>
+          <li class="check">Return status back to the cloud flow</li>
+          <li class="check">Use approvals and notifications</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Trigger your morning flow when a new file lands in OneDrive.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> The PC must be unlocked for attended desktop flows — test the trigger with the screen locked.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int8">
+        <summary><h2><span class="chapter-tag">Chapter 8</span><span>Intermediate Capstone: End-to-End Workflow</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Combine desktop + cloud + web + Excel into one workflow.</p>
+        <ul>
+          <li class="check">Cloud trigger → desktop flow → web scrape → Excel → email + log</li>
+          <li class="check">Subflows for logging and error handling</li>
+          <li class="check">Retry on failure and notify support on error</li>
+        </ul>
+        <p class="deliverable"><strong>Deliverable:</strong> a triggered workflow that runs unattended (screen unlocked) for a full week without manual intervention.</p>
+        </div>
+      </details>
+      </div>
+    </div>
+
+    <!-- ================= ADVANCED ================= -->
+    <div class="level-panel" role="tabpanel" id="panel-advanced" aria-labelledby="tab-advanced" data-level-panel="advanced" hidden>
+      <div class="level-head">
+        <div class="level-meta">
+          <span class="pill">Advanced</span><span class="pill">8 chapters</span><span class="pill">~8.0 hours</span><span class="pill">Self-paced</span>
+        </div>
+        <div class="level-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-expand-all>Expand all</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-collapse-all>Collapse all</button>
+          <a class="btn btn-primary btn-sm" href="enrol.html?course=automate&amp;level=advanced">Enrol in Advanced <span class="arr">→</span></a>
+        </div>
+      </div>
+      <p class="prereq"><strong>Prerequisites:</strong> Completed Intermediate (or strong experience with subflows, error handling, web automation and cloud triggers). A paid Power Automate licence (Per User or Process) is needed for unattended runs. <strong>Total learning time:</strong> about 8.0 hours (8 chapters, self-paced). <strong>Role fit:</strong> senior data analyst, data ops lead, automation engineer, RPA developer, BI delivery lead.</p>
+      <div class="chapter-list">
+
+      <details class="workshop-card chapter" id="adv1">
+        <summary><h2><span class="chapter-tag">Chapter 1</span><span>Custom Actions &amp; .NET Scripting</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Extend Power Automate when no built-in action exists — the everyday escape hatch for data-role automations.</p>
+        <ul>
+          <li class="check">Run a .NET script / PowerShell from a flow</li>
+          <li class="check">Pass variables in and read output back</li>
+          <li class="check">Custom action via “Run PowerShell script” and “Run .NET script”</li>
+          <li class="check">Security: execution policy and what to avoid</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Write a PowerShell snippet that resizes images in a folder, called from a flow.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv2">
+        <summary><h2><span class="chapter-tag">Chapter 2</span><span>Advanced Cloud Flows &amp; Power Platform</span></h2><span class="dur">⏱ 65 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Connect the whole Power Platform — the ecosystem data teams grow into.</p>
+        <ul>
+          <li class="check">Power Automate + Power Apps + Dataverse</li>
+          <li class="check">Custom connectors (OpenAPI) for internal APIs</li>
+          <li class="check">Expression language: <code>concat</code>, <code>formatDateTime</code>, <code>split</code>, <code>json</code></li>
+          <li class="check">Parallel branches, scope and apply-to-each concurrency</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Build a Power App button that triggers a flow and writes to Dataverse.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv3">
+        <summary><h2><span class="chapter-tag">Chapter 3</span><span>Unattended Runs &amp; Machine Management</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Run flows when nobody is watching — a required capability for scheduled data pipelines.</p>
+        <ul>
+          <li class="check">Attended vs. unattended desktop flows</li>
+          <li class="check">Register a machine and connect it to the gateway</li>
+          <li class="check">Run queues and parallel execution</li>
+          <li class="check">Troubleshooting locked screens and RDP sessions</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Schedule an unattended run of your Intermediate capstone and check the run history.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> Unattended requires a licence and a machine that stays awake — plan for sleep/hibernate settings.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv4">
+        <summary><h2><span class="chapter-tag">Chapter 4</span><span>Performance &amp; Reliability</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Make long flows finish reliably — data teams notice when automation times out.</p>
+        <ul>
+          <li class="check">Optimise loops and avoid unnecessary UI actions</li>
+          <li class="check">“Wait” vs. “Wait for UI element”</li>
+          <li class="check">Work queues for retries and duplicate prevention</li>
+          <li class="check">Heartbeat checks and timeouts</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Convert a slow 10-minute flow into a queue-based flow and measure the difference.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv5">
+        <summary><h2><span class="chapter-tag">Chapter 5</span><span>Security, Governance &amp; ALM</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Run automations safely in a business — essential for data pipelines that touch production systems.</p>
+        <ul>
+          <li class="check">Data loss prevention (DLP) policies and environments</li>
+          <li class="check">Solutions for packaging and moving flows between environments</li>
+          <li class="check">Environment variables and connection references</li>
+          <li class="check">Audit logs and monitoring</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Export your capstone as a managed solution and import it into a test environment.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv6">
+        <summary><h2><span class="chapter-tag">Chapter 6</span><span>RPA Best Practices &amp; the Automation Catalog</span></h2><span class="dur">⏱ 50 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Decide what to automate and how to document it — the discipline that turns one-off scripts into reliable automation.</p>
+        <ul>
+          <li class="check">Process selection: frequency × effort × error risk</li>
+          <li class="check">Naming conventions and folder structure</li>
+          <li class="check">Documentation template (purpose, inputs, outputs, owner, schedule)</li>
+          <li class="check">Change management and handover</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Write a one-page automation brief for a real task in your job.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv7">
+        <summary><h2><span class="chapter-tag">Chapter 7</span><span>Advanced Capstone: Production RPA Solution</span></h2><span class="dur">⏱ 75 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Ship a production-ready automation.</p>
+        <ul>
+          <li class="check">Unattended, scheduled, queue-based flow</li>
+          <li class="check">Error handling + retries + support notification</li>
+          <li class="check">Packaged as a solution with environment variables</li>
+          <li class="check">Monitoring dashboard and run history review</li>
+        </ul>
+        <p class="deliverable"><strong>Deliverable:</strong> a documented, governed, unattended automation with monitoring and a handover pack.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv8">
+        <summary><h2><span class="chapter-tag">Chapter 8</span><span>Automation Strategy &amp; ROI</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Justify and scale automation in a team.</p>
+        <ul>
+          <li class="check">Calculate hours saved and cost avoided</li>
+          <li class="check">Build a small automation roadmap for your team</li>
+          <li class="check">Avoid over-automation and fragile flows</li>
+          <li class="check">Present an automation business case</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Present a 5-slide automation business case for one recurring task.</p>
+        </div>
+      </details>
       </div>
     </div>
   </section>
@@ -290,13 +548,13 @@
     <h2>Who This Course Is For</h2>
     <p><strong>This course is for:</strong></p>
     <ul>
-      <li class="check">Office staff who rename, move and copy files every day</li>
-      <li class="check">Admin, finance and operations teams working in Excel</li>
-      <li class="check">Anyone who wants to automate without coding</li>
+      <li class="check">Data analysts who spend hours moving and renaming files</li>
+      <li class="check">Reporting and ops teams working in Excel every day</li>
+      <li class="check">Anyone who wants to automate data-prep tasks without coding</li>
     </ul>
     <p><strong>This course is not for:</strong></p>
     <ul>
-      <li class="check">Developers seeking cloud flows or API integrations</li>
+      <li class="check">Developers seeking cloud flows or API integrations only</li>
       <li class="check">Mac users — Power Automate Desktop runs on Windows only</li>
     </ul>
   </div>
@@ -322,9 +580,9 @@
   <div class="workshop-card list-single">
     <h2>Frequently Asked Questions</h2>
     <div class="faq">
-      <details><summary>Do I need any experience?</summary><p>No. The course starts from zero and every chapter builds on the one before it.</p></details>
+      <details><summary>Do I need any experience?</summary><p>Beginner starts from zero. Intermediate expects the Beginner level or equivalent; Advanced expects Intermediate or strong hands-on experience.</p></details>
       <details><summary>Will I get a certificate?</summary><p>Yes — a certificate of completion after you finish the final project. <span class="todo">[Confirm how certificates are issued]</span></p></details>
-      <details><summary>Is Power Automate Desktop really free?</summary><p>It’s free for Windows 10/11 with a Microsoft account. Some advanced features, such as unattended runs, need a paid licence and aren’t used in this course.</p></details>
+      <details><summary>Is Power Automate Desktop really free?</summary><p>It’s free for Windows 10/11 with a Microsoft account. Some advanced features, such as unattended runs, need a paid licence and aren’t used until the Advanced level.</p></details>
       <details><summary>How long do I have access?</summary><p><span class="todo">[State access period, e.g. lifetime or 12 months]</span></p></details>
       <details><summary>What if the course isn’t right for me?</summary><p><span class="todo">[State your refund policy, e.g. 7-day money-back]</span></p></details>
       <details><summary>How do I get help if I’m stuck?</summary><p><span class="todo">[State support channel and response time, e.g. email or WhatsApp group within 48 hours]</span></p></details>
@@ -333,7 +591,7 @@
 
   <div class="highlight cta-box" id="enrol">
     <h3>Ready to start?</h3>
-    <p>Beginner level · 10 chapters · ~5.7 hours · certificate of completion</p>
+    <p>Beginner · Intermediate · Advanced — self-paced, certificate of completion</p>
     <p><strong>Price:</strong> <span class="todo">[Add price, e.g. RM 199]</span> &nbsp; <strong>Launch offer:</strong> <span class="todo">[Optional early-bird price and end date]</span></p>
     <p><a class="btn btn-primary" href="enrol.html?course=automate&amp;level=beginner">Enrol now <span class="arr">→</span></a></p>
   </div>

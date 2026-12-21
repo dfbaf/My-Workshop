@@ -4,37 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Power BI: Build Automated Reports | The Hands-On Hub</title>
-  <meta name="description" content="Whatever the source, whatever the mess—automate your reporting with Power BI.">
+  <meta name="description" content="A data-roles-focused Power BI course. From raw Excel/CSV files to a dashboard that refreshes itself — beginner to advanced.">
   <meta name="theme-color" content="#06070d">
   <meta name="color-scheme" content="dark light">
   <meta property="og:title" content="Power BI: Build Automated Reports">
-  <meta property="og:description" content="Whatever the source, whatever the mess—automate your reporting with Power BI.">
+  <meta property="og:description" content="A data-roles-focused Power BI course. From raw Excel/CSV files to a dashboard that refreshes itself — beginner to advanced.">
   <link rel="icon" href="image/power-bi-icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('hub-theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');var m=document.querySelector('meta[name="theme-color"]');if(m&&t==='light')m.content='#f4f6fc'})()</script>
-<style>
-.meta{display:flex;gap:.5rem;flex-wrap:wrap;margin:-.2rem 0 .9rem;font-size:.82rem}
-.meta span{padding:.12rem .65rem;border:1px solid currentColor;border-radius:99px;opacity:.7}
-.practice{margin-top:.9rem;padding:.7rem .95rem;border-left:3px solid currentColor;border-radius:6px;background:rgba(128,128,128,.12)}
-</style>
-<style>
-.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:0 0 1.5rem}
-.glance div{padding:.7rem .9rem;border:1px solid rgba(128,128,128,.35);border-radius:12px;background:rgba(128,128,128,.08)}
-.glance b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;opacity:.65;margin-bottom:.15rem}
-.quiz{margin-top:.8rem}.quiz summary,.faq summary{cursor:pointer;font-weight:600}
-.faq details{padding:.65rem 0;border-bottom:1px solid rgba(128,128,128,.3)}
-.faq details:last-child{border-bottom:0}.faq details p{margin:.5rem 0 0}
-.todo{background:rgba(255,200,0,.3);padding:0 .35em;border-radius:4px;font-size:.92em}
-.cta-box{text-align:center}.cta-box .btn{margin:.4rem 0}
-.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;margin:.5rem 0;padding-left:2.2rem;position:relative}
-.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:.8rem}
-</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Power BI: Build Automated Reports", "description": "Whatever the source, whatever the mess—automate your reporting with Power BI.", "provider": {"@type": "Organization", "name": "The Hands-On Hub"}, "educationalLevel": "Beginner", "inLanguage": "en", "timeRequired": "PT9H", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT9H"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Power BI: Build Automated Reports", "description": "A data-roles-focused Power BI course. From raw Excel/CSV files to a dashboard that refreshes itself — beginner to advanced.", "provider": {"@type": "Organization", "name": "The Hands-On Hub"}, "educationalLevel": "Beginner", "inLanguage": "en", "timeRequired": "PT9H", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT9H"}}</script>
 </head>
-<body class="theme-powerbi ">
+<body class="theme-powerbi">
 <div class="bg" aria-hidden="true">
   <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
   <div class="grid-lines"></div>
@@ -64,42 +47,41 @@
 <header class="hero">
   <div class="container">
     <div class="hero-orb"><img src="image/power-bi-icon.svg" alt="Power BI logo" class="logo"></div>
-    <p class="eyebrow">Course · Beginner level available</p>
+    <p class="eyebrow">Course · Beginner · Intermediate · Advanced</p>
     <h1>Power BI: Build Automated Reports</h1>
-    <p class="subtitle">From raw Excel/CSV files to a dashboard that refreshes itself</p>
-    <div class="hero-chips">
-      <a class="chip" href="#ch1">Getting Started</a>
-      <a class="chip" href="#ch3">Power Query</a>
-      <a class="chip" href="#ch7">Star Schema</a>
-      <a class="chip" href="#ch9">DAX</a>
-      <a class="chip" href="#ch12">Mini Project</a>
-      <a class="chip" href="#ch14">Publish &amp; Refresh</a>
-      <a class="chip" href="#ch15">Capstone</a>
+    <p class="subtitle">A data-roles-focused course: from raw Excel/CSV files to dashboards that refresh themselves</p>
+    <div class="hero-chips" id="hero-chips">
+      <a class="chip" data-chip-level="beginner" href="#ch1">Getting Started</a>
+      <a class="chip" data-chip-level="beginner" href="#ch3">Power Query</a>
+      <a class="chip" data-chip-level="beginner" href="#ch7">Star Schema</a>
+      <a class="chip" data-chip-level="beginner" href="#ch9">DAX</a>
+      <a class="chip" data-chip-level="beginner" href="#ch12">Mini Project</a>
+      <a class="chip" data-chip-level="beginner" href="#ch14">Publish &amp; Refresh</a>
+      <a class="chip" data-chip-level="beginner" href="#ch15">Capstone</a>
+      <a class="chip" data-chip-level="intermediate" href="#int1" hidden>Time Intelligence</a>
+      <a class="chip" data-chip-level="intermediate" href="#int3" hidden>Advanced DAX</a>
+      <a class="chip" data-chip-level="intermediate" href="#int5" hidden>Row-Level Security</a>
+      <a class="chip" data-chip-level="intermediate" href="#int6" hidden>Performance</a>
+      <a class="chip" data-chip-level="intermediate" href="#int8" hidden>Capstone</a>
+      <a class="chip" data-chip-level="advanced" href="#adv1" hidden>Tabular Editor</a>
+      <a class="chip" data-chip-level="advanced" href="#adv2" hidden>Calculation Groups</a>
+      <a class="chip" data-chip-level="advanced" href="#adv4" hidden>Aggregations</a>
+      <a class="chip" data-chip-level="advanced" href="#adv5" hidden>Pipelines</a>
+      <a class="chip" data-chip-level="advanced" href="#adv8" hidden>Capstone</a>
     </div>
   </div>
 </header>
 
 <main id="main" class="container">
-  <p class="tagline">Whatever the source, whatever the mess—automate your reporting with Power BI.</p>
-
-  <div class="glance">
-    <div><b>Levels</b>Beginner · more soon</div>
-    <div><b>Beginner length</b>~9.0 hours</div>
-    <div><b>Beginner chapters</b>15</div>
-    <div><b>Format</b>Self-paced video + exercises</div>
-    <div><b>Includes</b>Files, quizzes, certificate</div>
-    <div><b>Last updated</b>December 2026</div>
-  </div>
-
-  <p class="back-link" style="text-align:center"><a class="btn btn-primary" href="enrol.html?course=powerbi&amp;level=beginner">Enrol now <span class="arr">→</span></a></p>
+  <p class="tagline">Whatever the source, whatever the mess—automate your reporting with Power BI. This course is built around the tasks data analysts, reporting analysts and BI developers do every day.</p>
 
   <div class="highlight">
     <h3>Why This Course Works</h3>
     <ul>
-      <li><strong>Zero to dashboard:</strong> start with Excel or CSV files, finish with an interactive report</li>
+      <li><strong>Data-role focused:</strong> every chapter mirrors real analyst tasks — staging, modelling, measuring, publishing, securing</li>
       <li><strong>Power Query first:</strong> learn the engine that automates most data cleaning</li>
       <li><strong>Model before measures:</strong> relationships and star schema come before DAX, so formulas make sense</li>
-      <li><strong>Just enough DAX:</strong> practical measures only—no formula overload</li>
+      <li><strong>Portfolio pieces:</strong> every level ends with a deliverable hiring managers recognise</li>
     </ul>
   </div>
 
@@ -112,18 +94,18 @@
     </ul>
   </div>
 
-  
-
   <section class="level-section" id="levels" aria-labelledby="levels-title">
     <div class="section-head compact">
       <p class="kicker">Choose your level</p>
       <h2 class="section-title" id="levels-title">Pick the level that fits you</h2>
     </div>
     <div class="level-tabs" role="tablist" aria-label="Course levels">
-      <button type="button" role="tab" class="level-tab active" id="tab-beginner" aria-selected="true" aria-controls="panel-beginner" data-level="beginner"><span>Beginner</span><small>15 chapters · ~9.0 hrs</small></button>
-      <button type="button" role="tab" class="level-tab" aria-selected="false" disabled data-level="intermediate"><span>Intermediate</span><small>Coming soon</small></button>
-      <button type="button" role="tab" class="level-tab" aria-selected="false" disabled data-level="advanced"><span>Advanced</span><small>Coming soon</small></button>
+      <button type="button" role="tab" class="level-tab active" id="tab-beginner" aria-selected="true" aria-controls="panel-beginner" data-level="beginner" data-chapters="15" data-hours="9.0"><span>Beginner</span><small>15 chapters · ~9.0 hrs</small></button>
+      <button type="button" role="tab" class="level-tab" id="tab-intermediate" aria-selected="false" aria-controls="panel-intermediate" data-level="intermediate" data-chapters="8" data-hours="7.5"><span>Intermediate</span><small>8 chapters · ~7.5 hrs</small></button>
+      <button type="button" role="tab" class="level-tab" id="tab-advanced" aria-selected="false" aria-controls="panel-advanced" data-level="advanced" data-chapters="8" data-hours="9.0"><span>Advanced</span><small>8 chapters · ~9.0 hrs</small></button>
     </div>
+
+    <!-- ================= BEGINNER ================= -->
     <div class="level-panel" role="tabpanel" id="panel-beginner" aria-labelledby="tab-beginner" data-level-panel="beginner">
       <div class="level-head">
         <div class="level-meta">
@@ -135,211 +117,494 @@
           <a class="btn btn-primary btn-sm" href="enrol.html?course=powerbi&amp;level=beginner">Enrol in Beginner <span class="arr">→</span></a>
         </div>
       </div>
-      <p class="prereq"><strong>Prerequisites:</strong> Windows PC with Power BI Desktop installed (free). Excel/CSV sample files provided. A free work or school account is needed to publish to the Power BI Service. <strong>Total learning time:</strong> about 9.0 hours (15 chapters, self-paced).</p>
+      <p class="prereq"><strong>Prerequisites:</strong> Windows PC with Power BI Desktop installed (free). Excel/CSV sample files provided. A free work or school account is needed to publish to the Power BI Service. <strong>Total learning time:</strong> about 9.0 hours (15 chapters, self-paced). <strong>Role fit:</strong> entry-level data analyst, reporting analyst, MIS executive, BI support.</p>
       <div class="chapter-list">
-  <details class="workshop-card chapter" id="ch1">
-    <summary><h2><span class="chapter-tag">Chapter 1</span><span>Getting Started</span></h2><span class="dur">⏱ 20 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Install Power BI Desktop and find your way around the three views.</p>
-    <ul>
-      <li class="check">Install &amp; launch Power BI Desktop</li>
-      <li class="check">The three views: <strong>Report</strong>, <strong>Data</strong>, <strong>Model</strong></li>
-      <li class="check">Panes: Fields, Visualizations, Filters</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Open a blank report, add one visual and save it as a <code>.pbix</code>.</p>
-    </div>
-  </details>
 
-  <details class="workshop-card chapter" id="ch2">
-    <summary><h2><span class="chapter-tag">Chapter 2</span><span>Importing Data</span></h2><span class="dur">⏱ 25 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Bring in Excel, CSV and folder-based sources.</p>
-    <ul>
-      <li class="check">Get Data from Excel, CSV and folders</li>
-      <li class="check">Preview before loading</li>
-      <li class="check">Load vs. Transform Data</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Import <code>sales_2025.xlsx</code> and choose Transform Data.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch1">
+        <summary><h2><span class="chapter-tag">Chapter 1</span><span>The BI Analyst's Toolkit</span></h2><span class="dur">⏱ 20 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Understand where a BI analyst sits in the data workflow — sources, staging, modelling, reporting, distribution — and install the tools for this course.</p>
+        <ul>
+          <li class="check">Install &amp; launch Power BI Desktop</li>
+          <li class="check">The three views: <strong>Report</strong>, <strong>Data</strong>, <strong>Model</strong></li>
+          <li class="check">How a BI analyst's day maps to each view</li>
+          <li class="check">Where Power BI fits next to Excel, SQL, and Power Query</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Open a blank report, add one visual, and save it as <code>.pbix</code> — the first artefact of your analyst portfolio.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch3">
-    <summary><h2><span class="chapter-tag">Chapter 3</span><span>Power Query Editor Tour</span></h2><span class="dur">⏱ 25 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Meet your data-cleaning cockpit.</p>
-    <ul>
-      <li class="check">Ribbon, query pane, Applied Steps</li>
-      <li class="check">Rename and reorder steps</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Rename every step in your query so a colleague could read it.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch2">
+        <summary><h2><span class="chapter-tag">Chapter 2</span><span>Importing Data as a Data Analyst</span></h2><span class="dur">⏱ 25 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Connect to the source systems you'll meet on the job — Excel exports, CSV dumps, and shared folders from business teams.</p>
+        <ul>
+          <li class="check">Get Data from Excel, CSV and folders</li>
+          <li class="check">Preview before loading — inspect types and anomalies</li>
+          <li class="check">Load vs. Transform Data — why analysts default to Transform</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Import <code>sales_2025.xlsx</code> and choose Transform Data — this mirrors the 'land to staging' step in a real pipeline.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch4">
-    <summary><h2><span class="chapter-tag">Chapter 4</span><span>Automated Cleaning</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Clean data with repeatable steps, not manual edits.</p>
-    <ul>
-      <li class="check">Remove blanks, fix headers, split columns</li>
-      <li class="check">Change data types reliably (Dates, Numbers, Text)</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Fix the dirty columns in the sample file using only Applied Steps.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch3">
+        <summary><h2><span class="chapter-tag">Chapter 3</span><span>Power Query Editor: The Analyst's Staging Layer</span></h2><span class="dur">⏱ 25 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Treat Power Query like a reproducible ETL step — not manual spreadsheet edits.</p>
+        <ul>
+          <li class="check">Ribbon, query pane, Applied Steps</li>
+          <li class="check">Rename and reorder steps so the logic reads like a recipe</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Rename every step in your query so a teammate could audit it — auditors and BI leads expect this.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch5">
-    <summary><h2><span class="chapter-tag">Chapter 5</span><span>Combining Files Automatically</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Refresh a whole folder of files with one click.</p>
-    <ul>
-      <li class="check">Folder-based refresh</li>
-      <li class="check">Combine Files dialog</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Combine three monthly files, then add a fourth and refresh.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch4">
+        <summary><h2><span class="chapter-tag">Chapter 4</span><span>Automated Data Cleaning (Repeatable, Not Manual)</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Clean data once, automatically, forever — the single biggest time-saver for a reporting analyst.</p>
+        <ul>
+          <li class="check">Remove blanks, fix headers, split columns</li>
+          <li class="check">Change data types reliably (Dates, Numbers, Text)</li>
+          <li class="check">Why manual edits break refresh — and how steps prevent it</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Fix the dirty columns in the sample file using only Applied Steps.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch6">
-    <summary><h2><span class="chapter-tag">Chapter 6</span><span>Merge &amp; Append Tables</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Join and stack tables like a database user.</p>
-    <ul>
-      <li class="check">Merge (like VLOOKUP, but better) with <code>region_mapping.csv</code></li>
-      <li class="check">Append (stack tables)</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Add a Region column to sales by merging with the mapping file.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch5">
+        <summary><h2><span class="chapter-tag">Chapter 5</span><span>Combining Files Automatically (Folder-based ETL)</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Refresh a whole folder of monthly files with one click — the classic analyst task of stacking 12 months of exports.</p>
+        <ul>
+          <li class="check">Folder-based refresh</li>
+          <li class="check">Combine Files dialog and where the sample file lives</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Combine three monthly files, then add a fourth and refresh without touching the query.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch7">
-    <summary><h2><span class="chapter-tag">Chapter 7</span><span>Relationships &amp; Star Schema</span></h2><span class="dur">⏱ 40 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Model fact and dimension tables for scalable reporting.</p>
-    <ul>
-      <li class="check">Relationship basics — one-to-many, cardinality, filter direction</li>
-      <li class="check">Build a star schema: fact table + dimension tables (including a Date table)</li>
-      <li class="check">Use relationships instead of lookup formulas</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Draw a star schema in Model view for sales, product, region and date.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch6">
+        <summary><h2><span class="chapter-tag">Chapter 6</span><span>Merge &amp; Append Tables (Joins Without SQL)</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Enrich fact data with dimension lookups the way a data analyst would with SQL joins.</p>
+        <ul>
+          <li class="check">Merge (like VLOOKUP, but better) with <code>region_mapping.csv</code></li>
+          <li class="check">Append (stack tables) — monthly exports, unioned</li>
+          <li class="check">Join types: left outer, inner, full outer — when an analyst uses which</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Add a Region column to sales by merging with the mapping file, then append January and February together.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch8">
-    <summary><h2><span class="chapter-tag">Chapter 8</span><span>Calculated Columns vs. Measures</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Know which to use and why.</p>
-    <ul>
-      <li class="check">Calculated column: row-level, stored, computed once</li>
-      <li class="check">Measure: aggregated, computed on the fly</li>
-      <li class="check">Rule of thumb: if it needs to be summed or averaged, make it a measure</li>
-      <li class="check">Build a simple calculated column</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Create one calculated column and one measure that look similar; explain the difference.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch7">
+        <summary><h2><span class="chapter-tag">Chapter 7</span><span>Relationships &amp; Star Schema (The Analyst's Data Model)</span></h2><span class="dur">⏱ 40 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Model fact and dimension tables the way a BI analyst is expected to — star schema, not a flat Excel dump.</p>
+        <ul>
+          <li class="check">Relationship basics — one-to-many, cardinality, filter direction</li>
+          <li class="check">Build a star schema: fact table + dimension tables (including a Date table)</li>
+          <li class="check">Use relationships instead of lookup formulas — the core shift from Excel to BI</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Draw a star schema in Model view for sales, product, region and date. This diagram is a portfolio artefact hiring managers recognise.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch9">
-    <summary><h2><span class="chapter-tag">Chapter 9</span><span>DAX Measures</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Write just enough DAX to unlock insights.</p>
-    <ul>
-      <li class="check"><strong>Basic:</strong> <code>SUM</code>, <code>COUNT</code>, <code>AVERAGE</code></li>
-      <li class="check"><strong>Intermediate:</strong> <code>CALCULATE</code>, <code>DIVIDE</code>, <code>TOTALYTD</code></li>
-      <li class="check">Filter context — one-line explanation</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Build Total Sales, Total Sales YTD and Profit Margin %.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch8">
+        <summary><h2><span class="chapter-tag">Chapter 8</span><span>Calculated Columns vs. Measures</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Know which to use and why — a question every BI interviewer will ask.</p>
+        <ul>
+          <li class="check">Calculated column: row-level, stored, computed once at refresh</li>
+          <li class="check">Measure: aggregated, computed on the fly at query time</li>
+          <li class="check">Rule of thumb: if it needs to be summed or averaged, make it a measure</li>
+          <li class="check">Build a simple calculated column</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Create one calculated column and one measure that look similar; explain the difference in writing (a common interview question).</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch10">
-    <summary><h2><span class="chapter-tag">Chapter 10</span><span>Core Visuals</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Turn data into clear visuals.</p>
-    <ul>
-      <li class="check">Tables, bar charts, line trends, cards</li>
-      <li class="check">Drag-and-drop fields into visuals</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Answer three business questions with three visuals.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch9">
+        <summary><h2><span class="chapter-tag">Chapter 9</span><span>DAX Measures (The Analyst's Core Language)</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Write just enough DAX to unlock the insights managers ask for.</p>
+        <ul>
+          <li class="check"><strong>Basic:</strong> <code>SUM</code>, <code>COUNT</code>, <code>AVERAGE</code></li>
+          <li class="check"><strong>Intermediate:</strong> <code>CALCULATE</code>, <code>DIVIDE</code>, <code>TOTALYTD</code></li>
+          <li class="check">Filter context — the single DAX concept analysts must grasp first</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Build Total Sales, Total Sales YTD and Profit Margin % — the three measures every reporting analyst ships in week one.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch11">
-    <summary><h2><span class="chapter-tag">Chapter 11</span><span>Formatting &amp; Storytelling</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Make reports look polished and readable.</p>
-    <ul>
-      <li class="check">Titles, colours, tooltips</li>
-      <li class="check">Conditional formatting</li>
-      <li class="check">Layout: what the viewer should see first</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Apply one colour palette and make the top-left card the headline number.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch10">
+        <summary><h2><span class="chapter-tag">Chapter 10</span><span>Core Visuals — Answering Business Questions</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Turn data into clear visuals — the deliverable an analyst actually hands to a stakeholder.</p>
+        <ul>
+          <li class="check">Tables, bar charts, line trends, cards</li>
+          <li class="check">Drag-and-drop fields into visuals</li>
+          <li class="check">Picking the right visual for "how much / over time / compared to what"</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Answer three business questions with three visuals — state the question as the visual title.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch12">
-    <summary><h2><span class="chapter-tag">Chapter 12</span><span>Mini Project: Sales Dashboard from One File</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Combine Chapters 1–11 into one polished report.</p>
-    <ul>
-      <li class="check">Import, clean, model, measure, visualise, format</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Present your dashboard to a friend in 60 seconds.</p>
-    <p class="deliverable"><strong>Deliverable:</strong> a one-page sales dashboard.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch11">
+        <summary><h2><span class="chapter-tag">Chapter 11</span><span>Formatting &amp; Storytelling for Stakeholders</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Make reports look polished and readable — the difference between a dataset and a decision tool.</p>
+        <ul>
+          <li class="check">Titles, colours, tooltips</li>
+          <li class="check">Conditional formatting</li>
+          <li class="check">Layout: what the viewer should see first</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Apply one colour palette and make the top-left card the headline number — the metric the business owner opens the report to see.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch13">
-    <summary><h2><span class="chapter-tag">Chapter 13</span><span>Parameterized Queries</span></h2><span class="dur">⏱ 25 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Swap years or regions without rebuilding anything.</p>
-    <ul>
-      <li class="check">Create a parameter</li>
-      <li class="check">Use it in a filter or file path</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Use a parameter to switch the data source folder.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch12">
+        <summary><h2><span class="chapter-tag">Chapter 12</span><span>Mini Project: Monthly Sales Report from One File</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Combine Chapters 1–11 into one polished report — the kind of recurring monthly report a reporting analyst is hired to automate.</p>
+        <ul>
+          <li class="check">Import, clean, model, measure, visualise, format</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Present your dashboard to a friend in 60 seconds — simulating the weekly stakeholder review.</p>
+        <p class="deliverable"><strong>Deliverable:</strong> a one-page sales dashboard (.pbix).</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch14">
-    <summary><h2><span class="chapter-tag">Chapter 14</span><span>Publishing, Workspaces &amp; Scheduled Refresh</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Get your report into the cloud and keep it current.</p>
-    <ul>
-      <li class="check">Publish from Desktop to the Service</li>
-      <li class="check">Workspaces and apps</li>
-      <li class="check">Schedule Refresh (and when a gateway is needed for local files)</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Publish your dashboard and schedule a daily refresh.</p>
-    </div>
-  </details>
+      <details class="workshop-card chapter" id="ch13">
+        <summary><h2><span class="chapter-tag">Chapter 13</span><span>Parameterized Queries — Reusable Reports</span></h2><span class="dur">⏱ 25 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Swap years or regions without rebuilding anything — a reporting analyst's bread and butter.</p>
+        <ul>
+          <li class="check">Create a parameter</li>
+          <li class="check">Use it in a filter or file path</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Use a parameter to switch the data source folder between FY2024 and FY2025.</p>
+        </div>
+      </details>
 
-  <details class="workshop-card chapter" id="ch15">
-    <summary><h2><span class="chapter-tag">Chapter 15</span><span>Interactivity &amp; Capstone</span></h2><span class="dur">⏱ 75 min</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-    <div class="meta"><span>Video + hands-on exercise</span></div>
-    <p><strong>Goal:</strong> Let users explore and build the monthly report end to end.</p>
-    <ul>
-      <li class="check">Slicers &amp; drill-downs</li>
-      <li class="check"><strong>Final Activity:</strong> Automated Monthly Report That Updates Itself</li>
-    </ul>
-    <p class="practice"><strong>Practice:</strong> Add a new month’s file to the folder and confirm the report updates without edits.</p>
-    <p class="deliverable"><strong>Deliverable:</strong> a report that refreshes on schedule with no manual steps.</p>
+      <details class="workshop-card chapter" id="ch14">
+        <summary><h2><span class="chapter-tag">Chapter 14</span><span>Publishing, Workspaces &amp; Scheduled Refresh</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Get your report into the cloud and keep it current — the "operate" half of a BI analyst's role.</p>
+        <ul>
+          <li class="check">Publish from Desktop to the Service</li>
+          <li class="check">Workspaces and apps — how analysts organise shared content</li>
+          <li class="check">Schedule Refresh (and when a gateway is needed for local files)</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Publish your dashboard and schedule a daily refresh.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="ch15">
+        <summary><h2><span class="chapter-tag">Chapter 15</span><span>Interactivity &amp; Beginner Capstone</span></h2><span class="dur">⏱ 75 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Let users explore and build the monthly report end to end.</p>
+        <ul>
+          <li class="check">Slicers &amp; drill-downs</li>
+          <li class="check"><strong>Final Activity:</strong> Automated Monthly Report</li>
+        </ul>
+        <p class="deliverable"><strong>Deliverable:</strong> a published monthly report that refreshes on schedule.</p>
+        </div>
+      </details>
+      </div>
     </div>
-  </details>
+
+    <!-- ================= INTERMEDIATE ================= -->
+    <div class="level-panel" role="tabpanel" id="panel-intermediate" aria-labelledby="tab-intermediate" data-level-panel="intermediate" hidden>
+      <div class="level-head">
+        <div class="level-meta">
+          <span class="pill">Intermediate</span><span class="pill">8 chapters</span><span class="pill">~7.5 hours</span><span class="pill">Self-paced</span>
+        </div>
+        <div class="level-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-expand-all>Expand all</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-collapse-all>Collapse all</button>
+          <a class="btn btn-primary btn-sm" href="enrol.html?course=powerbi&amp;level=intermediate">Enrol in Intermediate <span class="arr">→</span></a>
+        </div>
+      </div>
+      <p class="prereq"><strong>Prerequisites:</strong> Completed the Beginner level (or equivalent: you can build a star schema and write <code>SUM</code>, <code>CALCULATE</code> and <code>DIVIDE</code> measures). Power BI Desktop installed. A free work/school account for publishing. <strong>Total learning time:</strong> about 7.5 hours (8 chapters, self-paced). <strong>Role fit:</strong> data analyst, BI analyst, reporting analyst, junior data engineer.</p>
+      <div class="chapter-list">
+
+      <details class="workshop-card chapter" id="int1">
+        <summary><h2><span class="chapter-tag">Chapter 1</span><span>Time Intelligence &amp; the Date Table</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Compare periods correctly using a proper calendar table — the foundation of every periodic report an analyst ships.</p>
+        <ul>
+          <li class="check">Mark a Date table and why <code>Mark as Date Table</code> matters</li>
+          <li class="check">Build a fiscal calendar and week numbering</li>
+          <li class="check"><code>TOTALYTD</code>, <code>DATESYTD</code>, <code>SAMEPERIODLASTYEAR</code>, <code>PARALLELPERIOD</code></li>
+          <li class="check">YoY %, MoM %, rolling 12-month averages</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Add a YoY Growth % and a 3-month moving average to the sales model.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> Time intelligence fails silently if the Date table isn’t marked or has gaps — always check the min/max dates.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int2">
+        <summary><h2><span class="chapter-tag">Chapter 2</span><span>Advanced Power Query for Analysts</span></h2><span class="dur">⏱ 50 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Handle the messy real-world files beginners can’t.</p>
+        <ul>
+          <li class="check">Custom functions (<code>(x) =&gt; …</code>) and invoking them across a folder</li>
+          <li class="check">Unpivot and pivot to reshape data</li>
+          <li class="check">Group by with aggregation modes (<code>All Rows</code>, <code>Table</code>)</li>
+          <li class="check">Query folding — what it is, how to check, when it breaks</li>
+          <li class="check">Error handling with <code>try … otherwise</code></li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Write a custom function that cleans headers and invoke it on 12 monthly files.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> Step order affects folding — move <code>Filter</code>/<code>Select</code> before non-foldable transforms.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int3">
+        <summary><h2><span class="chapter-tag">Chapter 3</span><span>Advanced DAX &amp; CALCULATE Patterns</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Control filter context deliberately — the skill that separates intermediate from beginner analysts.</p>
+        <ul>
+          <li class="check"><code>CALCULATE</code> modifiers: <code>KEEPFILTERS</code>, <code>REMOVEFILTERS</code>, <code>USERELATIONSHIP</code></li>
+          <li class="check"><code>FILTER</code> vs. filter arguments — performance trade-offs</li>
+          <li class="check">Variables (<code>VAR</code>) to avoid repeated evaluation</li>
+          <li class="check">Ratio measures that behave correctly at every grain</li>
+          <li class="check">Handling BLANK vs. zero explicitly</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Write <code>% of Total</code> that survives a slicer and returns blank on empty rows.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int4">
+        <summary><h2><span class="chapter-tag">Chapter 4</span><span>Iterators &amp; Table Functions</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Work row-by-row without writing calculated columns.</p>
+        <ul>
+          <li class="check"><code>SUMX</code>, <code>AVERAGEX</code>, <code>MAXX</code>, <code>RANKX</code></li>
+          <li class="check">Which rows does the iterator see? (Row context + filter context)</li>
+          <li class="check">Ranking with ties and <code>TOPN</code></li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Rank products by revenue per region with a dynamic Top 10.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int5">
+        <summary><h2><span class="chapter-tag">Chapter 5</span><span>Row-Level Security (RLS)</span></h2><span class="dur">⏱ 50 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Show each user only their data — a mandatory skill for analysts delivering reports to multiple teams or regions.</p>
+        <ul>
+          <li class="check">Static roles and dynamic RLS with <code>USERPRINCIPALNAME()</code></li>
+          <li class="check">A security mapping table</li>
+          <li class="check">Test with “View as Role” in Desktop</li>
+          <li class="check">RLS in the Service, members vs. admins, and validating access</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Create a Regional Manager role that restricts data to the signed-in user’s region.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> RLS doesn’t hide the model structure — use it with a proper security table, not hard-coded lists.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int6">
+        <summary><h2><span class="chapter-tag">Chapter 6</span><span>Performance &amp; Model Optimisation</span></h2><span class="dur">⏱ 50 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Make reports fast before users complain — a core expectation of any BI analyst.</p>
+        <ul>
+          <li class="check">Performance Analyzer: read DAX query, visual and refresh timings</li>
+          <li class="check">Reduce cardinality; remove unused columns/tables</li>
+          <li class="check">Aggregations and composite models (intro)</li>
+          <li class="check">Star schema vs. snowflake trade-offs</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Cut your Capstone report’s visual count and measure query time before/after.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int7">
+        <summary><h2><span class="chapter-tag">Chapter 7</span><span>Report UX &amp; Bookmarks</span></h2><span class="dur">⏱ 40 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Build reports that feel like apps.</p>
+        <ul>
+          <li class="check">Bookmarks and bookmark navigators for page-to-page navigation</li>
+          <li class="check">Buttons with actions (drill-through, back)</li>
+          <li class="check">Drill-through pages and tooltips</li>
+          <li class="check">Mobile layout basics</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Add a drill-through page from Region to Store.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int8">
+        <summary><h2><span class="chapter-tag">Chapter 8</span><span>Intermediate Capstone: Departmental Report</span></h2><span class="dur">⏱ 65 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Deliver a governed, fast, secure report — the shape of a real BI delivery.</p>
+        <ul>
+          <li class="check">Build a full model with a proper Date table and star schema</li>
+          <li class="check">Time-intelligence measures + RLS role per region</li>
+          <li class="check">Bookmark navigation and a drill-through page</li>
+          <li class="check">Publish to a workspace with scheduled refresh</li>
+        </ul>
+        <p class="deliverable"><strong>Deliverable:</strong> a published report with RLS, working refresh and a one-page README of the model.</p>
+        </div>
+      </details>
+      </div>
+    </div>
+
+    <!-- ================= ADVANCED ================= -->
+    <div class="level-panel" role="tabpanel" id="panel-advanced" aria-labelledby="tab-advanced" data-level-panel="advanced" hidden>
+      <div class="level-head">
+        <div class="level-meta">
+          <span class="pill">Advanced</span><span class="pill">8 chapters</span><span class="pill">~9.0 hours</span><span class="pill">Self-paced</span>
+        </div>
+        <div class="level-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-expand-all>Expand all</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-collapse-all>Collapse all</button>
+          <a class="btn btn-primary btn-sm" href="enrol.html?course=powerbi&amp;level=advanced">Enrol in Advanced <span class="arr">→</span></a>
+        </div>
+      </div>
+      <p class="prereq"><strong>Prerequisites:</strong> Completed Intermediate (or strong experience with DAX, RLS and performance tuning). Access to a Power BI Pro or Premium Per User licence for deployment topics. <strong>Total learning time:</strong> about 9.0 hours (8 chapters, self-paced). <strong>Role fit:</strong> senior data analyst, BI developer, analytics engineer, data platform lead.</p>
+      <div class="chapter-list">
+
+      <details class="workshop-card chapter" id="adv1">
+        <summary><h2><span class="chapter-tag">Chapter 1</span><span>Tabular Editor &amp; External Tools</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Edit the model at scale, not one measure at a time — routine work for a BI developer.</p>
+        <ul>
+          <li class="check">Install Tabular Editor 2 / 3 (Desktop)</li>
+          <li class="check">Best Practice Analyzer (BPA) rules</li>
+          <li class="check">Bulk measure editing, folders, descriptions</li>
+          <li class="check">Perspectives for hiding clutter from report authors</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Run BPA on your Intermediate capstone and fix every high-severity finding.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv2">
+        <summary><h2><span class="chapter-tag">Chapter 2</span><span>Calculation Groups &amp; Field Parameters</span></h2><span class="dur">⏱ 65 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Replace dozens of measures with one reusable pattern.</p>
+        <ul>
+          <li class="check">Create a Time Intelligence calculation group (YTD, YoY, MoM)</li>
+          <li class="check">Precedence and formatting via <code>SELECTEDMEASUREFORMATSTRING</code></li>
+          <li class="check">Field parameters for dynamic metric/axis switching</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> One calculation group that gives every base measure YTD / YoY / MoM automatically.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> Calculation groups require model changes — plan them before publishing, not after.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv3">
+        <summary><h2><span class="chapter-tag">Chapter 3</span><span>Advanced DAX Patterns</span></h2><span class="dur">⏱ 70 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Solve problems the textbook formulas don’t cover.</p>
+        <ul>
+          <li class="check">Disconnected slicers and “what-if” parameters</li>
+          <li class="check">Semi-additive measures (<code>LASTDATE</code>, <code>OPENINGBALANCE</code>)</li>
+          <li class="check">Virtual tables and <code>SUMMARIZE</code> / <code>ADDCOLUMNS</code> / <code>GENERATE</code></li>
+          <li class="check">Recursive-style patterns with <code>PATH</code> (org charts)</li>
+          <li class="check"><code>SELECTEDVALUE</code> for dynamic titles and KPI switches</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Build a what-if price-change simulation that recalculates a P&amp;L in real time.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv4">
+        <summary><h2><span class="chapter-tag">Chapter 4</span><span>Aggregations &amp; Composite Models</span></h2><span class="dur">⏱ 65 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Handle billions of rows without crying.</p>
+        <ul>
+          <li class="check">User-defined aggregations (import + DirectQuery)</li>
+          <li class="check">Composite models and many-to-many relationships</li>
+          <li class="check">Dual table design and why it matters</li>
+          <li class="check">Incremental refresh setup and failure handling</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Add a monthly aggregation table to your model and prove the query goes through it.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv5">
+        <summary><h2><span class="chapter-tag">Chapter 5</span><span>Deployment Pipelines &amp; DevOps</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Promote changes without breaking production.</p>
+        <ul>
+          <li class="check">Deployment pipelines: Dev → Test → Prod</li>
+          <li class="check">Parameterised connection strings and data sources</li>
+          <li class="check">Excluding data (small models) vs. separate data sources</li>
+          <li class="check">Git integration with the XMLA endpoint (Premium)</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Create a Dev/Test pipeline, deploy your report, and set separate source folders per stage.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv6">
+        <summary><h2><span class="chapter-tag">Chapter 6</span><span>Security &amp; Governance</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Protect data and prove compliance.</p>
+        <ul>
+          <li class="check">Sensitivity labels and row-level security at scale</li>
+          <li class="check">Workspace roles, app audiences, sharing rules</li>
+          <li class="check">Lineage view, endorsed content, data protection</li>
+          <li class="check">Audit logs and usage metrics</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Design an access matrix for one department and enforce it with roles + app audiences.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv7">
+        <summary><h2><span class="chapter-tag">Chapter 7</span><span>Embedded Analytics &amp; Automation</span></h2><span class="dur">⏱ 65 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Take your reports beyond the browser.</p>
+        <ul>
+          <li class="check">Power BI Embedded vs. Embedded in Microsoft 365</li>
+          <li class="check">App-owns-data vs. user-owns-data concepts</li>
+          <li class="check">Export/refresh automation via Power Automate</li>
+          <li class="check">Subscriptions and data-driven alerts</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Create a flow that emails a PDF export on a schedule when refresh completes.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv8">
+        <summary><h2><span class="chapter-tag">Chapter 8</span><span>Advanced Capstone: Enterprise Reporting Solution</span></h2><span class="dur">⏱ 80 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Ship a governed, scalable, secure enterprise report.</p>
+        <ul>
+          <li class="check">Composite model with aggregations and incremental refresh</li>
+          <li class="check">Calculation groups + field parameters</li>
+          <li class="check">RLS, deployment pipeline, sensitivity labels</li>
+          <li class="check">Monitoring, alerting and a written governance one-pager</li>
+        </ul>
+        <p class="deliverable"><strong>Deliverable:</strong> a deployed solution across Dev/Test/Prod with documentation, a security matrix and refresh monitoring.</p>
+        </div>
+      </details>
       </div>
     </div>
   </section>
@@ -348,14 +613,15 @@
     <h2>Who This Course Is For</h2>
     <p><strong>This course is for:</strong></p>
     <ul>
-      <li class="check">Analysts and executives who build the same report every month</li>
-      <li class="check">Excel users ready to move to automated dashboards</li>
-      <li class="check">Job seekers adding a high-demand BI skill</li>
+      <li class="check">Reporting analysts who build recurring reports in Excel</li>
+      <li class="check">Data analysts who need dashboards that update themselves</li>
+      <li class="check">Anyone moving from spreadsheets to a governed data model</li>
+      <li class="check">BI developers who want a disciplined, end-to-end delivery workflow</li>
     </ul>
     <p><strong>This course is not for:</strong></p>
     <ul>
-      <li class="check">Experienced Power BI developers</li>
-      <li class="check">Learners wanting advanced DAX, DirectQuery or enterprise governance</li>
+      <li class="check">Developers building custom BI applications from scratch</li>
+      <li class="check">Mac users — Power BI Desktop is Windows-only</li>
     </ul>
   </div>
 
@@ -369,10 +635,10 @@
   <div class="workshop-card list-single">
     <h2>Course Files &amp; Resources</h2>
     <ul>
-      <li class="check"><code>sales_2025.xlsx</code>, <code>region_mapping.csv</code> and monthly folder files</li>
-      <li class="check">Starter and finished <code>.pbix</code> files for every project chapter</li>
-      <li class="check">Date-table and common DAX measures cheat sheet (PDF)</li>
-      <li class="check">Dashboard layout and colour-palette template</li>
+      <li class="check">Sample Excel/CSV sales files, region mapping and date table</li>
+      <li class="check">Starter and finished <code>.pbix</code> files for each chapter</li>
+      <li class="check">DAX measure reference sheet (PDF)</li>
+      <li class="check">Capstone brief and assessment rubric</li>
     </ul>
     <p>Download links appear on each chapter once you enrol.</p>
   </div>
@@ -380,9 +646,9 @@
   <div class="workshop-card list-single">
     <h2>Frequently Asked Questions</h2>
     <div class="faq">
-      <details><summary>Do I need any experience?</summary><p>No. The course starts from zero and every chapter builds on the one before it.</p></details>
+      <details><summary>Do I need any experience?</summary><p>For Beginner: no. Intermediate expects the Beginner level or equivalent; Advanced expects Intermediate or strong hands-on experience.</p></details>
       <details><summary>Will I get a certificate?</summary><p>Yes — a certificate of completion after you finish the final project. <span class="todo">[Confirm how certificates are issued]</span></p></details>
-      <details><summary>Do I need a paid licence?</summary><p>Power BI Desktop is free. Publishing and scheduled refresh need a Power BI account; check your organisation’s licensing.</p></details>
+      <details><summary>Do I need a paid Power BI licence?</summary><p>Beginner and Intermediate work with Power BI Desktop (free) and a free account for basic publishing. Advanced deployment topics assume a Pro or Premium Per User licence.</p></details>
       <details><summary>How long do I have access?</summary><p><span class="todo">[State access period, e.g. lifetime or 12 months]</span></p></details>
       <details><summary>What if the course isn’t right for me?</summary><p><span class="todo">[State your refund policy, e.g. 7-day money-back]</span></p></details>
       <details><summary>How do I get help if I’m stuck?</summary><p><span class="todo">[State support channel and response time, e.g. email or WhatsApp group within 48 hours]</span></p></details>
@@ -391,13 +657,13 @@
 
   <div class="highlight cta-box" id="enrol">
     <h3>Ready to start?</h3>
-    <p>Beginner level · 15 chapters · ~9.0 hours · certificate of completion</p>
+    <p>Beginner · Intermediate · Advanced — self-paced, certificate of completion</p>
     <p><strong>Price:</strong> <span class="todo">[Add price, e.g. RM 199]</span> &nbsp; <strong>Launch offer:</strong> <span class="todo">[Optional early-bird price and end date]</span></p>
     <p><a class="btn btn-primary" href="enrol.html?course=powerbi&amp;level=beginner">Enrol now <span class="arr">→</span></a></p>
   </div>
 
   <p class="footer-quote">
-    The best reports aren’t built—they’re automated.
+    A report nobody has to rebuild is a report that actually gets used.
     <span class="author">— Danial Fahim</span>
   </p>
 

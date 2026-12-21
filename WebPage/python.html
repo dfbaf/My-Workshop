@@ -15,26 +15,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('hub-theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');var m=document.querySelector('meta[name="theme-color"]');if(m&&t==='light')m.content='#f4f6fc'})()</script>
-<style>
-.meta{display:flex;gap:.5rem;flex-wrap:wrap;margin:-.2rem 0 .9rem;font-size:.82rem}
-.meta span{padding:.12rem .65rem;border:1px solid currentColor;border-radius:99px;opacity:.7}
-.practice{margin-top:.9rem;padding:.7rem .95rem;border-left:3px solid currentColor;border-radius:6px;background:rgba(128,128,128,.12)}
-</style>
-<style>
-.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:0 0 1.5rem}
-.glance div{padding:.7rem .9rem;border:1px solid rgba(128,128,128,.35);border-radius:12px;background:rgba(128,128,128,.08)}
-.glance b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;opacity:.65;margin-bottom:.15rem}
-.quiz{margin-top:.8rem}.quiz summary,.faq summary{cursor:pointer;font-weight:600}
-.faq details{padding:.65rem 0;border-bottom:1px solid rgba(128,128,128,.3)}
-.faq details:last-child{border-bottom:0}.faq details p{margin:.5rem 0 0}
-.todo{background:rgba(255,200,0,.3);padding:0 .35em;border-radius:4px;font-size:.92em}
-.cta-box{text-align:center}.cta-box .btn{margin:.4rem 0}
-.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;margin:.5rem 0;padding-left:2.2rem;position:relative}
-.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:.8rem}
-</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Python for Data Analysis", "description": "Whatever the data, whatever the task—automate it effortlessly with Python.", "provider": {"@type": "Organization", "name": "The Hands-On Hub"}, "educationalLevel": "Beginner", "inLanguage": "en", "timeRequired": "PT6H30M", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT6H30M"}}</script>
 </head>
-<body class="theme-python ">
+<body class="theme-python">
 <div class="bg" aria-hidden="true">
   <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
   <div class="grid-lines"></div>
@@ -64,34 +47,37 @@
 <header class="hero">
   <div class="container">
     <div class="hero-orb"><img src="image/Python-logo-notext.svg" alt="Python logo" class="logo"></div>
-    <p class="eyebrow">Course · Beginner level available</p>
+    <p class="eyebrow">Course · Beginner · Intermediate · Advanced</p>
     <h1>Python for Data Analysis</h1>
     <p class="subtitle">Go from zero code to cleaning, analysing and exporting real data</p>
-    <div class="hero-chips">
-      <a class="chip" href="#ch1">Setup</a>
-      <a class="chip" href="#ch2">Basics</a>
-      <a class="chip" href="#ch3">Data Structures</a>
-      <a class="chip" href="#ch4">Control Flow</a>
-      <a class="chip" href="#ch5">Functions</a>
-      <a class="chip" href="#ch6">Pandas</a>
-      <a class="chip" href="#ch11">Capstone</a>
+    <div class="hero-chips" id="hero-chips">
+      <a class="chip" data-chip-level="beginner" href="#ch1">Setup</a>
+      <a class="chip" data-chip-level="beginner" href="#ch2">Basics</a>
+      <a class="chip" data-chip-level="beginner" href="#ch3">Data Structures</a>
+      <a class="chip" data-chip-level="beginner" href="#ch4">Control Flow</a>
+      <a class="chip" data-chip-level="beginner" href="#ch5">Functions</a>
+      <a class="chip" data-chip-level="beginner" href="#ch6">Pandas</a>
+      <a class="chip" data-chip-level="beginner" href="#ch11">Capstone</a>
+      <a class="chip" data-chip-level="intermediate" href="#int1" hidden>Venv</a>
+      <a class="chip" data-chip-level="intermediate" href="#int2" hidden>pathlib</a>
+      <a class="chip" data-chip-level="intermediate" href="#int3" hidden>Excel</a>
+      <a class="chip" data-chip-level="intermediate" href="#int4" hidden>APIs</a>
+      <a class="chip" data-chip-level="intermediate" href="#int5" hidden>Scraping</a>
+      <a class="chip" data-chip-level="intermediate" href="#int7" hidden>Testing</a>
+      <a class="chip" data-chip-level="intermediate" href="#int8" hidden>Capstone</a>
+      <a class="chip" data-chip-level="advanced" href="#adv1" hidden>OOP</a>
+      <a class="chip" data-chip-level="advanced" href="#adv2" hidden>Decorators</a>
+      <a class="chip" data-chip-level="advanced" href="#adv3" hidden>Concurrency</a>
+      <a class="chip" data-chip-level="advanced" href="#adv4" hidden>Packaging</a>
+      <a class="chip" data-chip-level="advanced" href="#adv5" hidden>Data Engineering</a>
+      <a class="chip" data-chip-level="advanced" href="#adv6" hidden>CI</a>
+      <a class="chip" data-chip-level="advanced" href="#adv8" hidden>Capstone</a>
     </div>
   </div>
 </header>
 
 <main id="main" class="container">
   <p class="tagline">Whatever the data, whatever the task—automate it effortlessly with Python.</p>
-
-  <div class="glance">
-    <div><b>Levels</b>Beginner · more soon</div>
-    <div><b>Beginner length</b>~6.5 hours</div>
-    <div><b>Beginner chapters</b>11</div>
-    <div><b>Format</b>Self-paced video + exercises</div>
-    <div><b>Includes</b>Files, quizzes, certificate</div>
-    <div><b>Last updated</b>December 2026</div>
-  </div>
-
-  <p class="back-link" style="text-align:center"><a class="btn btn-primary" href="enrol.html?course=python&amp;level=beginner">Enrol now <span class="arr">→</span></a></p>
 
   <div class="highlight">
     <h3>Why This Course Works</h3>
@@ -112,18 +98,18 @@
     </ul>
   </div>
 
-  
-
   <section class="level-section" id="levels" aria-labelledby="levels-title">
     <div class="section-head compact">
       <p class="kicker">Choose your level</p>
       <h2 class="section-title" id="levels-title">Pick the level that fits you</h2>
     </div>
     <div class="level-tabs" role="tablist" aria-label="Course levels">
-      <button type="button" role="tab" class="level-tab active" id="tab-beginner" aria-selected="true" aria-controls="panel-beginner" data-level="beginner"><span>Beginner</span><small>11 chapters · ~6.5 hrs</small></button>
-      <button type="button" role="tab" class="level-tab" aria-selected="false" disabled data-level="intermediate"><span>Intermediate</span><small>Coming soon</small></button>
-      <button type="button" role="tab" class="level-tab" aria-selected="false" disabled data-level="advanced"><span>Advanced</span><small>Coming soon</small></button>
+      <button type="button" role="tab" class="level-tab active" id="tab-beginner" aria-selected="true" aria-controls="panel-beginner" data-level="beginner" data-chapters="11" data-hours="6.5"><span>Beginner</span><small>11 chapters · ~6.5 hrs</small></button>
+      <button type="button" role="tab" class="level-tab" id="tab-intermediate" aria-selected="false" aria-controls="panel-intermediate" data-level="intermediate" data-chapters="8" data-hours="8.0"><span>Intermediate</span><small>8 chapters · ~8.0 hrs</small></button>
+      <button type="button" role="tab" class="level-tab" id="tab-advanced" aria-selected="false" aria-controls="panel-advanced" data-level="advanced" data-chapters="8" data-hours="10.0"><span>Advanced</span><small>8 chapters · ~10.0 hrs</small></button>
     </div>
+
+    <!-- ================= BEGINNER ================= -->
     <div class="level-panel" role="tabpanel" id="panel-beginner" aria-labelledby="tab-beginner" data-level-panel="beginner">
       <div class="level-head">
         <div class="level-meta">
@@ -152,7 +138,6 @@
     <p class="practice"><strong>Practice:</strong> Create a notebook called <code>my_first_notebook.ipynb</code> that prints your name and today’s goal.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch2">
     <summary><h2><span class="chapter-tag">Chapter 2</span><span>Variables &amp; Data Types</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -168,7 +153,6 @@
     <p class="practice"><strong>Practice:</strong> Ask for a price and quantity, then print the total using an f-string.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch3">
     <summary><h2><span class="chapter-tag">Chapter 3</span><span>Data Structures</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -182,7 +166,6 @@
     <p class="practice"><strong>Practice:</strong> Store five products and prices in a dictionary, then print the most expensive one.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch4">
     <summary><h2><span class="chapter-tag">Chapter 4</span><span>Control Flow</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -196,7 +179,6 @@
     <p class="practice"><strong>Practice:</strong> Print all even numbers from 1 to 20, then label each number “even” or “odd”.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch5">
     <summary><h2><span class="chapter-tag">Chapter 5</span><span>Functions</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -211,7 +193,6 @@
     <p class="practice"><strong>Practice:</strong> Turn your Chapter 4 even/odd code into a function that accepts any range.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch6">
     <summary><h2><span class="chapter-tag">Chapter 6</span><span>Pandas: Loading &amp; Inspecting</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -226,7 +207,6 @@
     <p class="practice"><strong>Practice:</strong> Load <code>performance.csv</code> and report its row count, column names and missing values.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch7">
     <summary><h2><span class="chapter-tag">Chapter 7</span><span>Cleaning Data</span></h2><span class="dur">⏱ 40 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -241,7 +221,6 @@
     <p class="practice"><strong>Practice:</strong> Clean <code>employees.csv</code> so names are title-case, dates are real dates and duplicates are gone.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch8">
     <summary><h2><span class="chapter-tag">Chapter 8</span><span>Filtering &amp; Querying</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -256,7 +235,6 @@
     <p class="practice"><strong>Practice:</strong> Find all employees in two chosen departments earning above the median salary.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch9">
     <summary><h2><span class="chapter-tag">Chapter 9</span><span>Grouping, Summarising &amp; Quick Charts</span></h2><span class="dur">⏱ 40 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -271,7 +249,6 @@
     <p class="practice"><strong>Practice:</strong> Chart average salary by department and add a title and axis labels.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch10">
     <summary><h2><span class="chapter-tag">Chapter 10</span><span>Merging Datasets</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -285,7 +262,6 @@
     <p class="practice"><strong>Practice:</strong> Left-merge performance onto employees and count employees with no rating.</p>
     </div>
   </details>
-
   <details class="workshop-card chapter" id="ch11">
     <summary><h2><span class="chapter-tag">Chapter 11</span><span>Capstone: End-to-End Cleaning &amp; Analysis</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="chapter-body">
@@ -304,6 +280,275 @@
   </details>
       </div>
     </div>
+
+    <!-- ================= INTERMEDIATE ================= -->
+    <div class="level-panel" role="tabpanel" id="panel-intermediate" aria-labelledby="tab-intermediate" data-level-panel="intermediate" hidden>
+      <div class="level-head">
+        <div class="level-meta">
+          <span class="pill">Intermediate</span><span class="pill">8 chapters</span><span class="pill">~8.0 hours</span><span class="pill">Self-paced</span>
+        </div>
+        <div class="level-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-expand-all>Expand all</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-collapse-all>Collapse all</button>
+          <a class="btn btn-primary btn-sm" href="enrol.html?course=python&amp;level=intermediate">Enrol in Intermediate <span class="arr">→</span></a>
+        </div>
+      </div>
+      <p class="prereq"><strong>Prerequisites:</strong> Completed Python Beginner (or equivalent: variables, loops, functions, lists/dicts, reading/writing files, installing packages with <code>pip</code>). Python 3.11+ installed. <strong>Total learning time:</strong> about 8.0 hours (8 chapters, self-paced).</p>
+      <div class="chapter-list">
+
+  <details class="workshop-card chapter" id="int1">
+    <summary><h2><span class="chapter-tag">Chapter 1</span><span>Virtual Environments &amp; Project Structure</span></h2><span class="dur">⏱ 40 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Work like a professional on every project.</p>
+    <ul>
+      <li class="check"><code>venv</code>, <code>pip freeze</code>, <code>requirements.txt</code></li>
+      <li class="check">Project layout: <code>src/</code>, <code>tests/</code>, <code>data/</code>, <code>README.md</code></li>
+      <li class="check">Formatting and linting: black, ruff/flake8</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Convert a Beginner script into a clean project with a virtual environment.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int2">
+    <summary><h2><span class="chapter-tag">Chapter 2</span><span>File &amp; OS Automation with pathlib</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Automate the boring file work.</p>
+    <ul>
+      <li class="check"><code>pathlib.Path</code>: glob, rename, move, mkdir</li>
+      <li class="check">Reading/writing CSV with the <code>csv</code> module and JSON</li>
+      <li class="check">Bulk rename by pattern and date stamp</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Rename every PDF in a folder to <code>YYYY-MM-DD_name.pdf</code> based on file metadata.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int3">
+    <summary><h2><span class="chapter-tag">Chapter 3</span><span>Excel with pandas &amp; openpyxl</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Replace manual Excel work with 10 lines of code.</p>
+    <ul>
+      <li class="check">Read/write Excel and CSV with pandas</li>
+      <li class="check">Filter, sort, groupby and pivot tables</li>
+      <li class="check">Combine sheets and workbooks; merge like VLOOKUP</li>
+      <li class="check">Write formatted output with openpyxl (dates, column widths, formulas)</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Combine 12 monthly sheets into one master file with a summary pivot.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int4">
+    <summary><h2><span class="chapter-tag">Chapter 4</span><span>Web Requests &amp; APIs</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Pull data from the internet safely.</p>
+    <ul>
+      <li class="check"><code>requests</code>: GET/POST, headers, query params</li>
+      <li class="check">JSON to dict; handle errors and timeouts</li>
+      <li class="check">API keys in environment variables</li>
+      <li class="check">Save responses to JSON/CSV/Excel</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Fetch a public API, flatten nested JSON, write to Excel.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int5">
+    <summary><h2><span class="chapter-tag">Chapter 5</span><span>Web Scraping with BeautifulSoup</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Extract tables and lists from websites.</p>
+    <ul>
+      <li class="check">Parse HTML with BeautifulSoup</li>
+      <li class="check">Selectors: find, find_all, CSS <code>select</code></li>
+      <li class="check">Pagination and polite crawling (delays, robots.txt)</li>
+      <li class="check">Respect terms of service; never bypass logins you don’t own</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Scrape a public table and export it to CSV.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int6">
+    <summary><h2><span class="chapter-tag">Chapter 6</span><span>Working with Databases (SQLite)</span></h2><span class="dur">⏱ 50 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Store and query data properly.</p>
+    <ul>
+      <li class="check">Connect with <code>sqlite3</code>, create tables</li>
+      <li class="check">CRUD: insert, select, update, delete with parameters (no SQL injection)</li>
+      <li class="check">Read query results into pandas</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Load a CSV into SQLite and answer 3 questions with SQL.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int7">
+    <summary><h2><span class="chapter-tag">Chapter 7</span><span>Exceptions, Logging &amp; Testing</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Write scripts you can trust.</p>
+    <ul>
+      <li class="check"><code>try/except/else/finally</code> and custom exceptions</li>
+      <li class="check"><code>logging</code> to file with levels</li>
+      <li class="check">pytest basics: arrange–act–assert, parametrize</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Add logging and 3 pytest tests to your Excel-combine script.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="int8">
+    <summary><h2><span class="chapter-tag">Chapter 8</span><span>Intermediate Capstone: Report Automation</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Build a one-command report pipeline.</p>
+    <ul>
+      <li class="check">Read folder of files → clean with pandas → write Excel + log</li>
+      <li class="check">Error handling and tests</li>
+      <li class="check">Run via a single <code>python main.py</code></li>
+    </ul>
+    <p class="deliverable"><strong>Deliverable:</strong> a tested, logged, documented script that produces a finished Excel report from a folder of raw files.</p>
+    </div>
+  </details>
+      </div>
+    </div>
+
+    <!-- ================= ADVANCED ================= -->
+    <div class="level-panel" role="tabpanel" id="panel-advanced" aria-labelledby="tab-advanced" data-level-panel="advanced" hidden>
+      <div class="level-head">
+        <div class="level-meta">
+          <span class="pill">Advanced</span><span class="pill">8 chapters</span><span class="pill">~10.0 hours</span><span class="pill">Self-paced</span>
+        </div>
+        <div class="level-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-expand-all>Expand all</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-collapse-all>Collapse all</button>
+          <a class="btn btn-primary btn-sm" href="enrol.html?course=python&amp;level=advanced">Enrol in Advanced <span class="arr">→</span></a>
+        </div>
+      </div>
+      <p class="prereq"><strong>Prerequisites:</strong> Completed Intermediate (or strong Python: classes, modules, pandas, requests, pytest). Python 3.11+ installed. <strong>Total learning time:</strong> about 10.0 hours (8 chapters, self-paced).</p>
+      <div class="chapter-list">
+
+  <details class="workshop-card chapter" id="adv1">
+    <summary><h2><span class="chapter-tag">Chapter 1</span><span>OOP, Dataclasses &amp; Type Hints</span></h2><span class="dur">⏱ 70 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Structure larger programs cleanly.</p>
+    <ul>
+      <li class="check">Classes, inheritance, composition, <code>__init__</code>, <code>__repr__</code></li>
+      <li class="check">Dataclasses and <code>frozen=True</code></li>
+      <li class="check">Type hints with <code>list[str]</code>, <code>Optional</code>, <code>Protocol</code></li>
+      <li class="check">mypy / pyright basics</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Refactor the Intermediate capstone into classes with type hints and pass mypy.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv2">
+    <summary><h2><span class="chapter-tag">Chapter 2</span><span>Decorators, Generators &amp; Context Managers</span></h2><span class="dur">⏱ 65 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Use Python’s advanced features idiomatically.</p>
+    <ul>
+      <li class="check">Closures and decorators with <code>functools.wraps</code></li>
+      <li class="check">Generators and <code>yield</code>; lazy pipelines</li>
+      <li class="check">Context managers with <code>contextlib.contextmanager</code></li>
+      <li class="check"><code>itertools</code> and <code>collections</code> helpers</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Write a <code>@timer</code> decorator and a generator that streams large CSVs row by row.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv3">
+    <summary><h2><span class="chapter-tag">Chapter 3</span><span>Concurrency: Threads, Processes &amp; Async</span></h2><span class="dur">⏱ 75 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Make slow work faster without chaos.</p>
+    <ul>
+      <li class="check">When to use threads vs. processes vs. asyncio</li>
+      <li class="check"><code>concurrent.futures</code>: ThreadPoolExecutor, ProcessPoolExecutor</li>
+      <li class="check"><code>asyncio</code> + <code>aiohttp</code> for I/O-bound APIs</li>
+      <li class="check">Rate limits, retries and backoff</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Fetch 50 API pages concurrently and write results to Excel.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv4">
+    <summary><h2><span class="chapter-tag">Chapter 4</span><span>Building CLI Tools &amp; Packaging</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Ship tools your colleagues can run.</p>
+    <ul>
+      <li class="check"><code>argparse</code> / <code>typer</code> for CLI arguments</li>
+      <li class="check"><code>pyproject.toml</code> and installable packages</li>
+      <li class="check">Console entry points and distribution via pip</li>
+      <li class="check">PyInstaller (optional) for a standalone <code>.exe</code></li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Package your report tool as a CLI with subcommands <code>clean</code>, <code>report</code>, <code>email</code>.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv5">
+    <summary><h2><span class="chapter-tag">Chapter 5</span><span>Data Engineering with APIs &amp; Cloud Storage</span></h2><span class="dur">⏱ 70 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Move data between systems reliably.</p>
+    <ul>
+      <li class="check">Incremental extracts: watermark tables and “since” parameters</li>
+      <li class="check">Idempotent loads (upsert logic)</li>
+      <li class="check">Cloud storage basics: S3-compatible / Azure Blob / Google Drive API</li>
+      <li class="check">Scheduling with Task Scheduler / cron</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Build an incremental extract that only pulls new rows since the last run.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv6">
+    <summary><h2><span class="chapter-tag">Chapter 6</span><span>Testing, CI &amp; Code Quality</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Catch bugs before your users do.</p>
+    <ul>
+      <li class="check">pytest fixtures, mocking with <code>unittest.mock</code></li>
+      <li class="check">Coverage reports and meaningful tests</li>
+      <li class="check">GitHub Actions: lint + test on push</li>
+      <li class="check">Pre-commit hooks (black, ruff, mypy)</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Add a GitHub Actions workflow that runs pytest and ruff on every push.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv7">
+    <summary><h2><span class="chapter-tag">Chapter 7</span><span>Security &amp; Secrets for Automation</span></h2><span class="dur">⏱ 50 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Never leak credentials.</p>
+    <ul>
+      <li class="check">Environment variables and <code>.env</code> with python-dotenv</li>
+      <li class="check">OS keychains / secret managers basics</li>
+      <li class="check">Safe logging: redact tokens and passwords</li>
+      <li class="check">Least-privilege API scopes</li>
+    </ul>
+    <p class="practice"><strong>Practice:</strong> Move every hard-coded key in your project into environment variables and add a redaction filter.</p>
+    </div>
+  </details>
+
+  <details class="workshop-card chapter" id="adv8">
+    <summary><h2><span class="chapter-tag">Chapter 8</span><span>Advanced Capstone: Production Data Pipeline</span></h2><span class="dur">⏱ 80 min</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+    <div class="meta"><span>Video + hands-on exercise</span></div>
+    <p><strong>Goal:</strong> Deliver a pipeline that runs unattended.</p>
+    <ul>
+      <li class="check">Scheduled incremental API extract → SQLite/parquet → Excel/PDF report</li>
+      <li class="check">Concurrency, retries, logging, tests and CI</li>
+      <li class="check">CLI + <code>requirements.txt</code> + README + runbook</li>
+      <li class="check">Alert email on failure</li>
+    </ul>
+    <p class="deliverable"><strong>Deliverable:</strong> a packaged, tested, scheduled pipeline with logs, alerts and documentation.</p>
+    </div>
+  </details>
+      </div>
+    </div>
   </section>
 
   <div class="workshop-card list-single">
@@ -316,7 +561,7 @@
     </ul>
     <p><strong>This course is not for:</strong></p>
     <ul>
-      <li class="check">Experienced Python users — this is a true beginner course</li>
+      <li class="check">Experienced Python users — start at Intermediate or Advanced</li>
       <li class="check">Learners looking for machine learning or web development</li>
     </ul>
   </div>
@@ -342,7 +587,7 @@
   <div class="workshop-card list-single">
     <h2>Frequently Asked Questions</h2>
     <div class="faq">
-      <details><summary>Do I need any experience?</summary><p>No. The course starts from zero and every chapter builds on the one before it.</p></details>
+      <details><summary>Do I need any experience?</summary><p>Beginner starts from zero. Intermediate expects the Beginner level or equivalent; Advanced expects Intermediate or strong hands-on experience.</p></details>
       <details><summary>Will I get a certificate?</summary><p>Yes — a certificate of completion after you finish the final project. <span class="todo">[Confirm how certificates are issued]</span></p></details>
       <details><summary>Python or Anaconda — which should I install?</summary><p>Either works. Anaconda is easiest because Jupyter is included; Chapter 1 walks through both.</p></details>
       <details><summary>How long do I have access?</summary><p><span class="todo">[State access period, e.g. lifetime or 12 months]</span></p></details>
@@ -353,7 +598,7 @@
 
   <div class="highlight cta-box" id="enrol">
     <h3>Ready to start?</h3>
-    <p>Beginner level · 11 chapters · ~6.5 hours · certificate of completion</p>
+    <p>Beginner · Intermediate · Advanced — self-paced, certificate of completion</p>
     <p><strong>Price:</strong> <span class="todo">[Add price, e.g. RM 199]</span> &nbsp; <strong>Launch offer:</strong> <span class="todo">[Optional early-bird price and end date]</span></p>
     <p><a class="btn btn-primary" href="enrol.html?course=python&amp;level=beginner">Enrol now <span class="arr">→</span></a></p>
   </div>
