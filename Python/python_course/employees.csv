@@ -1,0 +1,63 @@
+employee_id,name,department,job_title,salary,hire_date,years_experience,city
+E001,  wei jie yusof  ,Engineering,Software Engineer,91300.0,2024-10-18,14,Shah Alam
+E002,Ethan Singh,ENGINEERING,Data Engineer,93400.0,2015-10-03,4,Penang
+E003,  wei jie chen  ,Sales,Account Manager,82500.0,not available,9,Penang
+E004,Jason Pillai,Human Resources,HR Executive,87400.0,2020-02-18,18,Penang
+E005,Kevin Chen,Finance,Financial Analyst,55200.0,2020-06-15,14,Kuala Lumpur
+E006,Lakshmi Singh,SALES,Account Manager,71200.0,2024-08-13,17,Penang
+E007,Amir Singh, Engineering ,Software Engineer,91400.0,2017-01-23,17,Kuala Lumpur
+E008,  irfan karim  ,Operations,Operations Officer,67600.0,2018-02-21,15,Johor Bahru
+E009,ethan abdullah, Engineering ,Data Engineer,102300.0,2023-11-17,16,Johor Bahru
+E010,Amir Wong,Marketing,Content Lead,42600.0,2015-03-21,20,Johor Bahru
+E011,ZAINAB SINGH,Marketing,Marketing Executive,59000.0,2022-08-17,16,Johor Bahru
+E012,Ethan Tan,Marketing,Content Lead,72000.0,2016-08-23,17,Penang
+E013,Chloe Ismail,Operations,Logistics Coordinator,40200.0,2025-05-16,12,Kuala Lumpur
+E014,MEI LING KARIM,Finance,Financial Analyst,53800.0,2016-01-15,19,Shah Alam
+E015,  nurul wong  ,Finance,Accountant,57900.0,2023-05-22,12,Petaling Jaya
+E016,Aisha Yusof,Human Resources,Recruiter,85200.0,2017-09-08,16,Shah Alam
+E017,priya lee,Sales,Account Manager,81800.0,not available,unknown,Penang
+E018,zainab karim,OPERATIONS,Operations Officer,70100.0,2018-07-01,4,Johor Bahru
+E019,Nurul Tan,Marketing,Content Lead,92400.0,2015-01-17,16,Penang
+E020,FARAH LIM,Operations,Logistics Coordinator,73500.0,2024-03-05,19,Shah Alam
+E021,Irfan Yusof,Operations,Operations Officer,,2016-09-13,2,
+E022,hafiz tan,Human Resources,HR Executive,69600.0,2025-04-16,1,Petaling Jaya
+E023,Zainab Wong,Engineering,Software Engineer,,2025-03-13,9,Johor Bahru
+E024,Ethan Karim,Sales,Account Manager,58000.0,2017-06-06,9,Johor Bahru
+E025,Ravi Karim,Marketing,Content Lead,53600.0,2020-09-16,15,Kuala Lumpur
+E026,Zainab Abdullah,Sales,Sales Executive,53200.0,2015-02-15,11,Johor Bahru
+E027,  ethan ismail  ,sales,Account Manager,93500.0,2017-06-18,19,Shah Alam
+E028,Mei Ling Lim,Engineering,Data Engineer,134800.0,2024-12-07,19,Penang
+E029,Hui Min Abdullah,Human Resources,HR Executive,46600.0,2019-02-14,6,Kuala Lumpur
+E030,Daniel Ong,Human Resources,HR Executive,82300.0,2025-02-17,11,Penang
+E031,hui min hassan,Marketing,Content Lead,,2019-05-03,1,Johor Bahru
+E032,Siti Karim,Sales,Sales Executive,44300.0,2018-01-10,unknown,Kuala Lumpur
+E033,Ethan Ong,Marketing,Content Lead,81800.0,2025-11-23,20,Kuala Lumpur
+E034,Lakshmi Yusof, Engineering ,Software Engineer,122600.0,2021-11-04,12,Shah Alam
+E035,Siti Pillai,Marketing,Content Lead,45800.0,2021-01-10,11,Penang
+E036,  wei jie lee  ,OPERATIONS,Logistics Coordinator,74400.0,2015-09-11,7,Shah Alam
+E037,Daniel Lim,finance,Accountant,67500.0,2015-03-17,12,Shah Alam
+E038,kevin rahman,operations,Operations Officer,59300.0,2021-07-13,8,Johor Bahru
+E039,ARJUN NAIR,Finance,Accountant,,2019-03-08,1,Kuala Lumpur
+E040,siti singh,Operations,Logistics Coordinator,56600.0,2017-11-19,3,Petaling Jaya
+E041,farah yusof,Sales,Sales Executive,79100.0,2018-08-02,8,Shah Alam
+E042,priya pillai,Human Resources,Recruiter,55200.0,2023-05-11,7,Penang
+E043,Jason Chen,Human Resources,Recruiter,76000.0,2022-11-19,10,Petaling Jaya
+E044,HAFIZ KARIM, Finance ,Financial Analyst,52700.0,2020-09-23,14,Kuala Lumpur
+E045,  hafiz hassan  ,Marketing,Content Lead,77800.0,2019-03-23,4,Kuala Lumpur
+E046,ETHAN WONG, Human Resources ,Recruiter,77500.0,2015-07-13,18,Shah Alam
+E047,Hafiz Lim,Sales,Sales Executive,86000.0,2021-06-18,9,Penang
+E048,Daniel Wong,Finance,Financial Analyst,90700.0,2023-05-12,5,Johor Bahru
+E049,  mei ling rahman  ,Engineering,Data Engineer,117400.0,2020-09-06,17,Kuala Lumpur
+E050,hafiz yusof,Engineering,Software Engineer,83500.0,2015-02-17,1,Penang
+E051,Nurul Ong,Marketing,Marketing Executive,76900.0,2017-10-20,8,Petaling Jaya
+E052,Ravi Lim,Human Resources,HR Executive,65000.0,2019-10-10,4,Penang
+E053,Ravi Singh,Sales,Sales Executive,92300.0,2020-11-27,15,Shah Alam
+E054,Jason Hassan,Sales,Sales Executive,91000.0,2022-05-09,8,
+E055,farah karim,Engineering,Data Engineer,104300.0,2025-08-13,11,Petaling Jaya
+E056,Mei Ling Chen,Finance,Financial Analyst,97900.0,2021-10-13,7,Petaling Jaya
+E057,Chloe Nair,Operations,Logistics Coordinator,57600.0,2016-06-09,unknown,Penang
+E058,Priya Abdullah,Finance,Financial Analyst,70800.0,2023-02-09,10,Shah Alam
+E059,Chloe Pillai,Operations,Operations Officer,72000.0,2020-11-14,11,Kuala Lumpur
+E060,ravi wong,Operations,Logistics Coordinator,78500.0,2020-01-13,6,Kuala Lumpur
+E004,Jason Pillai,Human Resources,HR Executive,87400.0,2020-02-18,18,Penang
+E018,zainab karim,OPERATIONS,Operations Officer,70100.0,2018-07-01,4,Johor Bahru
