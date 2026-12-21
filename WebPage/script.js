@@ -73,7 +73,7 @@
     });
     document.addEventListener('click', e => { if (!toggle.contains(e.target) && !navList.contains(e.target)) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-    window.addEventListener('resize', () => { if (window.innerWidth > 980) close(); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 1100) close(); });
   }
 
   /* ---------- Scroll progress bar ---------- */

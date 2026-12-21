@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SQL for Data Analysis | The Hands-On Hub</title>
+  <meta name="description" content="Learn SQL the way analysts use it: filter, join, aggregate and analyse real business data — beginner to advanced, with interview-ready patterns.">
+  <meta name="theme-color" content="#06070d">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="SQL for Data Analysis">
+  <meta property="og:description" content="Learn SQL the way analysts use it: filter, join, aggregate and analyse real business data — beginner to advanced, with interview-ready patterns.">
+  <link rel="icon" href="image/sql-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('hub-theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');var m=document.querySelector('meta[name="theme-color"]');if(m&&t==='light')m.content='#f4f6fc'})()</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "SQL for Data Analysis", "description": "Learn SQL the way analysts use it: filter, join, aggregate and analyse real business data — beginner to advanced, with interview-ready patterns.", "provider": {"@type": "Organization", "name": "The Hands-On Hub"}, "educationalLevel": "Beginner", "inLanguage": "en", "timeRequired": "PT6H15M", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT6H15M"}}</script>
+</head>
+<body class="theme-sql">
+<div class="bg" aria-hidden="true">
+  <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+  <div class="grid-lines"></div>
+  <canvas id="fx"></canvas>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><img src="image/rocket_1f680.png" alt="" width="26" height="26"><span>Hands-On Hub</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a class="btn btn-primary nav-cta" href="enrol.html">Enrol</a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-list"><span></span><span></span><span></span></button>
+    <ul class="nav-list" id="nav-list">
+      <li><a href="about-us.html" class="nav-about"><img src="image/about-us.svg" alt="" width="18" height="18"> About Us</a></li>
+      <li><a href="sql.html" class="nav-sql active" aria-current="page"><img src="image/sql-icon.svg" alt="" width="18" height="18"> SQL</a></li>
+      <li><a href="python.html" class="nav-python"><img src="image/Python-logo-notext.svg" alt="" width="18" height="18"> Python</a></li>
+      <li><a href="powerquery.html" class="nav-powerquery"><img src="image/Microsoft_Office_Excel_Logo.svg" alt="" width="18" height="18"> Power Query</a></li>
+      <li><a href="powerbi.html" class="nav-powerbi"><img src="image/power-bi-icon.svg" alt="" width="18" height="18"> Power BI</a></li>
+      <li><a href="powerautomate.html" class="nav-automate"><img src="image/PowerAutomate_scalable.svg" alt="" width="18" height="18"> Power Automate</a></li>
+      <li><a href="recruitment.html" class="nav-recruitment"><img src="image/LinkedIn_icon.svg.png" alt="" width="18" height="18"> Career Support</a></li>
+    </ul>
+  </div>
+</nav>
+<header class="hero">
+  <div class="container">
+    <div class="hero-orb"><img src="image/sql-icon.svg" alt="SQL logo" class="logo"></div>
+    <p class="eyebrow">Course · Beginner · Intermediate · Advanced</p>
+    <h1>SQL for Data Analysis</h1>
+    <p class="subtitle">The skill every data role asks for — from your first SELECT to window functions and a mini data warehouse</p>
+    <div class="hero-chips" id="hero-chips">
+      <a class="chip" data-chip-level="beginner" href="#ch1">Setup</a>
+      <a class="chip" data-chip-level="beginner" href="#ch3">WHERE</a>
+      <a class="chip" data-chip-level="beginner" href="#ch5">GROUP BY</a>
+      <a class="chip" data-chip-level="beginner" href="#ch6">Joins</a>
+      <a class="chip" data-chip-level="beginner" href="#ch8">CTEs</a>
+      <a class="chip" data-chip-level="beginner" href="#ch10">Capstone</a>
+      <a class="chip" data-chip-level="intermediate" href="#int1" hidden>Window Functions</a>
+      <a class="chip" data-chip-level="intermediate" href="#int2" hidden>Running Totals</a>
+      <a class="chip" data-chip-level="intermediate" href="#int3" hidden>Recursive CTEs</a>
+      <a class="chip" data-chip-level="intermediate" href="#int4" hidden>Time Series</a>
+      <a class="chip" data-chip-level="intermediate" href="#int7" hidden>Performance</a>
+      <a class="chip" data-chip-level="intermediate" href="#int8" hidden>Capstone</a>
+      <a class="chip" data-chip-level="advanced" href="#adv1" hidden>Star Schema</a>
+      <a class="chip" data-chip-level="advanced" href="#adv2" hidden>ELT</a>
+      <a class="chip" data-chip-level="advanced" href="#adv4" hidden>Advanced SQL</a>
+      <a class="chip" data-chip-level="advanced" href="#adv5" hidden>Tuning</a>
+      <a class="chip" data-chip-level="advanced" href="#adv6" hidden>Data Quality</a>
+      <a class="chip" data-chip-level="advanced" href="#adv8" hidden>Capstone</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container">
+  <p class="tagline">SQL is the most-requested skill in data job ads. Learn to ask better questions of real business data — and write queries you can defend in an interview.</p>
+
+  <div class="highlight">
+    <h3>Why This Course Works</h3>
+    <ul>
+      <li><strong>Interview-ready:</strong> joins, aggregation, window functions, CTEs and performance — the topics that SQL tests actually cover</li>
+      <li><strong>One realistic database:</strong> a retail business (customers, orders, products) used in every chapter, so you learn to think in business questions</li>
+      <li><strong>Free tools only:</strong> start with SQLite; every lesson notes what changes in MySQL, PostgreSQL and SQL Server</li>
+      <li><strong>Check your numbers:</strong> row counts and reconciliation habits are taught from chapter one, not as an afterthought</li>
+    </ul>
+  </div>
+
+  <div class="highlight">
+    <h3>What You’ll Walk Away With</h3>
+    <ul>
+      <li>Write confident queries: filter, join, aggregate and combine tables</li>
+      <li>Use window functions and CTEs to solve analyst interview problems</li>
+      <li>A portfolio project: a documented analysis, then a small tested data warehouse</li>
+    </ul>
+  </div>
+
+  <section class="level-section" id="levels" aria-labelledby="levels-title">
+    <div class="section-head compact">
+      <p class="kicker">Choose your level</p>
+      <h2 class="section-title" id="levels-title">Pick the level that fits you</h2>
+    </div>
+    <div class="level-tabs" role="tablist" aria-label="Course levels">
+      <button type="button" role="tab" class="level-tab active" id="tab-beginner" aria-selected="true" aria-controls="panel-beginner" data-level="beginner" data-chapters="10" data-hours="6.2"><span>Beginner</span><small>10 chapters · ~6.2 hrs</small></button>
+      <button type="button" role="tab" class="level-tab" id="tab-intermediate" aria-selected="false" aria-controls="panel-intermediate" data-level="intermediate" data-chapters="8" data-hours="7.4"><span>Intermediate</span><small>8 chapters · ~7.4 hrs</small></button>
+      <button type="button" role="tab" class="level-tab" id="tab-advanced" aria-selected="false" aria-controls="panel-advanced" data-level="advanced" data-chapters="8" data-hours="8.7"><span>Advanced</span><small>8 chapters · ~8.7 hrs</small></button>
+    </div>
+
+    <div class="level-panel" role="tabpanel" id="panel-beginner" aria-labelledby="tab-beginner" data-level-panel="beginner">
+      <div class="level-head">
+        <div class="level-meta">
+          <span class="pill">Beginner</span><span class="pill">10 chapters</span><span class="pill">~6.2 hours</span><span class="pill">Self-paced</span>
+        </div>
+        <div class="level-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-expand-all>Expand all</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-collapse-all>Collapse all</button>
+          <a class="btn btn-primary btn-sm" href="enrol.html?course=sql&amp;level=beginner">Enrol in Beginner <span class="arr">→</span></a>
+        </div>
+      </div>
+      <p class="prereq"><strong>Prerequisites:</strong> A Windows or Mac PC. DB Browser for SQLite (free) installed; the practice database <code>retail.db</code> is provided. No coding experience needed. Skills transfer to MySQL, PostgreSQL and SQL Server — dialect differences are flagged in the lessons. <strong>Total learning time:</strong> about 6.2 hours (10 chapters, self-paced). <strong>Role fit:</strong> entry-level data analyst, reporting analyst, MIS executive, data-ops assistant.</p>
+      <div class="chapter-list">
+
+      <details class="workshop-card chapter" id="ch1">
+        <summary><h2><span class="chapter-tag">Chapter 1</span><span>Databases, Tables & Setup</span></h2><span class="dur">⏱ 20 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Understand how data is stored and run your first query.</p>
+        <ul>
+          <li class="check">Install DB Browser for SQLite (free) and open the practice database <code>retail.db</code></li>
+          <li class="check">Tables, rows, columns, primary keys and foreign keys</li>
+          <li class="check">Read the data dictionary and the ER diagram</li>
+          <li class="check">Run your first <code>SELECT</code> and read the result grid</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> List every table in <code>retail.db</code> and describe each in one sentence.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="ch2">
+        <summary><h2><span class="chapter-tag">Chapter 2</span><span>SELECT Basics</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Pull exactly the columns you need, in the order you need them.</p>
+        <ul>
+          <li class="check"><code>SELECT</code> specific columns vs. <code>*</code></li>
+          <li class="check">Aliases with <code>AS</code> and readable formatting</li>
+          <li class="check"><code>DISTINCT</code> to remove repeats</li>
+          <li class="check"><code>ORDER BY</code> and <code>LIMIT</code></li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Show the 10 most expensive products with their category and price.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="ch3">
+        <summary><h2><span class="chapter-tag">Chapter 3</span><span>Filtering with WHERE</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Ask precise questions of a table — the heart of every analyst query.</p>
+        <ul>
+          <li class="check">Comparisons, <code>AND</code> / <code>OR</code> / <code>NOT</code> and parentheses</li>
+          <li class="check"><code>IN</code> and <code>BETWEEN</code></li>
+          <li class="check"><code>LIKE</code> patterns (<code>%</code> and <code>_</code>)</li>
+          <li class="check">Missing values with <code>IS NULL</code> / <code>IS NOT NULL</code></li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Find all orders from Q1 2025 over RM 500 whose status is not 'Cancelled'.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> <code>= NULL</code> never matches anything — always use <code>IS NULL</code>.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="ch4">
+        <summary><h2><span class="chapter-tag">Chapter 4</span><span>Expressions, Functions & CASE</span></h2><span class="dur">⏱ 40 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Create new columns on the fly — cleaning and bucketing inside the query.</p>
+        <ul>
+          <li class="check">Arithmetic on columns, <code>ROUND</code></li>
+          <li class="check">Text functions: <code>UPPER</code>, <code>TRIM</code>, <code>SUBSTR</code>, concatenation</li>
+          <li class="check">Date functions (SQLite <code>strftime</code>, with MySQL/PostgreSQL/SQL Server equivalents noted)</li>
+          <li class="check"><code>CASE WHEN</code> to bucket values and <code>COALESCE</code> for defaults</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Label each order Small / Medium / Large by value and show its order month.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="ch5">
+        <summary><h2><span class="chapter-tag">Chapter 5</span><span>Aggregation: GROUP BY & HAVING</span></h2><span class="dur">⏱ 40 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Turn thousands of rows into the summary a manager actually reads.</p>
+        <ul>
+          <li class="check"><code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code></li>
+          <li class="check"><code>GROUP BY</code> one and several columns</li>
+          <li class="check"><code>HAVING</code> vs. <code>WHERE</code> — filter before vs. after grouping</li>
+          <li class="check"><code>COUNT(*)</code> vs. <code>COUNT(col)</code> vs. <code>COUNT(DISTINCT col)</code></li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Report revenue and distinct customers per month, keeping only months above RM 50,000.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> Every selected column must be grouped or aggregated — otherwise results can be silently wrong in some databases.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="ch6">
+        <summary><h2><span class="chapter-tag">Chapter 6</span><span>Joins: Combining Tables</span></h2><span class="dur">⏱ 45 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Bring related tables together without duplicating or losing rows.</p>
+        <ul>
+          <li class="check"><code>INNER JOIN</code> on primary/foreign keys</li>
+          <li class="check"><code>LEFT JOIN</code> and finding unmatched rows (customers with no orders)</li>
+          <li class="check">Table aliases for readable joins</li>
+          <li class="check">Check row counts before and after every join</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> List each customer with their number of orders, including customers with zero.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> Joining on a non-unique key multiplies rows (a 'join explosion') and inflates totals — check the key first.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="ch7">
+        <summary><h2><span class="chapter-tag">Chapter 7</span><span>More Joins & Set Operations</span></h2><span class="dur">⏱ 35 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Handle multi-table questions and stack results.</p>
+        <ul>
+          <li class="check">Joining three or more tables (orders → items → products)</li>
+          <li class="check">Self-join: employees and their managers</li>
+          <li class="check"><code>UNION</code> vs. <code>UNION ALL</code>, <code>INTERSECT</code>, <code>EXCEPT</code></li>
+          <li class="check"><code>FULL</code> and <code>CROSS</code> joins — when you'd use them</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Show revenue by product category by joining orders, items and products.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="ch8">
+        <summary><h2><span class="chapter-tag">Chapter 8</span><span>Subqueries & CTEs</span></h2><span class="dur">⏱ 40 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Break a hard question into small, readable steps.</p>
+        <ul>
+          <li class="check">Subqueries in <code>WHERE</code> and <code>FROM</code></li>
+          <li class="check">Scalar subqueries (compare to the overall average)</li>
+          <li class="check"><code>WITH</code> common table expressions to name each step</li>
+          <li class="check">Formatting queries so a teammate can review them</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Find customers whose total spend is above the average customer's spend, using a CTE.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="ch9">
+        <summary><h2><span class="chapter-tag">Chapter 9</span><span>Changing Data & Table Design</span></h2><span class="dur">⏱ 30 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Modify data safely and understand how tables are designed.</p>
+        <ul>
+          <li class="check"><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></li>
+          <li class="check">Preview with <code>SELECT</code> first; <code>BEGIN</code> / <code>ROLLBACK</code> / <code>COMMIT</code></li>
+          <li class="check">Data types, <code>PRIMARY KEY</code>, <code>NOT NULL</code>, <code>UNIQUE</code>, <code>FOREIGN KEY</code></li>
+          <li class="check"><code>CREATE TABLE</code> and <code>CREATE TABLE AS</code></li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Create a <code>vip_customers</code> table from your CTE result, then update one row inside a transaction and roll it back.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> An <code>UPDATE</code> or <code>DELETE</code> without <code>WHERE</code> touches every row. Write the <code>WHERE</code> first.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="ch10">
+        <summary><h2><span class="chapter-tag">Chapter 10</span><span>Capstone: Answer 10 Business Questions</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Work like a junior analyst: read a brief, write the SQL, explain the answer.</p>
+        <ul>
+          <li class="check">Scenario: the Head of Sales asks 10 questions about revenue, customers and products</li>
+          <li class="check">Write, comment and test each query</li>
+          <li class="check">Sanity-check every number (totals, row counts)</li>
+          <li class="check">Summarise findings in plain language</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Have a classmate read only your comments and findings — can they understand the result without seeing the SQL?</p>
+        <p class="deliverable"><strong>Deliverable:</strong> one <code>.sql</code> file with 10 commented queries and a one-page findings summary.</p>
+        </div>
+      </details>
+      </div>
+    </div>
+
+    <div class="level-panel" role="tabpanel" id="panel-intermediate" aria-labelledby="tab-intermediate" data-level-panel="intermediate" hidden>
+      <div class="level-head">
+        <div class="level-meta">
+          <span class="pill">Intermediate</span><span class="pill">8 chapters</span><span class="pill">~7.4 hours</span><span class="pill">Self-paced</span>
+        </div>
+        <div class="level-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-expand-all>Expand all</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-collapse-all>Collapse all</button>
+          <a class="btn btn-primary btn-sm" href="enrol.html?course=sql&amp;level=intermediate">Enrol in Intermediate <span class="arr">→</span></a>
+        </div>
+      </div>
+      <p class="prereq"><strong>Prerequisites:</strong> Completed SQL Beginner (or equivalent: joins, <code>GROUP BY</code>, CTEs and subqueries). The practice database is provided. <strong>Total learning time:</strong> about 7.4 hours (8 chapters, self-paced). <strong>Role fit:</strong> data analyst, BI analyst, reporting analyst, junior analytics engineer.</p>
+      <div class="chapter-list">
+
+      <details class="workshop-card chapter" id="int1">
+        <summary><h2><span class="chapter-tag">Chapter 1</span><span>Window Functions: The Big Idea</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Calculate across rows without collapsing them — the most-tested intermediate SQL skill.</p>
+        <ul>
+          <li class="check"><code>OVER()</code>, <code>PARTITION BY</code> and <code>ORDER BY</code> inside a window</li>
+          <li class="check"><code>ROW_NUMBER</code>, <code>RANK</code>, <code>DENSE_RANK</code></li>
+          <li class="check">Top-N per group (best product in each category)</li>
+          <li class="check">Remove duplicates by keeping <code>ROW_NUMBER() = 1</code></li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Return the top 3 customers by spend in every country.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> Window functions can't be used in <code>WHERE</code> — wrap the query in a CTE and filter outside it.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int2">
+        <summary><h2><span class="chapter-tag">Chapter 2</span><span>Running Totals, Moving Averages & Offsets</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Track change over time with running and comparative calculations.</p>
+        <ul>
+          <li class="check">Running totals with <code>SUM() OVER (ORDER BY …)</code></li>
+          <li class="check">Window frames: <code>ROWS BETWEEN … AND …</code> for moving averages</li>
+          <li class="check"><code>LAG</code> / <code>LEAD</code> for month-over-month change</li>
+          <li class="check"><code>NTILE</code> and percent-of-total</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Produce monthly revenue, MoM % change and a 3-month moving average.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int3">
+        <summary><h2><span class="chapter-tag">Chapter 3</span><span>Advanced CTEs & Recursive Queries</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Structure long analyses and walk hierarchies.</p>
+        <ul>
+          <li class="check">Chained CTEs for multi-step logic</li>
+          <li class="check">Recursive CTE: org chart and generating a date series</li>
+          <li class="check">CTE vs. subquery vs. temp table — when each is best</li>
+          <li class="check">Naming and commenting conventions for shared code</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Build a calendar table for 2025 with a recursive CTE and left-join daily sales to it so missing days show as zero.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int4">
+        <summary><h2><span class="chapter-tag">Chapter 4</span><span>Dates & Time-Series Analysis</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Answer 'how did we do over time?' correctly.</p>
+        <ul>
+          <li class="check">Truncating dates to day / week / month / quarter</li>
+          <li class="check">Gap-free calendars and fiscal periods</li>
+          <li class="check">Year-over-year and period-to-date comparisons</li>
+          <li class="check">Customer cohorts and retention tables</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Build a monthly cohort table: customers by first-purchase month and the share still buying 1, 2 and 3 months later.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> Date functions differ across databases — keep a one-page dialect cheat sheet for the one your employer uses.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int5">
+        <summary><h2><span class="chapter-tag">Chapter 5</span><span>Data Cleaning in SQL</span></h2><span class="dur">⏱ 50 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Fix messy data with repeatable queries instead of manual edits.</p>
+        <ul>
+          <li class="check"><code>NULL</code> handling: <code>COALESCE</code>, <code>NULLIF</code></li>
+          <li class="check">Finding and removing duplicates</li>
+          <li class="check">Standardising text and parsing dates stored as text</li>
+          <li class="check">Casting types and finding orphan records (broken foreign keys)</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Write a <code>clean_orders</code> view that fixes casing, trims text, converts dates and drops exact duplicates.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int6">
+        <summary><h2><span class="chapter-tag">Chapter 6</span><span>Analytical Patterns: Funnels, Segments & Pivots</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Reusable patterns that appear in almost every analytics interview.</p>
+        <ul>
+          <li class="check">Conversion funnel (visited → carted → purchased)</li>
+          <li class="check">RFM segmentation with <code>NTILE</code></li>
+          <li class="check">Pareto / ABC analysis of products</li>
+          <li class="check">Pivot with conditional aggregation: <code>SUM(CASE WHEN …)</code></li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Segment customers into Champions / Loyal / At risk using recency, frequency and monetary value.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int7">
+        <summary><h2><span class="chapter-tag">Chapter 7</span><span>Indexes & Query Performance</span></h2><span class="dur">⏱ 50 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Make queries fast and know why they were slow.</p>
+        <ul>
+          <li class="check">How an index works (the book-index analogy)</li>
+          <li class="check">Reading <code>EXPLAIN</code> / <code>EXPLAIN QUERY PLAN</code></li>
+          <li class="check">Sargable filters: why <code>WHERE YEAR(date)=2025</code> is slow</li>
+          <li class="check">Avoid <code>SELECT *</code>, filter early, join on indexed keys</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Time a slow query, add one index, re-run <code>EXPLAIN</code> and record the improvement.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> More indexes slow down writes and use space — add them for a reason, not by habit.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="int8">
+        <summary><h2><span class="chapter-tag">Chapter 8</span><span>Intermediate Capstone: Customer & Sales Analytics Report</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Deliver a complete analysis the way a BI team would.</p>
+        <ul>
+          <li class="check">Clean the data with a view</li>
+          <li class="check">Revenue trend with MoM and moving average</li>
+          <li class="check">Top products per category and customer segments</li>
+          <li class="check">Cohort retention table and written recommendations</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Present your three most important findings in two minutes.</p>
+        <p class="deliverable"><strong>Deliverable:</strong> a documented <code>.sql</code> script, result tables as CSV, and a one-page recommendation memo.</p>
+        </div>
+      </details>
+      </div>
+    </div>
+
+    <div class="level-panel" role="tabpanel" id="panel-advanced" aria-labelledby="tab-advanced" data-level-panel="advanced" hidden>
+      <div class="level-head">
+        <div class="level-meta">
+          <span class="pill">Advanced</span><span class="pill">8 chapters</span><span class="pill">~8.7 hours</span><span class="pill">Self-paced</span>
+        </div>
+        <div class="level-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-expand-all>Expand all</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-collapse-all>Collapse all</button>
+          <a class="btn btn-primary btn-sm" href="enrol.html?course=sql&amp;level=advanced">Enrol in Advanced <span class="arr">→</span></a>
+        </div>
+      </div>
+      <p class="prereq"><strong>Prerequisites:</strong> Completed Intermediate (or strong experience with window functions, CTEs and reading <code>EXPLAIN</code> output). A PostgreSQL or SQL Server instance is helpful for some performance chapters; SQLite alternatives are provided. <strong>Total learning time:</strong> about 8.7 hours (8 chapters, self-paced). <strong>Role fit:</strong> senior data analyst, BI developer, analytics engineer, data engineer (junior).</p>
+      <div class="chapter-list">
+
+      <details class="workshop-card chapter" id="adv1">
+        <summary><h2><span class="chapter-tag">Chapter 1</span><span>Dimensional Modelling: Star Schema in SQL</span></h2><span class="dur">⏱ 65 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Design tables that make analytics simple and fast.</p>
+        <ul>
+          <li class="check">Facts, dimensions and the <strong>grain</strong> of a fact table</li>
+          <li class="check">Surrogate keys vs. natural keys</li>
+          <li class="check">Slowly Changing Dimensions: Type 1 vs. Type 2</li>
+          <li class="check">Build a star schema from raw operational tables</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Model <code>fact_sales</code>, <code>dim_customer</code>, <code>dim_product</code> and <code>dim_date</code> from <code>retail.db</code>.</p>
+        <p class="pitfall"><strong>Pitfall:</strong> Decide the grain first — mixing grains in one fact table is the most common modelling mistake.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv2">
+        <summary><h2><span class="chapter-tag">Chapter 2</span><span>Staging, ELT & Incremental Loads</span></h2><span class="dur">⏱ 70 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Move data through layers reliably and repeatably.</p>
+        <ul>
+          <li class="check">Layers: raw → staging → clean → mart</li>
+          <li class="check">Upserts with <code>MERGE</code> / <code>INSERT … ON CONFLICT</code></li>
+          <li class="check">Watermarks for incremental loads</li>
+          <li class="check">Idempotent reruns: running twice never duplicates</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Load a new day of orders twice and prove the table has no duplicates.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv3">
+        <summary><h2><span class="chapter-tag">Chapter 3</span><span>Views, Stored Logic & Transactions</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Package logic and protect data integrity.</p>
+        <ul>
+          <li class="check">Views and materialised views</li>
+          <li class="check">Stored procedures and functions (concept and dialect differences)</li>
+          <li class="check">Transactions, ACID and isolation levels in plain language</li>
+          <li class="check">Temp tables and when to use them</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Wrap a month-end summary in a view and a transaction-safe load script.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv4">
+        <summary><h2><span class="chapter-tag">Chapter 4</span><span>Advanced Analytical SQL</span></h2><span class="dur">⏱ 70 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Solve the problems textbook examples skip.</p>
+        <ul>
+          <li class="check">Gaps and islands (consecutive streaks)</li>
+          <li class="check">Sessionisation of event data</li>
+          <li class="check">Percentiles and median</li>
+          <li class="check">Pivot / unpivot and JSON functions</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Identify each customer's longest streak of consecutive months with a purchase.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv5">
+        <summary><h2><span class="chapter-tag">Chapter 5</span><span>Performance Tuning Deep Dive</span></h2><span class="dur">⏱ 65 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Diagnose and fix slow queries on large tables.</p>
+        <ul>
+          <li class="check">Read execution plans: scans, seeks, join algorithms</li>
+          <li class="check">Composite and covering indexes</li>
+          <li class="check">Statistics, partitioning and pre-aggregation (concepts)</li>
+          <li class="check">Rewrite patterns: replace correlated subqueries, avoid functions on indexed columns</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Take a 30-second query on a large table and reduce it by at least 5×, documenting each change.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv6">
+        <summary><h2><span class="chapter-tag">Chapter 6</span><span>Data Quality, Testing & Reconciliation</span></h2><span class="dur">⏱ 55 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Prove the numbers are right — before someone else finds out they aren't.</p>
+        <ul>
+          <li class="check">Row-count and amount reconciliation between source and mart</li>
+          <li class="check">Checks: duplicates, nulls, referential integrity, ranges</li>
+          <li class="check">A reusable data-quality query suite that returns failures only</li>
+          <li class="check">Alerting and logging failed checks</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Write 8 data-quality checks that return zero rows when the data is healthy.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv7">
+        <summary><h2><span class="chapter-tag">Chapter 7</span><span>SQL with Python & Power BI</span></h2><span class="dur">⏱ 60 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Connect SQL to the rest of the analytics stack.</p>
+        <ul>
+          <li class="check">Run SQL from Python and load results with <code>pandas.read_sql</code>; parameterised queries</li>
+          <li class="check">Connect Power BI to a database; native queries vs. views</li>
+          <li class="check">Import vs. DirectQuery and query folding (concept)</li>
+          <li class="check">Design views as a stable contract for dashboards</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Expose a <code>vw_sales_summary</code> view and read it from both a Python notebook and Power BI.</p>
+        </div>
+      </details>
+
+      <details class="workshop-card chapter" id="adv8">
+        <summary><h2><span class="chapter-tag">Chapter 8</span><span>Advanced Capstone: Mini Data Warehouse & Interview Pack</span></h2><span class="dur">⏱ 80 min</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="chapter-body">
+        <div class="meta"><span>Video + hands-on exercise</span></div>
+        <p><strong>Goal:</strong> Ship a small, tested, documented warehouse — and prove you can talk about it.</p>
+        <ul>
+          <li class="check">Star schema, incremental load and quality checks in one project</li>
+          <li class="check">Performance notes and an index strategy</li>
+          <li class="check">Runbook: schedule, failure modes, how to re-run</li>
+          <li class="check">Mock interview: 20 SQL questions with model answers</li>
+        </ul>
+        <p class="practice"><strong>Practice:</strong> Explain your design choices out loud in five minutes, as you would in an interview.</p>
+        <p class="deliverable"><strong>Deliverable:</strong> a documented mini warehouse (SQL scripts, tests, runbook) plus your own interview answer sheet.</p>
+        </div>
+      </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="workshop-card list-single">
+    <h2>Who This Course Is For</h2>
+    <p><strong>This course is for:</strong></p>
+    <ul>
+      <li class="check">Aspiring data analysts, BI and reporting analysts preparing for interviews</li>
+      <li class="check">Excel and Power BI users who want to work with data at the source</li>
+      <li class="check">Career changers building a data portfolio</li>
+    </ul>
+    <p><strong>This course is not for:</strong></p>
+    <ul>
+      <li class="check">Database administrators looking for server setup and backups</li>
+      <li class="check">Learners seeking NoSQL (MongoDB, etc.) — this course teaches relational SQL</li>
+    </ul>
+  </div>
+
+  <div class="workshop-card list-single">
+    <h2>Your Instructor</h2>
+    <p><strong>Danial Fahim</strong> teaches working professionals how to automate repetitive office work and analyse data with tools they already have.</p>
+    <p><span class="todo">[Add 2–3 credentials: current role, years of experience, number of people trained, notable employers or results]</span></p>
+    <p><span class="todo">[Add a short teaching-style line, e.g. “Every concept is shown on real business data, never toy examples.”]</span></p>
+  </div>
+
+  <div class="workshop-card list-single">
+    <h2>Course Files &amp; Resources</h2>
+    <ul>
+      <li class="check">Practice database <code>retail.db</code> with data dictionary and ER diagram</li>
+      <li class="check">Starter and solution <code>.sql</code> files for every chapter</li>
+      <li class="check">SQL cheat sheet with MySQL / PostgreSQL / SQL Server dialect notes (PDF)</li>
+      <li class="check">Interview question bank with model answers (Advanced)</li>
+    </ul>
+    <p>Download links appear on each chapter once you enrol.</p>
+  </div>
+
+  <div class="workshop-card list-single">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <details><summary>Do I need any experience?</summary><p>Beginner starts from zero. Intermediate expects the Beginner level or equivalent; Advanced expects Intermediate or strong hands-on experience.</p></details>
+      <details><summary>Which database will I use?</summary><p>SQLite with the free DB Browser — nothing to install on a server. The syntax is standard SQL, and each chapter notes differences for MySQL, PostgreSQL and SQL Server.</p></details>
+      <details><summary>Will I get a certificate?</summary><p>Yes — a certificate of completion after you finish the final project. <span class="todo">[Confirm how certificates are issued]</span></p></details>
+      <details><summary>Should I learn SQL before Python or Power BI?</summary><p>For most data roles, yes: SQL first, then Power BI or Python. The courses work in any order, but SQL makes the others easier.</p></details>
+      <details><summary>How long do I have access?</summary><p><span class="todo">[State access period, e.g. lifetime or 12 months]</span></p></details>
+      <details><summary>What if the course isn’t right for me?</summary><p><span class="todo">[State your refund policy, e.g. 7-day money-back]</span></p></details>
+      <details><summary>How do I get help if I’m stuck?</summary><p><span class="todo">[State support channel and response time, e.g. email or WhatsApp group within 48 hours]</span></p></details>
+    </div>
+  </div>
+
+  <div class="highlight cta-box" id="enrol">
+    <h3>Ready to start?</h3>
+    <p>Beginner · Intermediate · Advanced — self-paced, certificate of completion</p>
+    <p><strong>Price:</strong> <span class="todo">[Add price, e.g. RM 199]</span> &nbsp; <strong>Launch offer:</strong> <span class="todo">[Optional early-bird price and end date]</span></p>
+    <p><a class="btn btn-primary" href="enrol.html?course=sql&amp;level=beginner">Enrol now <span class="arr">→</span></a></p>
+  </div>
+
+  <p class="footer-quote">
+    Good SQL isn’t clever — it’s clear, correct and checked.
+    <span class="author">— Danial Fahim</span>
+  </p>
+
+  <p class="back-link"><a class="btn btn-ghost" href="index.html"><span class="arr-back">←</span> Back to The Hands-On Hub</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container foot">
+    <div class="foot-brand">
+      <img src="image/rocket_1f680.png" alt="" width="30" height="30">
+      <div><b>The Hands-On Hub</b><small>Hands-on learning for real-world tools</small></div>
+    </div>
+    <ul>
+      <li><a href="index.html">Homepage</a></li>
+      <li><a href="about-us.html">About Us</a></li>
+      <li><a href="sql.html">SQL</a></li>
+      <li><a href="python.html">Python</a></li>
+      <li><a href="powerquery.html">Power Query</a></li>
+      <li><a href="powerbi.html">Power BI</a></li>
+      <li><a href="powerautomate.html">Power Automate</a></li>
+      <li><a href="recruitment.html">Career Support</a></li>
+      <li><a href="enrol.html">Enrol</a></li>
+    </ul>
+  </div>
+</footer>
+<button class="to-top" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>
