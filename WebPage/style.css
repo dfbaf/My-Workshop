@@ -848,3 +848,11 @@ details.chapter[open] .chev { transform: rotate(180deg); background: var(--grad)
   .tile-top { flex-wrap: wrap; }
   .tile-tags { align-items: flex-start; }
 }
+
+/* Fix thin lines on the edges of gradient buttons */
+button,
+.btn,
+.chev,
+.pick-check {
+  background-origin: border-box !important;
+}
