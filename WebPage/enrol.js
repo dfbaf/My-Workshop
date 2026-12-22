@@ -1,479 +1,181 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Enrol | The Hands-On Hub</title>
-  <meta name="description" content="Enrol in a Hands-On Hub course — pick your course, pick your level, and start building.">
-  <meta name="theme-color" content="#06070d">
-  <meta name="color-scheme" content="dark light">
-  <meta property="og:title" content="Enrol | The Hands-On Hub">
-  <meta property="og:description" content="Enrol in a Hands-On Hub course — pick your course, pick your level, and start building.">
-  <link rel="icon" type="image/png" sizes="32x32" href="image/rocket_1f680.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('hub-theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');var m=document.querySelector('meta[name="theme-color"]');if(m&&t==='light')m.content='#f4f6fc'})()</script>
-</head>
-<body class="theme-home">
-<div class="bg" aria-hidden="true">
-  <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
-  <div class="grid-lines"></div>
-  <canvas id="fx"></canvas>
-</div>
-<div class="progress" aria-hidden="true"></div>
-<a class="skip-link" href="#main">Skip to content</a>
-<nav class="nav" aria-label="Main">
-  <div class="nav-inner">
-    <a href="index.html" class="brand"><img src="image/rocket_1f680.png" alt="" width="26" height="26"><span>Hands-On Hub</span></a>
-    <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
-      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-    <a class="btn btn-primary nav-cta" href="enrol.html" aria-current="page">Enrol</a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-list"><span></span><span></span><span></span></button>
-    <ul class="nav-list" id="nav-list">
-      <li><a href="about-us.html" class="nav-about"><img src="image/about-us.svg" alt="" width="18" height="18"> About Us</a></li>
-      <li><a href="sql.html" class="nav-sql"><img src="image/sql-icon.svg" alt="" width="18" height="18"> SQL</a></li>
-      <li><a href="python.html" class="nav-python"><img src="image/Python-logo-notext.svg" alt="" width="18" height="18"> Python</a></li>
-      <li><a href="powerquery.html" class="nav-powerquery"><img src="image/Microsoft_Office_Excel_Logo.svg" alt="" width="18" height="18"> Power Query</a></li>
-      <li><a href="powerbi.html" class="nav-powerbi"><img src="image/power-bi-icon.svg" alt="" width="18" height="18"> Power BI</a></li>
-      <li><a href="powerautomate.html" class="nav-automate"><img src="image/PowerAutomate_scalable.svg" alt="" width="18" height="18"> Power Automate</a></li>
-      <li><a href="recruitment.html" class="nav-recruitment"><img src="image/LinkedIn_icon.svg.png" alt="" width="18" height="18"> Career Support</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="container">
-    <div class="hero-orb"><img src="image/rocket_1f680.png" alt="Hub logo" class="logo"></div>
-    <p class="eyebrow">Enrol</p>
-    <h1>Pick your course &amp; level</h1>
-    <p class="subtitle">Same course, three levels — every level builds on the one before.</p>
-  </div>
-</header>
-
-<main id="main" class="container wide">
-  <p class="tagline">Pick a workshop, pick a level, tell us who you are. We'll be in touch to confirm your seat.</p>
-
-  <div class="enrol-layout">
-    <form id="enrol-form" novalidate>
-      <!-- Step 1: course -->
-      <section class="step-card">
-        <h2 class="step-title"><span class="step-no">1</span> Choose a workshop</h2>
-        <div class="pick-grid" id="course-picker">
-          <label class="pick t-sql">
-            <input type="radio" name="course" value="sql" required>
-            <span class="pick-icon"><img src="image/sql-icon.svg" alt=""></span>
-            <span><b>SQL</b><small>10 chapters · 3 levels</small></span>
-            <span class="pick-check" aria-hidden="true">✓</span>
-          </label>
-          <label class="pick t-python">
-            <input type="radio" name="course" value="python" required>
-            <span class="pick-icon"><img src="image/Python-logo-notext.svg" alt=""></span>
-            <span><b>Python</b><small>11 chapters · 3 levels</small></span>
-            <span class="pick-check" aria-hidden="true">✓</span>
-          </label>
-          <label class="pick t-powerquery">
-            <input type="radio" name="course" value="powerquery" required>
-            <span class="pick-icon"><img src="image/Microsoft_Office_Excel_Logo.svg" alt=""></span>
-            <span><b>Power Query</b><small>13 chapters · 3 levels</small></span>
-            <span class="pick-check" aria-hidden="true">✓</span>
-          </label>
-          <label class="pick t-powerbi">
-            <input type="radio" name="course" value="powerbi" required>
-            <span class="pick-icon"><img src="image/power-bi-icon.svg" alt=""></span>
-            <span><b>Power BI</b><small>15 chapters · 3 levels</small></span>
-            <span class="pick-check" aria-hidden="true">✓</span>
-          </label>
-          <label class="pick t-automate">
-            <input type="radio" name="course" value="automate" required>
-            <span class="pick-icon"><img src="image/PowerAutomate_scalable.svg" alt=""></span>
-            <span><b>Power Automate</b><small>10 chapters · 3 levels</small></span>
-            <span class="pick-check" aria-hidden="true">✓</span>
-          </label>
-        </div>
-      </section>
-
-      <!-- Step 2: level -->
-      <section class="step-card">
-        <h2 class="step-title"><span class="step-no">2</span> Choose a level</h2>
-        <div class="pick-grid level-pick" id="level-picker">
-          <label class="pick">
-            <input type="radio" name="level" value="beginner" required>
-            <span><b>Beginner</b><small id="lvl-beginner-meta">—</small></span>
-            <span class="pick-check" aria-hidden="true">✓</span>
-          </label>
-          <label class="pick">
-            <input type="radio" name="level" value="intermediate" required>
-            <span><b>Intermediate</b><small id="lvl-intermediate-meta">—</small></span>
-            <span class="pick-check" aria-hidden="true">✓</span>
-          </label>
-          <label class="pick">
-            <input type="radio" name="level" value="advanced" required>
-            <span><b>Advanced</b><small id="lvl-advanced-meta">—</small></span>
-            <span class="pick-check" aria-hidden="true">✓</span>
-          </label>
-        </div>
-
-        <!-- Level-specific additional information -->
-        <div class="enrol-extra" data-for="beginner">
-          <p><strong>Beginner — additional information:</strong> no prior experience required. Sample files are provided and each level is self-paced.</p>
-          <p>You'll finish with one working project you can add to your portfolio.</p>
-        </div>
-        <div class="enrol-extra" data-for="intermediate" hidden>
-          <p><strong>Intermediate — additional information:</strong> you should have completed the Beginner level (or have equivalent hands-on experience). Projects get more realistic and cover reporting practices you'll meet on the job.</p>
-        </div>
-        <div class="enrol-extra" data-for="advanced" hidden>
-          <p><strong>Advanced — additional information:</strong> aimed at working professionals. Some chapters use paid/enterprise features (deployment, governance, performance at scale) — free or trial alternatives are noted where possible.</p>
-        </div>
-
-        <!-- Course × level specifics -->
-        <div class="enrol-extra" id="level-detail" hidden></div>
-      </section>
-
-      <!-- Step 3: details -->
-      <section class="step-card">
-        <h2 class="step-title"><span class="step-no">3</span> Your details</h2>
-        <div class="field-grid">
-          <div class="field">
-            <label for="name">Full name</label>
-            <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-          </div>
-          <div class="field">
-            <label for="phone">Phone</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+60 12-345 6789" required>
-          </div>
-          <div class="field">
-            <label for="experience">Experience with data tools</label>
-            <select id="experience" name="experience">
-              <option value="none">None / just starting</option>
-              <option value="some">Some — I use Excel a lot</option>
-              <option value="work">I work with data in my job</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="goal">What do you want to achieve? <span class="hint">(optional)</span></label>
-            <textarea id="goal" name="goal" rows="3" placeholder="e.g. automate a weekly report at work"></textarea>
-          </div>
-        </div>
-        <label class="check-row">
-          <input type="checkbox" name="terms" required>
-          <span>I agree to the <a href="about-us.html">terms of enrolment</a> and consent to be contacted about this course.</span>
-        </label>
-      </section>
-
-      <div class="notice" id="form-notice" role="status" aria-live="polite"></div>
-    </form>
-
-    <!-- Summary sidebar -->
-    <aside class="summary workshop-card">
-      <h2>Your enrolment</h2>
-      <div class="sum-course">
-        <div class="pick-icon" id="sum-icon"><img src="image/rocket_1f680.png" alt=""></div>
-        <div>
-          <b id="sum-course-name">Pick a workshop</b>
-          <small id="sum-course-sub">Select a course and level</small>
-        </div>
-      </div>
-      <div class="sum-rows">
-        <div><span>Level</span><span id="sum-level">—</span></div>
-        <div><span>Chapters</span><span id="sum-chapters">—</span></div>
-        <div><span>Time</span><span id="sum-hours">—</span></div>
-        <div><span>Format</span><span>Self-paced, online</span></div>
-      </div>
-      <div class="sum-total">
-        <span>Course fee</span>
-        <b id="sum-price">—</b>
-      </div>
-      <ul class="sum-includes">
-        <li>Lifetime access</li>
-        <li>Certificate of completion</li>
-        <li>Sample files &amp; starter workbooks</li>
-        <li>Email support during the course</li>
-      </ul>
-      <button type="submit" form="enrol-form" class="btn btn-primary btn-block">Pay with FPX <span class="arr">→</span></button>
-      <p class="secure">🔒 Your details are only used to process this enrolment.</p>
-    </aside>
-  </div>
-</main>
-
-<footer class="site-footer">
-  <div class="container foot">
-    <div class="foot-brand">
-      <img src="image/rocket_1f680.png" alt="" width="30" height="30">
-      <div><b>The Hands-On Hub</b><small>Hands-on learning for real-world tools</small></div>
-    </div>
-    <ul>
-      <li><a href="index.html">Homepage</a></li>
-      <li><a href="about-us.html">About Us</a></li>
-      <li><a href="sql.html">SQL</a></li>
-      <li><a href="python.html">Python</a></li>
-      <li><a href="powerquery.html">Power Query</a></li>
-      <li><a href="powerbi.html">Power BI</a></li>
-      <li><a href="powerautomate.html">Power Automate</a></li>
-      <li><a href="recruitment.html">Career Support</a></li>
-      <li><a href="enrol.html">Enrol</a></li>
-    </ul>
-  </div>
-</footer>
-<button class="to-top" aria-label="Back to top">↑</button>
-<script src="script.js"></script>
-<script>
-/* ---------- Enrol page logic (course × level aware) ---------- */
+/* =====================================================================
+   The Hands-On Hub — Enrolment template
+   1. Edit COURSES below (prices, availability, level details).
+   2. Connect your payment gateway in startPayment() at the bottom.
+   ===================================================================== */
 (() => {
   'use strict';
 
-  /* Paste your Cloudflare Worker address here */
-  const PAY_URL = 'https://YOUR-WORKER.workers.dev';
+  const CURRENCY = 'RM';
 
+  /* ---------- 1. CATALOGUE — edit me ----------
+     price: number (e.g. 199) or null while undecided ("Price TBA").
+     available: false shows "Coming soon" and can't be selected.        */
   const COURSES = {
-    sql: {
-      name: 'SQL',
-      icon: 'image/sql-icon.svg',
-      themeClass: 't-sql',
-      levels: {
-        beginner:     { chapters: 10, hours: 6.2, price: 'RM 199', theme: 'theme-sql' },
-        intermediate: { chapters: 8,  hours: 7.4, price: 'RM 249', theme: 'theme-sql' },
-        advanced:     { chapters: 8,  hours: 8.7, price: 'RM 299', theme: 'theme-sql' }
-      }
-    },
     python: {
-      name: 'Python',
-      icon: 'image/Python-logo-notext.svg',
-      themeClass: 't-python',
+      name: 'Python for Data Analysis', accent: 't-python', icon: 'image/Python-logo-notext.svg',
       levels: {
-        beginner:     { chapters: 11, hours: 8.0, price: 'RM 199', theme: 'theme-python' },
-        intermediate: { chapters: 8,  hours: 7.5, price: 'RM 249', theme: 'theme-python' },
-        advanced:     { chapters: 8,  hours: 9.0, price: 'RM 299', theme: 'theme-python' }
+        beginner:     { available: true,  chapters: 11, hours: 6.5, price: null },
+        intermediate: { available: false },
+        advanced:     { available: false }
       }
     },
     powerquery: {
-      name: 'Power Query',
-      icon: 'image/Microsoft_Office_Excel_Logo.svg',
-      themeClass: 't-powerquery',
+      name: 'Power Query', accent: 't-powerquery', icon: 'image/Microsoft_Office_Excel_Logo.svg',
       levels: {
-        beginner:     { chapters: 13, hours: 6.8, price: 'RM 199', theme: 'theme-powerquery' },
-        intermediate: { chapters: 8,  hours: 6.5, price: 'RM 249', theme: 'theme-powerquery' },
-        advanced:     { chapters: 8,  hours: 8.0, price: 'RM 299', theme: 'theme-powerquery' }
+        beginner:     { available: true,  chapters: 13, hours: 6.8, price: null },
+        intermediate: { available: false },
+        advanced:     { available: false }
       }
     },
     powerbi: {
-      name: 'Power BI',
-      icon: 'image/power-bi-icon.svg',
-      themeClass: 't-powerbi',
+      name: 'Power BI', accent: 't-powerbi', icon: 'image/power-bi-icon.svg',
       levels: {
-        beginner:     { chapters: 15, hours: 9.0, price: 'RM 199', theme: 'theme-powerbi' },
-        intermediate: { chapters: 8,  hours: 7.5, price: 'RM 249', theme: 'theme-powerbi' },
-        advanced:     { chapters: 8,  hours: 9.0, price: 'RM 299', theme: 'theme-powerbi' }
+        beginner:     { available: true,  chapters: 15, hours: 9.0, price: null },
+        intermediate: { available: false },
+        advanced:     { available: false }
       }
     },
     automate: {
-      name: 'Power Automate',
-      icon: 'image/PowerAutomate_scalable.svg',
-      themeClass: 't-automate',
+      name: 'Power Automate Desktop', accent: 't-automate', icon: 'image/PowerAutomate_scalable.svg',
       levels: {
-        beginner:     { chapters: 10, hours: 5.7, price: 'RM 149', theme: 'theme-automate' },
-        intermediate: { chapters: 8,  hours: 6.5, price: 'RM 199', theme: 'theme-automate' },
-        advanced:     { chapters: 8,  hours: 8.0, price: 'RM 249', theme: 'theme-automate' }
+        beginner:     { available: true,  chapters: 10, hours: 5.7, price: null },
+        intermediate: { available: false },
+        advanced:     { available: false }
       }
     }
   };
+  const LEVEL_LABELS = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
 
-  const $ = s => document.querySelector(s);
-  const $$ = s => [...document.querySelectorAll(s)];
+  const $ = (s, r = document) => r.querySelector(s);
+  const state = { course: 'python', level: 'beginner' };
 
-  const form = $('#enrol-form');
-  const notice = $('#form-notice');
-  const sumIcon = $('#sum-icon img');
-  const sumName = $('#sum-course-name');
-  const sumSub = $('#sum-course-sub');
-  const sumLevel = $('#sum-level');
-  const sumChapters = $('#sum-chapters');
-  const sumHours = $('#sum-hours');
-  const sumPrice = $('#sum-price');
-  const levelDetail = $('#level-detail');
-  const levelExtras = $$('.enrol-extra[data-for]');
+  const money = p => (p == null ? 'Price TBA' : `${CURRENCY} ${Number(p).toLocaleString('en-MY', { minimumFractionDigits: p % 1 ? 2 : 0 })}`);
 
-  function getSelected(name) {
-    const el = form.querySelector(`input[name="${name}"]:checked`);
-    return el ? el.value : '';
+  /* ---------- Render pickers ---------- */
+  function renderCourses() {
+    $('#course-grid').innerHTML = Object.entries(COURSES).map(([key, c]) => `
+      <label class="pick ${c.accent}">
+        <input type="radio" name="course" value="${key}" ${key === state.course ? 'checked' : ''}>
+        <span class="pick-icon"><img src="${c.icon}" alt=""></span>
+        <span><b>${c.name}</b><small>${Object.values(c.levels).filter(l => l.available).length} level available</small></span>
+        <span class="pick-check" aria-hidden="true">✓</span>
+      </label>`).join('');
   }
 
-  function setRadio(name, value) {
-    const el = form.querySelector(`input[name="${name}"][value="${value}"]`);
-    if (el) el.checked = true;
+  function renderLevels() {
+    const c = COURSES[state.course];
+    $('#level-grid').innerHTML = Object.entries(LEVEL_LABELS).map(([key, label]) => {
+      const l = c.levels[key] || { available: false };
+      return `
+      <label class="pick ${c.accent} ${l.available ? '' : 'is-disabled'}">
+        <input type="radio" name="level" value="${key}" ${key === state.level ? 'checked' : ''} ${l.available ? '' : 'disabled'}>
+        <b>${label}</b>
+        <small>${l.available ? `${l.chapters} chapters · ~${l.hours} hrs` : '<span class="soon">Coming soon</span>'}</small>
+        <span class="pick-check" aria-hidden="true">✓</span>
+      </label>`;
+    }).join('');
   }
 
-  function applyQueryString() {
-    const q = new URLSearchParams(location.search);
-    const c = q.get('course');
-    const l = q.get('level');
-    if (c && COURSES[c]) setRadio('course', c);
-    if (l && ['beginner', 'intermediate', 'advanced'].includes(l)) setRadio('level', l);
+  /* ---------- Summary ---------- */
+  function renderSummary() {
+    const c = COURSES[state.course], l = c.levels[state.level];
+    document.body.className = document.body.className.replace(/\b(t-\w+|theme-home)\b/g, '').trim() + ' ' + c.accent;
+    window.dispatchEvent(new Event('themechange')); // recolour the background particles
+    $('#sum-icon').src = c.icon;
+    $('#sum-name').textContent = c.name;
+    $('#sum-level').textContent = LEVEL_LABELS[state.level];
+    $('#sum-chapters').textContent = `${l.chapters} chapters`;
+    $('#sum-hours').textContent = `~${l.hours} hours`;
+    $('#sum-total').textContent = money(l.price);
+    $('#course-link').href = ({ python: 'python.html', powerquery: 'powerquery.html', powerbi: 'powerbi.html', automate: 'powerautomate.html' })[state.course];
+    const url = new URL(location.href);
+    url.searchParams.set('course', state.course); url.searchParams.set('level', state.level);
+    history.replaceState(null, '', url);
   }
 
-  function syncLevelLabels() {
-    const course = getSelected('course');
-    const c = COURSES[course];
-    ['beginner', 'intermediate', 'advanced'].forEach(l => {
-      const meta = document.getElementById(`lvl-${l}-meta`);
-      if (!meta) return;
-      if (!c) { meta.textContent = '—'; return; }
-      const info = c.levels[l];
-      meta.textContent = `${info.chapters} ch · ~${info.hours.toFixed(1)} hrs · ${info.price}`;
-    });
-  }
+  function refresh() { renderLevels(); renderSummary(); }
 
-  function syncExtras() {
-    const level = getSelected('level');
-    levelExtras.forEach(el => { el.hidden = el.dataset.for !== level; });
-  }
+  /* ---------- Events ---------- */
+  $('#course-grid').addEventListener('change', e => {
+    if (e.target.name !== 'course') return;
+    state.course = e.target.value;
+    const levels = COURSES[state.course].levels;
+    if (!levels[state.level] || !levels[state.level].available) state.level = Object.keys(levels).find(k => levels[k].available);
+    refresh();
+  });
+  $('#level-grid').addEventListener('change', e => { if (e.target.name === 'level') { state.level = e.target.value; renderSummary(); } });
 
-  function syncDetail() {
-    const course = getSelected('course');
-    const level = getSelected('level');
-    if (!course || !level) { levelDetail.hidden = true; return; }
-
-    const c = COURSES[course];
-    const info = c.levels[level];
-
-    const copy = {
-      beginner:     'Beginner — additional information: no prior experience required. Sample files are provided and the level is self-paced.',
-      intermediate: 'Intermediate — additional information: complete the Beginner level first (or have equivalent hands-on experience). Projects are more realistic and job-focused.',
-      advanced:     'Advanced — additional information: aimed at working professionals. Some chapters reference paid/enterprise features (free/trial alternatives noted where possible).'
-    };
-
-    levelDetail.hidden = false;
-    levelDetail.innerHTML =
-      `<p><strong>${c.name} · ${level[0].toUpperCase() + level.slice(1)}</strong> — ${info.chapters} chapters · ~${info.hours.toFixed(1)} hrs · ${info.price}</p>
-       <p>${copy[level]}</p>`;
-  }
-
-  function syncSummary() {
-    const course = getSelected('course');
-    const level = getSelected('level');
-    if (!course) {
-      sumName.textContent = 'Pick a workshop';
-      sumSub.textContent = 'Select a course and level';
-      sumIcon.src = 'image/rocket_1f680.png';
-      sumLevel.textContent = '—';
-      sumChapters.textContent = '—';
-      sumHours.textContent = '—';
-      sumPrice.textContent = '—';
-      return;
-    }
-    const c = COURSES[course];
-    sumName.textContent = c.name;
-    sumSub.textContent = level ? `${level[0].toUpperCase() + level.slice(1)} level` : 'Choose a level';
-    sumIcon.src = c.icon;
-
-    if (level) {
-      const info = c.levels[level];
-      sumLevel.textContent = level[0].toUpperCase() + level.slice(1);
-      sumChapters.textContent = String(info.chapters);
-      sumHours.textContent = `~${info.hours.toFixed(1)} hrs`;
-      sumPrice.textContent = info.price;
-    } else {
-      sumLevel.textContent = '—';
-      sumChapters.textContent = '—';
-      sumHours.textContent = '—';
-      sumPrice.textContent = '—';
-    }
-
-    /* Theme the whole page to match the chosen course */
-    const body = document.body;
-    body.classList.remove('theme-sql', 'theme-python', 'theme-powerquery', 'theme-powerbi', 'theme-automate');
-    body.classList.add(c.levels[level || 'beginner'].theme);
-  }
-
-  function syncAll() {
-    syncLevelLabels();
-    syncExtras();
-    syncDetail();
-    syncSummary();
-  }
-
-  function onSubmit(e) {
+  $('#enrol-form').addEventListener('submit', async e => {
     e.preventDefault();
-    notice.className = 'notice';
-    notice.textContent = '';
-
-    const required = form.querySelectorAll('[required]');
-    let firstInvalid = null;
-    for (const el of required) {
-      if (el.type === 'radio') {
-        if (!form.querySelector(`input[name="${el.name}"]:checked`)) { firstInvalid = firstInvalid || el; }
-      } else if (el.type === 'checkbox') {
-        if (!el.checked) firstInvalid = firstInvalid || el;
-      } else if (!el.value.trim()) {
-        firstInvalid = firstInvalid || el;
-      }
-    }
-    if (firstInvalid) {
-      notice.classList.add('show', 'error');
-      notice.textContent = 'Please fill in the required fields and pick a course and level.';
-      firstInvalid.focus();
-      return;
-    }
-
-    const payload = {
-      course: getSelected('course'),
-      level: getSelected('level'),
-      name: $('#name').value.trim(),
-      email: $('#email').value.trim(),
-      phone: $('#phone').value.trim(),
-      experience: $('#experience').value,
-      goal: $('#goal').value.trim()
+    const form = e.currentTarget, btn = $('#pay-btn'), note = $('#notice');
+    const l = COURSES[state.course].levels[state.level];
+    note.className = 'notice';
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const order = {
+      course: state.course, courseName: COURSES[state.course].name,
+      level: state.level, levelName: LEVEL_LABELS[state.level],
+      amount: l.price, currency: CURRENCY,
+      customer: { name: data.get('name').trim(), email: data.get('email').trim(), phone: (data.get('phone') || '').trim() },
+      promoCode: (data.get('promo') || '').trim() || null,
+      createdAt: new Date().toISOString()
     };
-
-    startPayment(payload);
-  }
-
-  async function startPayment(payload) {
-    const button = document.querySelector('button[form="enrol-form"]');
-    button.disabled = true;
-    notice.classList.add('show');
-    notice.textContent = 'Taking you to the payment page…';
+    btn.disabled = true; btn.firstChild.textContent = 'Processing… ';
     try {
-      const res = await fetch(PAY_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!data.url) throw new Error(data.error);
-      location.href = data.url;
+      await startPayment(order);
     } catch (err) {
-      button.disabled = false;
-      notice.classList.add('error');
-      notice.textContent = 'We could not start the payment. Please try again.';
+      note.textContent = err && err.message ? err.message : 'Something went wrong. Please try again.';
+      note.className = 'notice show error';
+    } finally {
+      btn.disabled = false; btn.firstChild.textContent = 'Continue to payment ';
     }
+  });
+
+  /* =====================================================================
+     2. PAYMENT GATEWAY — connect yours here
+     ---------------------------------------------------------------------
+     `order` contains everything you need:
+       { course, courseName, level, levelName, amount, currency,
+         customer: { name, email, phone }, promoCode, createdAt }
+
+     Typical flow (Stripe / Billplz / ToyyibPay / SenangPay / Razorpay…):
+       1. POST `order` to YOUR server (never put secret keys in this file).
+       2. The server creates a checkout session / bill and returns a URL or token.
+       3. Redirect:  window.location.href = session.url
+          or open the gateway's embedded widget inside #gateway-mount.
+       4. Point the gateway's success / cancel URLs to
+          enrol.html?status=success  and  enrol.html?status=cancelled
+          (handled by showReturnStatus() below).
+
+     Example:
+       const res = await fetch('/api/checkout', {
+         method: 'POST', headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify(order)
+       });
+       if (!res.ok) throw new Error('Could not start checkout.');
+       const { url } = await res.json();
+       window.location.href = url;
+     ===================================================================== */
+  async function startPayment(order) {
+    console.info('[enrol] order ready for payment gateway:', order);
+    if (order.amount == null) throw new Error('This course has no price set yet. Add a price in enrol.js (COURSES).');
+    // TODO: replace this line with your gateway integration (see comment above).
+    throw new Error('Payment gateway not connected yet — see startPayment() in enrol.js.');
   }
 
-  /* After payment, toyyibPay sends the student back here.
-     This message is not proof of payment: check the toyyibPay dashboard. */
+  /* Shows a message when the gateway sends the customer back to this page */
   function showReturnStatus() {
-    const status = new URLSearchParams(location.search).get('status_id');
-    if (!status) return;
-    notice.className = 'notice show' + (status === '3' ? ' error' : '');
-    notice.textContent =
-      status === '1' ? "Thank you! We'll confirm your payment and email you the next steps." :
-      status === '2' ? "Your payment is pending. We'll email you once it is confirmed." :
-      'The payment did not go through. Please try again.';
+    const status = new URLSearchParams(location.search).get('status');
+    const note = $('#notice');
+    if (status === 'success') { note.textContent = '🎉 Payment received — thank you! Check your email for access details.'; note.className = 'notice show'; }
+    if (status === 'cancelled') { note.textContent = 'Payment cancelled. You have not been charged — you can try again any time.'; note.className = 'notice show error'; }
   }
 
-  form.addEventListener('change', syncAll);
-  form.addEventListener('submit', onSubmit);
-  applyQueryString();
-  syncAll();
-  showReturnStatus();
+  /* ---------- Init (supports ?course=python&level=beginner) ---------- */
+  const q = new URLSearchParams(location.search);
+  if (COURSES[q.get('course')]) state.course = q.get('course');
+  const lv = COURSES[state.course].levels[q.get('level')];
+  if (lv && lv.available) state.level = q.get('level');
+  renderCourses(); refresh(); showReturnStatus();
 })();
-</script>
-</body>
-</html>
