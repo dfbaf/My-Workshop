@@ -229,8 +229,8 @@
 (() => {
   'use strict';
 
-  /* Paste your Cloudflare Worker address here */
-  const PAY_URL = 'https://my-workshop.dfahim7.workers.dev/api/pay';
+  /* The payment code runs on this same website (see worker.js) */
+  const PAY_URL = '/api/pay';
 
   const COURSES = {
     sql: {
