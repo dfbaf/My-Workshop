@@ -2,14 +2,9 @@
 // TOYYIB_URL and TOYYIB_CATEGORY are set in wrangler.jsonc.
 // TOYYIB_SECRET is added in Cloudflare as a Secret. Never write it in a file.
 
-// Prices in sen (19900 = RM199). Keep these the same as enrol.html.
-const PRICES = {
-  sql:        { beginner: 19900, intermediate: 24900, advanced: 29900 },
-  python:     { beginner: 19900, intermediate: 24900, advanced: 29900 },
-  powerquery: { beginner: 19900, intermediate: 24900, advanced: 29900 },
-  powerbi:    { beginner: 19900, intermediate: 24900, advanced: 29900 },
-  automate:   { beginner: 14900, intermediate: 19900, advanced: 24900 }
-};
+// Prices are edited in prices.js
+import { PRICES } from './prices.js';
+
 const NAMES = { sql: 'SQL', python: 'Python', powerquery: 'Power Query', powerbi: 'Power BI', automate: 'Power Automate' };
 
 export default {
@@ -31,7 +26,7 @@ export default {
     try { d = await request.json(); } catch { return reply({ error: 'Bad request' }, 400); }
 
     const amount = Object.hasOwn(PRICES, d?.course) && Object.hasOwn(PRICES[d.course], d.level)
-      ? PRICES[d.course][d.level] : null;
+      ? Math.round(PRICES[d.course][d.level] * 100) : null;   // toyyibPay uses sen
     const name = String(d?.name ?? '').trim().slice(0, 100);
     const email = String(d?.email ?? '').trim();
     const phone = String(d?.phone ?? '').replace(/\D/g, '');
