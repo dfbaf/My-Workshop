@@ -224,7 +224,9 @@
 </footer>
 <button class="to-top" aria-label="Back to top">↑</button>
 <script src="script.js"></script>
-<script>
+<script type="module">
+import { PRICES } from './prices.js';   /* edit prices in prices.js */
+
 /* ---------- Enrol page logic (course × level aware) ---------- */
 (() => {
   'use strict';
@@ -238,9 +240,9 @@
       icon: 'image/sql-icon.svg',
       themeClass: 't-sql',
       levels: {
-        beginner:     { chapters: 10, hours: 6.2, price: 'RM 199', theme: 'theme-sql' },
-        intermediate: { chapters: 8,  hours: 7.4, price: 'RM 249', theme: 'theme-sql' },
-        advanced:     { chapters: 8,  hours: 8.7, price: 'RM 299', theme: 'theme-sql' }
+        beginner:     { chapters: 10, hours: 6.2, theme: 'theme-sql' },
+        intermediate: { chapters: 8,  hours: 7.4, theme: 'theme-sql' },
+        advanced:     { chapters: 8,  hours: 8.7, theme: 'theme-sql' }
       }
     },
     python: {
@@ -248,9 +250,9 @@
       icon: 'image/Python-logo-notext.svg',
       themeClass: 't-python',
       levels: {
-        beginner:     { chapters: 11, hours: 8.0, price: 'RM 199', theme: 'theme-python' },
-        intermediate: { chapters: 8,  hours: 7.5, price: 'RM 249', theme: 'theme-python' },
-        advanced:     { chapters: 8,  hours: 9.0, price: 'RM 299', theme: 'theme-python' }
+        beginner:     { chapters: 11, hours: 8.0, theme: 'theme-python' },
+        intermediate: { chapters: 8,  hours: 7.5, theme: 'theme-python' },
+        advanced:     { chapters: 8,  hours: 9.0, theme: 'theme-python' }
       }
     },
     powerquery: {
@@ -258,9 +260,9 @@
       icon: 'image/Microsoft_Office_Excel_Logo.svg',
       themeClass: 't-powerquery',
       levels: {
-        beginner:     { chapters: 13, hours: 6.8, price: 'RM 199', theme: 'theme-powerquery' },
-        intermediate: { chapters: 8,  hours: 6.5, price: 'RM 249', theme: 'theme-powerquery' },
-        advanced:     { chapters: 8,  hours: 8.0, price: 'RM 299', theme: 'theme-powerquery' }
+        beginner:     { chapters: 13, hours: 6.8, theme: 'theme-powerquery' },
+        intermediate: { chapters: 8,  hours: 6.5, theme: 'theme-powerquery' },
+        advanced:     { chapters: 8,  hours: 8.0, theme: 'theme-powerquery' }
       }
     },
     powerbi: {
@@ -268,9 +270,9 @@
       icon: 'image/power-bi-icon.svg',
       themeClass: 't-powerbi',
       levels: {
-        beginner:     { chapters: 15, hours: 9.0, price: 'RM 199', theme: 'theme-powerbi' },
-        intermediate: { chapters: 8,  hours: 7.5, price: 'RM 249', theme: 'theme-powerbi' },
-        advanced:     { chapters: 8,  hours: 9.0, price: 'RM 299', theme: 'theme-powerbi' }
+        beginner:     { chapters: 15, hours: 9.0, theme: 'theme-powerbi' },
+        intermediate: { chapters: 8,  hours: 7.5, theme: 'theme-powerbi' },
+        advanced:     { chapters: 8,  hours: 9.0, theme: 'theme-powerbi' }
       }
     },
     automate: {
@@ -278,12 +280,20 @@
       icon: 'image/PowerAutomate_scalable.svg',
       themeClass: 't-automate',
       levels: {
-        beginner:     { chapters: 10, hours: 5.7, price: 'RM 149', theme: 'theme-automate' },
-        intermediate: { chapters: 8,  hours: 6.5, price: 'RM 199', theme: 'theme-automate' },
-        advanced:     { chapters: 8,  hours: 8.0, price: 'RM 249', theme: 'theme-automate' }
+        beginner:     { chapters: 10, hours: 5.7, theme: 'theme-automate' },
+        intermediate: { chapters: 8,  hours: 6.5, theme: 'theme-automate' },
+        advanced:     { chapters: 8,  hours: 8.0, theme: 'theme-automate' }
       }
     }
   };
+
+  /* Add each price from prices.js */
+  for (const [course, c] of Object.entries(COURSES)) {
+    for (const [level, info] of Object.entries(c.levels)) {
+      const amount = PRICES[course][level];
+      info.price = `RM ${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
+    }
+  }
 
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
