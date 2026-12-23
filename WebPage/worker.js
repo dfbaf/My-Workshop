@@ -49,14 +49,26 @@ export default {
       billTo: name,
       billEmail: email,
       billPhone: phone,
-      billPaymentChannel: '0',                        // FPX only
-      billExpiryDays: '3'
+      billPaymentChannel: '0',                        // FPX (online banking)
+      billExpiryDays: '3',
+      enableDuitNowQR: '1',                           // also offer DuitNow QR
+      chargeDuitNowQR: '0'                            // you pay the QR fee ('1' = student pays)
     });
 
     // toyyibPay returns HTTP 200 even on failure, so check the body.
     try {
-      const res = await fetch(`${env.TOYYIB_URL}/index.php/api/createBill`, { method: 'POST', body: form });
-      const text = await res.text();
+      const createBill = async () => {
+        const res = await fetch(`${env.TOYYIB_URL}/index.php/api/createBill`, { method: 'POST', body: form });
+        return res.text();
+      };
+      let text = await createBill();
+      // If DuitNow QR is not activated yet, still let the student pay by FPX.
+      if (text.includes('DuitNow QR is not activated')) {
+        console.log('DuitNow QR is not activated on this toyyibPay account; using FPX only');
+        form.delete('enableDuitNowQR');
+        form.delete('chargeDuitNowQR');
+        text = await createBill();
+      }
       let code;
       try { code = JSON.parse(text)?.[0]?.BillCode; } catch { /* plain-text error */ }
       if (!code) { console.log('createBill failed:', text); return reply({ error: 'Payment could not be started.' }, 502); }
