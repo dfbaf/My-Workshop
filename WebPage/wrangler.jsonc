@@ -8,8 +8,8 @@
     "run_worker_first": ["/api/*"]
   },
   "vars": {
-    "TOYYIB_URL": "https://dev.toyyibpay.com",
-    "TOYYIB_CATEGORY": "ymsfa5k5"
+    "TOYYIB_URL": "https://toyyibpay.com",
+    "TOYYIB_CATEGORY": "pe8qmwoz"
   },
   "observability": { "enabled": true }
 }
