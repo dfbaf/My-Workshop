@@ -5,5 +5,6 @@ export const PRICES = {
   python:     { beginner: 199, intermediate: 249, advanced: 299 },
   powerquery: { beginner: 199, intermediate: 249, advanced: 299 },
   powerbi:    { beginner: 199, intermediate: 249, advanced: 299 },
-  automate:   { beginner: 149, intermediate: 199, advanced: 249 }
+  automate:   { beginner: 149, intermediate: 199, advanced: 249 },
+  career:     { beginner: 149, intermediate: 249, advanced: 399 }
 };

@@ -144,8 +144,33 @@
   </div>
 
   <div class="highlight cta-box" id="book">
-    <h3>Ready for a stronger resume and LinkedIn?</h3>
-    <p><a class="btn btn-primary" href="mailto:hello@yourdomain.com?subject=Career%20Support%20Enquiry">Book your free review <span class="arr">→</span></a></p>
+    <div class="cta-header">
+      <h3>Ready for a stronger resume and LinkedIn?</h3>
+      <p>Pick a package — recruiter-approved support tailored to your job search.</p>
+    </div>
+
+    <div class="price-tiers">
+      <div class="price-tier">
+        <span class="tier-level">Starter</span>
+        <span class="tier-price" data-price="career" data-level="beginner">—</span>
+        <span class="tier-meta">Resume rewrite · 1 revision round</span>
+      </div>
+      <div class="price-tier">
+        <span class="tier-level">Standard</span>
+        <span class="tier-price" data-price="career" data-level="intermediate">—</span>
+        <span class="tier-meta">Resume + LinkedIn + narrative coaching</span>
+      </div>
+      <div class="price-tier">
+        <span class="tier-level">Complete</span>
+        <span class="tier-price" data-price="career" data-level="advanced">—</span>
+        <span class="tier-meta">Everything + interview prep &amp; strategy session</span>
+      </div>
+    </div>
+
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="mailto:hello@yourdomain.com?subject=Career%20Support%20Enquiry">Book your free review <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="#packages">Compare packages <span class="arr">→</span></a>
+    </div>
     <p><small><span class="todo">[Replace with your booking or WhatsApp link]</span></small></p>
   </div>
 
@@ -177,5 +202,17 @@
 </footer>
 <button class="to-top" aria-label="Back to top">↑</button>
 <script src="script.js"></script>
+<script type="module">
+import { PRICES } from './prices.js';
+
+const fmt = n => `RM ${Number.isInteger(n) ? n : n.toFixed(2)}`;
+
+document.querySelectorAll('[data-price]').forEach(el => {
+  const course = el.dataset.price;
+  const level = el.dataset.level || 'beginner';
+  const amount = PRICES?.[course]?.[level];
+  if (amount != null) el.textContent = fmt(amount);
+});
+</script>
 </body>
 </html>
