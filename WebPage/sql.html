@@ -576,7 +576,7 @@
     <h2>Your Instructor</h2>
     <p><strong>Danial Fahim</strong> teaches working professionals how to automate repetitive office work and analyse data with tools they already have.</p>
     <p><span class="todo">[Add 2–3 credentials: current role, years of experience, number of people trained, notable employers or results]</span></p>
-    <p><span class="todo">[Add a short teaching-style line, e.g. “Every concept is shown on real business data, never toy examples.”]</span></p>
+    <p><span class="todo">[Add a short teaching-style line, e.g. “Every concept is shown on real office data, never toy examples.”]</span></p>
   </div>
 
   <div class="workshop-card list-single">
@@ -604,10 +604,33 @@
   </div>
 
   <div class="highlight cta-box" id="enrol">
-    <h3>Ready to start?</h3>
-    <p>Beginner · Intermediate · Advanced — self-paced, certificate of completion</p>
-    <p><strong>Price:</strong> <span class="todo">[Add price, e.g. RM 199]</span> &nbsp; <strong>Launch offer:</strong> <span class="todo">[Optional early-bird price and end date]</span></p>
-    <p><a class="btn btn-primary" href="enrol.html?course=sql&amp;level=beginner">Enrol now <span class="arr">→</span></a></p>
+    <div class="cta-header">
+      <h3>Ready to start?</h3>
+      <p>Pick your level — self-paced online, includes certificate &amp; practice files.</p>
+    </div>
+
+    <div class="price-tiers">
+      <div class="price-tier">
+        <span class="tier-level">Beginner</span>
+        <span class="tier-price" data-price="sql" data-level="beginner">—</span>
+        <span class="tier-meta">10 chapters · ~6.2 hrs</span>
+      </div>
+      <div class="price-tier">
+        <span class="tier-level">Intermediate</span>
+        <span class="tier-price" data-price="sql" data-level="intermediate">—</span>
+        <span class="tier-meta">8 chapters · ~7.4 hrs</span>
+      </div>
+      <div class="price-tier">
+        <span class="tier-level">Advanced</span>
+        <span class="tier-price" data-price="sql" data-level="advanced">—</span>
+        <span class="tier-meta">8 chapters · ~8.7 hrs</span>
+      </div>
+    </div>
+
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="enrol.html?course=sql&amp;level=beginner">Enrol in Beginner <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="enrol.html?course=sql">Compare levels <span class="arr">→</span></a>
+    </div>
   </div>
 
   <p class="footer-quote">
@@ -638,5 +661,17 @@
 </footer>
 <button class="to-top" aria-label="Back to top">↑</button>
 <script src="script.js"></script>
+<script type="module">
+import { PRICES } from './prices.js';
+
+const fmt = n => `RM ${Number.isInteger(n) ? n : n.toFixed(2)}`;
+
+document.querySelectorAll('[data-price]').forEach(el => {
+  const course = el.dataset.price;
+  const level = el.dataset.level || 'beginner';
+  const amount = PRICES?.[course]?.[level];
+  if (amount != null) el.textContent = fmt(amount);
+});
+</script>
 </body>
 </html>
