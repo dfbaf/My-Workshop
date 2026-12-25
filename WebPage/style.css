@@ -1011,3 +1011,38 @@ details.chapter > summary h2 {
 details.chapter > summary h2::before {
   display: none !important;
 }
+
+/* =====================================================================
+   Level pick boxes — identical height & responsive meta (all courses)
+   ===================================================================== */
+.level-pick .pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: .3rem;
+  min-height: 96px;
+  padding: 1rem 1.1rem;
+  overflow: hidden;
+}
+.level-pick .pick > span:not(.pick-check) {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  width: 100%;
+  min-width: 0;
+}
+.level-pick .pick b {
+  padding-right: 1.8rem; /* leaves room for the top-right check circle */
+  font-size: .96rem;
+}
+.level-pick .pick small {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font-size: .76rem;
+  line-height: 1.35;
+  white-space: normal;      /* allows wrapping inside the box */
+  overflow-wrap: anywhere;  /* breaks long text cleanly if needed */
+  word-break: normal;
+}

@@ -66,31 +66,37 @@
           <label class="pick t-sql">
             <input type="radio" name="course" value="sql" required>
             <span class="pick-icon"><img src="image/sql-icon.svg" alt=""></span>
-            <span><b>SQL</b><small>10 chapters · 3 levels</small></span>
+            <span><b>SQL</b></span>
             <span class="pick-check" aria-hidden="true">✓</span>
           </label>
           <label class="pick t-python">
             <input type="radio" name="course" value="python" required>
             <span class="pick-icon"><img src="image/Python-logo-notext.svg" alt=""></span>
-            <span><b>Python</b><small>11 chapters · 3 levels</small></span>
+            <span><b>Python</b></span>
             <span class="pick-check" aria-hidden="true">✓</span>
           </label>
           <label class="pick t-powerquery">
             <input type="radio" name="course" value="powerquery" required>
             <span class="pick-icon"><img src="image/Microsoft_Office_Excel_Logo.svg" alt=""></span>
-            <span><b>Power Query</b><small>13 chapters · 3 levels</small></span>
+            <span><b>Power Query</b></span>
             <span class="pick-check" aria-hidden="true">✓</span>
           </label>
           <label class="pick t-powerbi">
             <input type="radio" name="course" value="powerbi" required>
             <span class="pick-icon"><img src="image/power-bi-icon.svg" alt=""></span>
-            <span><b>Power BI</b><small>15 chapters · 3 levels</small></span>
+            <span><b>Power BI</b></span>
             <span class="pick-check" aria-hidden="true">✓</span>
           </label>
           <label class="pick t-automate">
             <input type="radio" name="course" value="automate" required>
             <span class="pick-icon"><img src="image/PowerAutomate_scalable.svg" alt=""></span>
-            <span><b>Power Automate</b><small>10 chapters · 3 levels</small></span>
+            <span><b>Power Automate</b></span>
+            <span class="pick-check" aria-hidden="true">✓</span>
+          </label>
+          <label class="pick t-career">
+            <input type="radio" name="course" value="career" required>
+            <span class="pick-icon"><img src="image/LinkedIn_icon.svg.png" alt=""></span>
+            <span><b>Career Support</b></span>
             <span class="pick-check" aria-hidden="true">✓</span>
           </label>
         </div>
@@ -102,34 +108,22 @@
         <div class="pick-grid level-pick" id="level-picker">
           <label class="pick">
             <input type="radio" name="level" value="beginner" required>
-            <span><b>Beginner</b><small id="lvl-beginner-meta">—</small></span>
+            <span><b id="lvl-beginner-label">Beginner</b><small id="lvl-beginner-meta">—</small></span>
             <span class="pick-check" aria-hidden="true">✓</span>
           </label>
           <label class="pick">
             <input type="radio" name="level" value="intermediate" required>
-            <span><b>Intermediate</b><small id="lvl-intermediate-meta">—</small></span>
+            <span><b id="lvl-intermediate-label">Intermediate</b><small id="lvl-intermediate-meta">—</small></span>
             <span class="pick-check" aria-hidden="true">✓</span>
           </label>
           <label class="pick">
             <input type="radio" name="level" value="advanced" required>
-            <span><b>Advanced</b><small id="lvl-advanced-meta">—</small></span>
+            <span><b id="lvl-advanced-label">Advanced</b><small id="lvl-advanced-meta">—</small></span>
             <span class="pick-check" aria-hidden="true">✓</span>
           </label>
         </div>
 
-        <!-- Level-specific additional information -->
-        <div class="enrol-extra" data-for="beginner">
-          <p><strong>Beginner — additional information:</strong> no prior experience required. Sample files are provided and each level is self-paced.</p>
-          <p>You'll finish with one working project you can add to your portfolio.</p>
-        </div>
-        <div class="enrol-extra" data-for="intermediate" hidden>
-          <p><strong>Intermediate — additional information:</strong> you should have completed the Beginner level (or have equivalent hands-on experience). Projects get more realistic and cover reporting practices you'll meet on the job.</p>
-        </div>
-        <div class="enrol-extra" data-for="advanced" hidden>
-          <p><strong>Advanced — additional information:</strong> aimed at working professionals. Some chapters use paid/enterprise features (deployment, governance, performance at scale) — free or trial alternatives are noted where possible.</p>
-        </div>
-
-        <!-- Course × level specifics -->
+        <!-- Dynamic level details (course + level specific) -->
         <div class="enrol-extra" id="level-detail" hidden></div>
       </section>
 
@@ -284,7 +278,31 @@ import { PRICES } from './prices.js';   /* edit prices in prices.js */
         intermediate: { chapters: 8,  hours: 6.5, theme: 'theme-automate' },
         advanced:     { chapters: 8,  hours: 8.0, theme: 'theme-automate' }
       }
+    },
+    career: {
+      name: 'Career Support',
+      icon: 'image/LinkedIn_icon.svg.png',
+      themeClass: 't-career',
+      levelLabels: { beginner: 'Starter', intermediate: 'Standard', advanced: 'Complete' },
+      levels: {
+        beginner:     { chapters: 'Resume rewrite',     hours: 1.0, theme: 'theme-recruitment' },
+        intermediate: { chapters: 'Resume + LinkedIn',  hours: 2.0, theme: 'theme-recruitment' },
+        advanced:     { chapters: 'Full support',       hours: 3.0, theme: 'theme-recruitment' }
+      }
     }
+  };
+
+  /* Dynamic detail copy for every level */
+  const LEVEL_DETAILS = {
+    beginner:     'no prior experience required. Sample files are provided and each level is self-paced. You’ll finish with one working project you can add to your portfolio.',
+    intermediate: 'you should have completed the Beginner level (or have equivalent hands-on experience). Projects get more realistic and cover reporting practices you’ll meet on the job.',
+    advanced:     'aimed at working professionals. Some chapters use paid/enterprise features (deployment, governance, performance at scale) — free or trial alternatives are noted where possible.'
+  };
+
+  const CAREER_DETAILS = {
+    beginner:     'ATS-friendly resume rewrite + one revision round.',
+    intermediate: 'Resume + LinkedIn makeover plus career-narrative coaching.',
+    advanced:     'Everything in Standard plus interview prep and a job-search strategy session.'
   };
 
   /* Add each price from prices.js */
@@ -308,7 +326,6 @@ import { PRICES } from './prices.js';   /* edit prices in prices.js */
   const sumHours = $('#sum-hours');
   const sumPrice = $('#sum-price');
   const levelDetail = $('#level-detail');
-  const levelExtras = $$('.enrol-extra[data-for]');
 
   function getSelected(name) {
     const el = form.querySelector(`input[name="${name}"]:checked`);
@@ -328,21 +345,30 @@ import { PRICES } from './prices.js';   /* edit prices in prices.js */
     if (l && ['beginner', 'intermediate', 'advanced'].includes(l)) setRadio('level', l);
   }
 
+  function levelLabel(courseKey, level) {
+    const c = COURSES[courseKey];
+    if (c && c.levelLabels && c.levelLabels[level]) return c.levelLabels[level];
+    return level[0].toUpperCase() + level.slice(1);
+  }
+
   function syncLevelLabels() {
     const course = getSelected('course');
     const c = COURSES[course];
     ['beginner', 'intermediate', 'advanced'].forEach(l => {
       const meta = document.getElementById(`lvl-${l}-meta`);
+      const labelEl = document.getElementById(`lvl-${l}-label`);
+      if (labelEl) {
+        labelEl.textContent = course ? levelLabel(course, l) : (l[0].toUpperCase() + l.slice(1));
+      }
       if (!meta) return;
       if (!c) { meta.textContent = '—'; return; }
       const info = c.levels[l];
-      meta.textContent = `${info.chapters} ch · ~${info.hours.toFixed(1)} hrs · ${info.price}`;
+      if (course === 'career') {
+        meta.textContent = `${info.chapters} · ${info.price}`;
+      } else {
+        meta.textContent = `${info.chapters} ch · ~${info.hours.toFixed(1)} hrs · ${info.price}`;
+      }
     });
-  }
-
-  function syncExtras() {
-    const level = getSelected('level');
-    levelExtras.forEach(el => { el.hidden = el.dataset.for !== level; });
   }
 
   function syncDetail() {
@@ -352,17 +378,19 @@ import { PRICES } from './prices.js';   /* edit prices in prices.js */
 
     const c = COURSES[course];
     const info = c.levels[level];
+    const label = levelLabel(course, level);
 
-    const copy = {
-      beginner:     'Beginner — additional information: no prior experience required. Sample files are provided and the level is self-paced.',
-      intermediate: 'Intermediate — additional information: complete the Beginner level first (or have equivalent hands-on experience). Projects are more realistic and job-focused.',
-      advanced:     'Advanced — additional information: aimed at working professionals. Some chapters reference paid/enterprise features (free/trial alternatives noted where possible).'
-    };
+    if (course === 'career') {
+      levelDetail.innerHTML =
+        `<p><strong>${label} — what's included:</strong> ${CAREER_DETAILS[level]}</p>
+         <p><strong>Price:</strong> ${info.price}</p>`;
+    } else {
+      levelDetail.innerHTML =
+        `<p><strong>${c.name} · ${label}</strong> — ${info.chapters} chapters · ~${info.hours.toFixed(1)} hrs · ${info.price}</p>
+         <p><strong>${label} — additional information:</strong> ${LEVEL_DETAILS[level]}</p>`;
+    }
 
     levelDetail.hidden = false;
-    levelDetail.innerHTML =
-      `<p><strong>${c.name} · ${level[0].toUpperCase() + level.slice(1)}</strong> — ${info.chapters} chapters · ~${info.hours.toFixed(1)} hrs · ${info.price}</p>
-       <p>${copy[level]}</p>`;
   }
 
   function syncSummary() {
@@ -380,14 +408,14 @@ import { PRICES } from './prices.js';   /* edit prices in prices.js */
     }
     const c = COURSES[course];
     sumName.textContent = c.name;
-    sumSub.textContent = level ? `${level[0].toUpperCase() + level.slice(1)} level` : 'Choose a level';
+    sumSub.textContent = level ? `${levelLabel(course, level)}` : 'Choose a level';
     sumIcon.src = c.icon;
 
     if (level) {
       const info = c.levels[level];
-      sumLevel.textContent = level[0].toUpperCase() + level.slice(1);
+      sumLevel.textContent = levelLabel(course, level);
       sumChapters.textContent = String(info.chapters);
-      sumHours.textContent = `~${info.hours.toFixed(1)} hrs`;
+      sumHours.textContent = course === 'career' ? '—' : `~${info.hours.toFixed(1)} hrs`;
       sumPrice.textContent = info.price;
     } else {
       sumLevel.textContent = '—';
@@ -398,13 +426,15 @@ import { PRICES } from './prices.js';   /* edit prices in prices.js */
 
     /* Theme the whole page to match the chosen course */
     const body = document.body;
-    body.classList.remove('theme-sql', 'theme-python', 'theme-powerquery', 'theme-powerbi', 'theme-automate');
+    body.classList.remove(
+      'theme-sql', 'theme-python', 'theme-powerquery', 'theme-powerbi',
+      'theme-automate', 'theme-recruitment'
+    );
     body.classList.add(c.levels[level || 'beginner'].theme);
   }
 
   function syncAll() {
     syncLevelLabels();
-    syncExtras();
     syncDetail();
     syncSummary();
   }
