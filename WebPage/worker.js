@@ -4,12 +4,63 @@
 
 // Prices are edited in prices.js
 import { PRICES } from './prices.js';
+import { DurableObject } from 'cloudflare:workers';
 
-const NAMES = { sql: 'SQL', python: 'Python', powerquery: 'Power Query', powerbi: 'Power BI', automate: 'Power Automate' };
+const NAMES = { sql: 'SQL', python: 'Python', powerquery: 'Power Query', powerbi: 'Power BI', automate: 'Power Automate', career: 'Career Support' };
+
+// Keeps the visit total. One shared counter for the whole website.
+export class VisitCounter extends DurableObject {
+  async count(add) {
+    let total = (await this.ctx.storage.get('total')) || 0;
+    if (add) await this.ctx.storage.put('total', ++total);
+    return total;
+  }
+}
+
+// Asks toyyibPay for the real status. The status in the web address can be edited
+// by anyone, so it is never used to show a success page.
+async function paymentReturn(url, env) {
+  const code = url.searchParams.get('billcode') ?? '';
+  let state = url.searchParams.get('status_id') === '3' ? 'failed' : 'pending';
+
+  if (/^[A-Za-z0-9]{4,40}$/.test(code)) {
+    try {
+      const res = await fetch(`${env.TOYYIB_URL}/index.php/api/getBillTransactions`, {
+        method: 'POST', body: new URLSearchParams({ billCode: code })
+      });
+      const list = await res.json();
+      // 1 = paid, 2 or 4 = pending, 3 = unsuccessful
+      const seen = new Set(list.map(t => String(t.billpaymentStatus)));
+      if (seen.has('1')) state = 'success';
+      else if (seen.has('2') || seen.has('4')) state = 'pending';
+      else if (seen.has('3')) state = 'failed';
+    } catch (err) {
+      console.log('status check failed:', err.message);
+    }
+  }
+
+  const page = new URL(`/payment-${state}.html`, url.origin);
+  if (code) page.searchParams.set('ref', code);
+  // Course and level let the "Try again" button reopen the same choice.
+  const order = /^HOH-([a-z]+)-([a-z]+)-\d+$/.exec(url.searchParams.get('order_id') ?? '');
+  if (order) { page.searchParams.set('course', order[1]); page.searchParams.set('level', order[2]); }
+  return Response.redirect(page.href, 302);
+}
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // Visit counter: POST adds one visit, GET only reads the total.
+    if (url.pathname === '/api/visits') {
+      const add = request.method === 'POST' && request.headers.get('Origin') === url.origin;
+      const counter = env.VISITS.get(env.VISITS.idFromName('site'));
+      return Response.json({ total: await counter.count(add) }, { headers: { 'Cache-Control': 'no-store' } });
+    }
+
+    // toyyibPay sends the student here after payment.
+    if (url.pathname === '/api/return') return paymentReturn(url, env);
+
     if (url.pathname !== '/api/pay') return env.ASSETS.fetch(request);
 
     const reply = (body, status = 200) => Response.json(body, { status });
@@ -43,9 +94,9 @@ export default {
       billPriceSetting: '1',
       billPayorInfo: '1',
       billAmount: String(amount),
-      billReturnUrl: `${url.origin}/enrol.html`,
+      billReturnUrl: `${url.origin}/api/return`,
       billCallbackUrl: '',
-      billExternalReferenceNo: `HOH${Date.now()}`,
+      billExternalReferenceNo: `HOH-${d.course}-${d.level}-${Date.now()}`,
       billTo: name,
       billEmail: email,
       billPhone: phone,
