@@ -3,7 +3,7 @@
 // TOYYIB_SECRET is added in Cloudflare as a Secret. Never write it in a file.
 
 // Level names and prices are edited in prices.js
-import { PLANS, PRICES } from './prices.js';
+import { getLevelName, PRICES } from './prices.js';
 import { DurableObject } from 'cloudflare:workers';
 
 const NAMES = { sql: 'SQL', python: 'Python', powerquery: 'Power Query', powerbi: 'Power BI', automate: 'Power Automate', career: 'Career Support' };
@@ -95,7 +95,7 @@ export default {
     }
 
     // toyyibPay allows max 30 characters: letters, numbers, spaces, _
-    const title = `${NAMES[d.course]} ${PLANS[d.course][d.level].name}`.replace(/[^A-Za-z0-9 _]/g, '').slice(0, 30);
+    const title = `${NAMES[d.course]} ${getLevelName(d.course, d.level)}`.replace(/[^A-Za-z0-9 _]/g, '').slice(0, 30);
     const form = new URLSearchParams({
       userSecretKey: env.TOYYIB_SECRET,
       categoryCode: env.TOYYIB_CATEGORY,
