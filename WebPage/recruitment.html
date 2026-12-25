@@ -107,11 +107,10 @@
   <div class="workshop-card list-single" id="packages">
     <h2>Packages</h2>
     <ul>
-      <li class="check"><strong>Starter — Resume Rewrite:</strong> ATS-friendly resume + one revision round. <span class="todo">[price]</span></li>
-      <li class="check"><strong>Standard — Resume + LinkedIn:</strong> both documents plus career-narrative coaching. <span class="todo">[price]</span></li>
-      <li class="check"><strong>Complete — Full Job-Search Support:</strong> everything above plus interview prep and a job-search strategy session. <span class="todo">[price]</span></li>
+      <li class="check"><strong><span data-career-level="beginner">Starter</span> — Resume Rewrite:</strong> ATS-friendly resume + one revision round.</li>
+      <li class="check"><strong><span data-career-level="intermediate">Standard</span> — Resume + LinkedIn:</strong> both documents plus career-narrative coaching.</li>
+      <li class="check"><strong><span data-career-level="advanced">Complete</span> — Full Job-Search Support:</strong> everything above plus interview prep and a job-search strategy session.</li>
     </ul>
-    <p>Turnaround: <span class="todo">[e.g. 5 working days per document]</span> · Free review: first 10 applicants <span class="todo">[add end date]</span></p>
   </div>
 
   <div class="workshop-card list-single" id="card2">
@@ -126,11 +125,6 @@
     </ul>
   </div>
 
-  <div class="workshop-card list-single">
-    <h2>About Your Coach</h2>
-    <p><strong>Nur Hidayah Merican</strong> is a Technical Recruiter who screens hundreds of resumes every month.</p>
-    <p><span class="todo">[Add years in recruitment, industries covered, number of resumes or profiles improved, and one success story with permission]</span></p>
-  </div>
 
   <div class="workshop-card list-single">
     <h2>Frequently Asked Questions</h2>
@@ -151,19 +145,19 @@
 
     <div class="price-tiers">
       <div class="price-tier">
-        <span class="tier-level">Starter</span>
+        <span class="tier-level"></span>
         <span class="tier-price" data-price="career" data-level="beginner">—</span>
-        <span class="tier-meta">Resume rewrite · 1 revision round</span>
+        <span class="tier-meta">Resume Review & Reformat</span>
       </div>
       <div class="price-tier">
-        <span class="tier-level">Standard</span>
+        <span class="tier-level"></span>
         <span class="tier-price" data-price="career" data-level="intermediate">—</span>
-        <span class="tier-meta">Resume + LinkedIn + narrative coaching</span>
+        <span class="tier-meta">LinkedIn Review & Redo</span>
       </div>
       <div class="price-tier">
-        <span class="tier-level">Complete</span>
+        <span class="tier-level"></span>
         <span class="tier-price" data-price="career" data-level="advanced">—</span>
-        <span class="tier-meta">Everything + interview prep &amp; strategy session</span>
+        <span class="tier-meta">Resume & LinkedIn Review + Reformat + Free IV Prep</span>
       </div>
     </div>
 
@@ -171,7 +165,6 @@
       <a class="btn btn-primary" href="mailto:hello@yourdomain.com?subject=Career%20Support%20Enquiry">Book your free review <span class="arr">→</span></a>
       <a class="btn btn-ghost" href="#packages">Compare packages <span class="arr">→</span></a>
     </div>
-    <p><small><span class="todo">[Replace with your booking or WhatsApp link]</span></small></p>
   </div>
 
   <p class="footer-quote">
@@ -203,16 +196,8 @@
 <button class="to-top" aria-label="Back to top">↑</button>
 <script src="script.js"></script>
 <script type="module">
-import { PRICES } from './prices.js';
-
-const fmt = n => `RM ${Number.isInteger(n) ? n : n.toFixed(2)}`;
-
-document.querySelectorAll('[data-price]').forEach(el => {
-  const course = el.dataset.price;
-  const level = el.dataset.level || 'beginner';
-  const amount = PRICES?.[course]?.[level];
-  if (amount != null) el.textContent = fmt(amount);
-});
+import { renderCoursePricing } from './prices.js';
+renderCoursePricing('career');
 </script>
 </body>
 </html>

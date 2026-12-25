@@ -219,7 +219,7 @@
 <button class="to-top" aria-label="Back to top">↑</button>
 <script src="script.js"></script>
 <script type="module">
-import { PRICES } from './prices.js';   /* edit prices in prices.js */
+import { PRICES, getLevelName } from './prices.js';   /* edit prices and level names in prices.js */
 
 /* ---------- Enrol page logic (course × level aware) ---------- */
 (() => {
@@ -283,7 +283,6 @@ import { PRICES } from './prices.js';   /* edit prices in prices.js */
       name: 'Career Support',
       icon: 'image/LinkedIn_icon.svg.png',
       themeClass: 't-career',
-      levelLabels: { beginner: 'Starter', intermediate: 'Standard', advanced: 'Complete' },
       levels: {
         beginner:     { chapters: 'Resume rewrite',     hours: 1.0, theme: 'theme-recruitment' },
         intermediate: { chapters: 'Resume + LinkedIn',  hours: 2.0, theme: 'theme-recruitment' },
@@ -302,7 +301,7 @@ import { PRICES } from './prices.js';   /* edit prices in prices.js */
   const CAREER_DETAILS = {
     beginner:     'ATS-friendly resume rewrite + one revision round.',
     intermediate: 'Resume + LinkedIn makeover plus career-narrative coaching.',
-    advanced:     'Everything in Standard plus interview prep and a job-search strategy session.'
+    advanced:     `Everything in ${getLevelName('career', 'intermediate')} plus interview prep and a job-search strategy session.`
   };
 
   /* Add each price from prices.js */
@@ -346,9 +345,7 @@ import { PRICES } from './prices.js';   /* edit prices in prices.js */
   }
 
   function levelLabel(courseKey, level) {
-    const c = COURSES[courseKey];
-    if (c && c.levelLabels && c.levelLabels[level]) return c.levelLabels[level];
-    return level[0].toUpperCase() + level.slice(1);
+    return getLevelName(courseKey, level);
   }
 
   function syncLevelLabels() {

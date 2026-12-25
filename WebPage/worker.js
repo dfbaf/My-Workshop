@@ -1,19 +1,22 @@
 // Serves the website and creates toyyibPay bills at /api/pay.
-// TOYYIB_URL and TOYYIB_CATEGORY are set in wrangler.jsonc.
+// TOYYIB_URL and TOYYIB_CATEGORY are set in the Cloudflare dashboard.
 // TOYYIB_SECRET is added in Cloudflare as a Secret. Never write it in a file.
 
-// Prices are edited in prices.js
-import { PRICES } from './prices.js';
+// Level names and prices are edited in prices.js
+import { PLANS, PRICES } from './prices.js';
 import { DurableObject } from 'cloudflare:workers';
 
 const NAMES = { sql: 'SQL', python: 'Python', powerquery: 'Power Query', powerbi: 'Power BI', automate: 'Power Automate', career: 'Career Support' };
 
-// Keeps the visit total. One shared counter for the whole website.
+// Stores the homepage page-view total.
 export class VisitCounter extends DurableObject {
   async count(add) {
-    let total = (await this.ctx.storage.get('total')) || 0;
-    if (add) await this.ctx.storage.put('total', ++total);
-    return total;
+    return this.ctx.storage.transaction(async storage => {
+      const total = Number(await storage.get('total')) || 0;
+      const nextTotal = add ? total + 1 : total;
+      if (add) await storage.put('total', nextTotal);
+      return nextTotal;
+    });
   }
 }
 
@@ -51,9 +54,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Visit counter: POST adds one visit, GET only reads the total.
+    // Count homepage page views: POST adds one, GET only reads the total.
     if (url.pathname === '/api/visits') {
-      const add = request.method === 'POST' && request.headers.get('Origin') === url.origin;
+      if (request.method !== 'GET' && request.method !== 'POST') {
+        return Response.json({ error: 'Method not allowed' }, { status: 405, headers: { Allow: 'GET, POST' } });
+      }
+      const add = request.method === 'POST';
+      if (add && request.headers.get('Origin') !== url.origin) {
+        return Response.json({ error: 'Not allowed' }, { status: 403 });
+      }
       const counter = env.VISITS.get(env.VISITS.idFromName('site'));
       return Response.json({ total: await counter.count(add) }, { headers: { 'Cache-Control': 'no-store' } });
     }
@@ -85,7 +94,8 @@ export default {
       return reply({ error: 'Please check your course, level, name, email and phone.' }, 400);
     }
 
-    const title = `${NAMES[d.course]} ${d.level}`;   // max 30: letters, numbers, spaces, _
+    // toyyibPay allows max 30 characters: letters, numbers, spaces, _
+    const title = `${NAMES[d.course]} ${PLANS[d.course][d.level].name}`.replace(/[^A-Za-z0-9 _]/g, '').slice(0, 30);
     const form = new URLSearchParams({
       userSecretKey: env.TOYYIB_SECRET,
       categoryCode: env.TOYYIB_CATEGORY,

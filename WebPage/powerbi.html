@@ -48,7 +48,7 @@
 <header class="hero">
   <div class="container">
     <div class="hero-orb"><img src="image/power-bi-icon.svg" alt="Power BI logo" class="logo"></div>
-    <p class="eyebrow">Course · Beginner · Intermediate · Advanced</p>
+    <p class="eyebrow" data-level-list>Course · Beginner · Intermediate · Advanced</p>
     <h1>Power BI: Build Automated Reports</h1>
     <p class="subtitle">A data-roles-focused course: from raw Excel/CSV files to dashboards that refresh themselves</p>
     <div class="hero-chips" id="hero-chips">
@@ -627,13 +627,6 @@
   </div>
 
   <div class="workshop-card list-single">
-    <h2>Your Instructor</h2>
-    <p><strong>Danial Fahim</strong> teaches working professionals how to automate repetitive office work and analyse data with tools they already have.</p>
-    <p><span class="todo">[Add 2–3 credentials: current role, years of experience, number of people trained, notable employers or results]</span></p>
-    <p><span class="todo">[Add a short teaching-style line, e.g. “Every concept is shown on real office data, never toy examples.”]</span></p>
-  </div>
-
-  <div class="workshop-card list-single">
     <h2>Course Files &amp; Resources</h2>
     <ul>
       <li class="check">Sample Excel/CSV sales files, region mapping and date table</li>
@@ -664,17 +657,17 @@
 
     <div class="price-tiers">
       <div class="price-tier">
-        <span class="tier-level">Beginner</span>
+        <span class="tier-level"></span>
         <span class="tier-price" data-price="powerbi" data-level="beginner">—</span>
         <span class="tier-meta">15 chapters · ~9.0 hrs</span>
       </div>
       <div class="price-tier">
-        <span class="tier-level">Intermediate</span>
+        <span class="tier-level"></span>
         <span class="tier-price" data-price="powerbi" data-level="intermediate">—</span>
         <span class="tier-meta">8 chapters · ~7.5 hrs</span>
       </div>
       <div class="price-tier">
-        <span class="tier-level">Advanced</span>
+        <span class="tier-level"></span>
         <span class="tier-price" data-price="powerbi" data-level="advanced">—</span>
         <span class="tier-meta">8 chapters · ~9.0 hrs</span>
       </div>
@@ -715,15 +708,7 @@
 <button class="to-top" aria-label="Back to top">↑</button>
 <script src="script.js"></script>
 <script type="module">
-import { PRICES } from './prices.js';
-
-const fmt = n => `RM ${Number.isInteger(n) ? n : n.toFixed(2)}`;
-
-document.querySelectorAll('[data-price]').forEach(el => {
-  const course = el.dataset.price;
-  const level = el.dataset.level || 'beginner';
-  const amount = PRICES?.[course]?.[level];
-  if (amount != null) el.textContent = fmt(amount);
-});
+import { renderCoursePricing } from './prices.js';
+renderCoursePricing('powerbi');
 </script></body>
 </html>

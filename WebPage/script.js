@@ -15,6 +15,7 @@
     initSpotlight();
     initTilt();
     initCounters();
+    initVisitCount();
     initToTop();
     initChapters();
     initLevels();
@@ -156,6 +157,25 @@
     if (!('IntersectionObserver' in window)) { nums.forEach(run); return; }
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: .6 });
     nums.forEach(n => io.observe(n));
+  }
+
+  async function initVisitCount() {
+    const count = document.querySelector('[data-visit-count]');
+    if (!count) return;
+
+    try {
+      const response = await fetch('/api/visits', { method: 'POST', cache: 'no-store' });
+      if (!response.ok) throw new Error(`Visitor count request failed (${response.status})`);
+      const data = await response.json();
+      if (!Number.isSafeInteger(data.total) || data.total < 0) {
+        throw new Error('Visitor count response was invalid');
+      }
+      count.textContent = data.total.toLocaleString();
+    } catch (error) {
+      count.textContent = '—';
+      count.title = 'Visitor count is currently unavailable';
+      console.error('Unable to load visitor count:', error);
+    }
   }
 
   /* ---------- Back-to-top ---------- */
